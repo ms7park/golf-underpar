@@ -245,3 +245,18 @@ correction.txt 파일을 참고해 주세요.
 2. 프로젝트 에이전트 룰 반영:
  - AGENTS.md, GEMINI.md, CLAUDE.md, .cursorrules에 Auto-Approve 및 accept-edits 모드 고정 원칙 명시
 
+== 2026.10.20 : 레슨 14일/15일차 아이언 7 레슨 내용 추가
+레슨 13일/14일차 아이언 7 레슨 내용을 추가했어요. 홈페이지에 반영해 주세요.
+3. Lesson Logs
+ 1) 레슨 14일차 이후 추가된 레슨 내용을 홈페이지에 반영
+  - docs/lesson 폴더 하위에 dayxx-*.txt 파일 참고
+  - 작업 완료:
+    - index.html: Day 14-15 탭 신규 추가 및 최신 레슨 패널 반영
+      - 테이크어웨이(Takeaway) 개선 및 손/팔 수직 리프팅 지양
+      - 몸통 회전(Torso Rotation)과 팔의 동조(Arms-Body Synchronization, 큰 공 이미지)
+      - 스윙 플레인(Swing Plane) 교정 및 가파른 궤도(Steep Plane) 완화
+      - 다운스윙 머리 위치 안정화 및 상체 측면 덤빔(Lateral Sway) 억제
+      - 오른발 접지 유지 및 조기 힐 리프트(Early Heel Lift) / 무릎 돌출 방지
+      - 핸즈 포워드(Hands Forward) 자세 & 볼 퍼스트(Ball First) 하향 타격(Descending Blow)
+      - 스윙 아크 최저점(Low Point) 공 앞쪽 형성 및 디봇 패턴 완성
+    - Day 13 패널은 기존 최신 레슨 상태에서 이전 레슨(Day 13)으로 전환 및 숨김 처리 (탭 클릭 시 열람 가능)
