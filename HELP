@@ -246,7 +246,7 @@ correction.txt 파일을 참고해 주세요.
  - AGENTS.md, GEMINI.md, CLAUDE.md, .cursorrules에 Auto-Approve 및 accept-edits 모드 고정 원칙 명시
 
 == 2026.10.20 : 레슨 14일/15일차 아이언 7 레슨 내용 추가
-레슨 13일/14일차 아이언 7 레슨 내용을 추가했어요. 홈페이지에 반영해 주세요.
+레슨 14일/15일차 아이언 7 레슨 내용을 추가했어요. 홈페이지에 반영해 주세요.
 3. Lesson Logs
  1) 레슨 14일차 이후 추가된 레슨 내용을 홈페이지에 반영
   - docs/lesson 폴더 하위에 dayxx-*.txt 파일 참고
@@ -260,3 +260,17 @@ correction.txt 파일을 참고해 주세요.
       - 핸즈 포워드(Hands Forward) 자세 & 볼 퍼스트(Ball First) 하향 타격(Descending Blow)
       - 스윙 아크 최저점(Low Point) 공 앞쪽 형성 및 디봇 패턴 완성
     - Day 13 패널은 기존 최신 레슨 상태에서 이전 레슨(Day 13)으로 전환 및 숨김 처리 (탭 클릭 시 열람 가능)
+
+== 2026.10.25 : 레슨 16일/17일차 아이언 7 레슨 내용 추가
+레슨 16일/17일차 아이언 7 레슨 내용을 추가했어요. 홈페이지에 반영해 주세요.
+3. Lesson Logs
+ 1) 레슨 15일차 이후 추가된 레슨 내용을 홈페이지에 반영
+  - docs/lesson 폴더 하위에 dayxx-*.txt 파일 참고
+  - 작업 완료:
+    - index.html: Day 16-17 탭 신규 추가 및 최신 레슨 패널 반영
+      - 테이크어웨이 궤도 교정(Takeaway Path Correction) 및 과도한 인사이드 이동 방지
+      - 오른손목 코킹(Right-Wrist Cocking) 및 자연스러운 힌지(Wrist Hinge) 형성
+      - 다운스윙 시 상체 전방 쏠림(Forward Lunge) 방지 및 전경각(Spine Inclination) 유지
+      - 하프 스윙 드릴(Half-Swing Drill)을 통한 우측 어깨 타깃 정면 회전 및 임팩트 균형 집중
+      - 하프 피니시(Half Finish) 밸런스 유지 및 클럽 아래쪽 눕히기를 통한 릴리스·궤도 제어
+    - Day 14-15 패널은 기존 최신 레슨 상태에서 이전 레슨(Day 14-15)으로 전환 및 숨김 처리 (탭 클릭 시 열람 가능)
