@@ -87,22 +87,26 @@
         </p>
 
         <!-- Stats Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-4xl mx-auto">
           <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs">
             <p class="text-xs text-gray-500 font-medium">총 등록 구장</p>
-            <p class="text-xl font-bold text-fairway-dark mt-0.5">14개소</p>
+            <p class="text-xl font-bold text-fairway-dark mt-0.5">19개소</p>
           </div>
           <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs">
             <p class="text-xs text-gray-500 font-medium">최단 거리(집 기준)</p>
             <p class="text-xl font-bold text-fairway mt-0.5">7km <span class="text-xs text-gray-400 font-normal">남서울CC</span></p>
           </div>
-          <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs">
-            <p class="text-xs text-gray-500 font-medium">종일 무제한</p>
-            <p class="text-xl font-bold text-emerald-600 mt-0.5">6개소 <span class="text-xs text-gray-400 font-normal">집중 훈련</span></p>
+          <div class="bg-white rounded-xl p-3 border border-blue-200 bg-blue-50/20 shadow-xs">
+            <p class="text-xs text-blue-700 font-medium">1인 단독 플레이</p>
+            <p class="text-xl font-bold text-blue-600 mt-0.5">11개소 <span class="text-xs text-gray-400 font-normal">혼골 환영</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-emerald-200 bg-emerald-50/20 shadow-xs">
+            <p class="text-xs text-emerald-700 font-medium">⭐ 1인 &amp; 무제한 동시</p>
+            <p class="text-xl font-bold text-emerald-600 mt-0.5">5개소 <span class="text-xs text-emerald-600 font-semibold">미리내/리베라 등</span></p>
           </div>
           <div class="bg-white rounded-xl p-3 border border-gray-200 shadow-xs">
-            <p class="text-xs text-gray-500 font-medium">최장 롱홀</p>
-            <p class="text-xl font-bold text-amber-600 mt-0.5">220m+ <span class="text-xs text-gray-400 font-normal">남양골프</span></p>
+            <p class="text-xs text-gray-500 font-medium">종일 무제한 코스</p>
+            <p class="text-xl font-bold text-teal-600 mt-0.5">7개소 <span class="text-xs text-gray-400 font-normal">집중 훈련</span></p>
           </div>
         </div>
       </div>
@@ -116,7 +120,7 @@
             <h2 class="text-lg sm:text-xl font-bold text-fairway-dark flex items-center gap-2">
               <span>📊 전체 파3 연습장 한눈에 비교하기</span>
             </h2>
-            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">우리집(분당) 기준 거리순 정렬 · 14개 주요 구장 스펙, 요금 및 어프로치 추천 여부 요약</p>
+            <p class="text-xs sm:text-sm text-gray-500 mt-0.5">우리집(분당) 기준 거리순 정렬 · 19개 주요 구장(경기·충청·강원) 스펙, 요금, 1인 단독 및 무제한 여부 요약</p>
           </div>
           <span class="text-[11px] text-gray-400 self-start sm:self-auto bg-gray-50 px-2.5 py-1 rounded-lg border border-gray-200">
             ↔ 모바일에서는 좌우로 스크롤하여 확인 가능
@@ -127,37 +131,41 @@
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-gray-50/90 border-b border-gray-200 text-gray-700">
-                <th class="py-3 px-3.5 font-bold text-center w-12">순번</th>
+                <th class="py-3 px-3 font-bold text-center w-10">순번</th>
                 <th class="py-3 px-3.5 font-bold">연습장</th>
-                <th class="py-3 px-3.5 font-bold">위치</th>
-                <th class="py-3 px-3.5 font-bold text-center">거리</th>
-                <th class="py-3 px-3.5 font-bold text-center">소요시간</th>
-                <th class="py-3 px-3.5 font-bold">주말 9홀 가격 (무제한 포함)</th>
-                <th class="py-3 px-3.5 font-bold text-center">무제한 여부</th>
-                <th class="py-3 px-3.5 font-bold text-center">어프로치 추천</th>
+                <th class="py-3 px-3 text-gray-600">위치</th>
+                <th class="py-3 px-2.5 font-bold text-center">거리</th>
+                <th class="py-3 px-2.5 font-bold text-center">소요시간</th>
+                <th class="py-3 px-3.5 font-bold">주말 요금 (무제한 포함)</th>
+                <th class="py-3 px-2.5 font-bold text-center">1인 단독</th>
+                <th class="py-3 px-2.5 font-bold text-center">무제한 여부</th>
+                <th class="py-3 px-3 font-bold text-center">어프로치 추천</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-gray-700">
               <!-- 1. 남서울 CC 제2연습장 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">1</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">1</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-1" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>남서울 CC 제2연습장</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 성남</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">7km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">15분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 성남</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">7km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">15분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">38,000원</span>
                   <span class="text-[11px] text-gray-400 block">(타석 패키지 주중 4.3만)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 적극추천</span>
                   <span class="text-[10px] text-gray-500 block">정규그린·벙커</span>
                 </td>
@@ -165,24 +173,27 @@
 
               <!-- 2. 분당 그린피아 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">2</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">2</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-2" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>분당 그린피아</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 성남</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">8km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">15분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 성남</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">8km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">15분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">28,000원</span>
                   <span class="text-[11px] text-gray-400 block">(타석 패키지 주말 3.5만)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
                   <span class="text-[10px] text-gray-500 block">30~75m 웨지</span>
                 </td>
@@ -190,24 +201,27 @@
 
               <!-- 3. 수원 CC -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">3</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">3</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-3" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>수원 CC 파3</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 용인</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">12km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">25분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 용인</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">12km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">25분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">30,000원</span>
                   <span class="text-[11px] text-gray-400 block">(타석 패키지 주말 4.2만)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">★★★☆☆ 보통</span>
                   <span class="text-[10px] text-gray-400 block">시간제한(20분)</span>
                 </td>
@@ -215,293 +229,484 @@
 
               <!-- 4. 88 CC -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">4</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">4</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-4" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>88 CC 파3</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 용인</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">13km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">25분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 용인</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">13km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">25분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">28,000원</span>
                   <span class="text-[11px] text-gray-400 block">(퍼팅그린 10,000원)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">주말 조인</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
                   <span class="text-[10px] text-gray-500 block">퍼팅/어프로치그린</span>
                 </td>
               </tr>
 
-              <!-- 5. 코리아 퍼블릭 -->
+              <!-- 5. 서창퍼블릭GC (신규) -->
+              <tr class="bg-blue-50/30 hover:bg-fairway-light/40 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-blue-700">5</td>
+                <td class="py-3 px-3.5 font-bold text-gray-900">
+                  <a href="#venue-card-seochang" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>서창퍼블릭GC</span>
+                    <span class="text-[10px] bg-blue-600 text-white px-1.5 py-0.2 rounded font-medium">1인 성지</span>
+                  </a>
+                </td>
+                <td class="py-3 px-3 text-gray-600">경기도 광주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">14km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">25분</td>
+                <td class="py-3 px-3.5">
+                  <span class="font-semibold text-gray-900">35,000원</span>
+                  <span class="text-[11px] text-gray-500 block">(주중 30,000원 / 현장접수)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-blue-600 block">조인 없음</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가(9홀)</span>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
+                  <span class="text-[10px] text-gray-500 block">분당 바로옆 숏게임</span>
+                </td>
+              </tr>
+
+              <!-- 6. 남부골프연습장 파3 (신규) -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">5</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">6</td>
+                <td class="py-3 px-3.5 font-bold text-gray-900">
+                  <a href="#venue-card-namboo" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>남부골프연습장 파3</span>
+                    <span class="text-[10px] text-fairway font-normal">↓</span>
+                  </a>
+                </td>
+                <td class="py-3 px-3 text-gray-600">경기도 용인</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">15km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">25분</td>
+                <td class="py-3 px-3.5">
+                  <span class="font-semibold text-gray-900">25,000원</span>
+                  <span class="text-[11px] text-emerald-700 font-medium block">(타석30분+파3 33,000원)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">가능(조인가능)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가(9홀)</span>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
+                  <span class="text-[10px] text-gray-500 block">남부CC 조경·관리</span>
+                </td>
+              </tr>
+
+              <!-- 7. 코리아 퍼블릭 -->
+              <tr class="hover:bg-fairway-light/30 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-gray-400">7</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-5" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>코리아 퍼블릭 CC</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 용인</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">16km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">25분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 용인</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">16km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">25분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">95,000원~</span>
                   <span class="text-[11px] text-gray-400 block">(카트 5만 / 캐디 7만 별도)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(정규3인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">★★☆☆☆ 미추천</span>
                   <span class="text-[10px] text-gray-400 block">정규 9홀 실전용</span>
                 </td>
               </tr>
 
-              <!-- 6. 조이프라자 골프클럽 -->
+              <!-- 8. 조일프라자 골프클럽 -->
               <tr class="bg-amber-50/40 hover:bg-fairway-light/40 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-amber-600">6</td>
+                <td class="py-3 px-3 text-center font-bold text-amber-600">8</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-6" class="hover:text-fairway transition-colors flex items-center gap-1.5">
-                    <span>조이프라자 골프클럽</span>
-                    <span class="text-[10px] bg-fairway text-white px-1.5 py-0.2 rounded font-medium">추천</span>
+                    <span>조일프라자 골프클럽</span>
+                    <span class="text-[10px] bg-fairway text-white px-1.5 py-0.2 rounded font-medium">온천</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 용인</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">20km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">35분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 용인</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">20km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">35분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">26,000원</span>
                   <span class="text-[11px] text-emerald-700 font-medium block">(BIG3 3.7만 / 온천사우나 무료)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">평일 1인</span>
+                  <span class="text-[10px] text-gray-400 block">주말 조인</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가(9홀)</span>
+                </td>
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
                   <span class="text-[10px] text-gray-500 block">천연잔디퍼팅·웨지</span>
                 </td>
               </tr>
 
-              <!-- 7. 리베라 CC 파3 코스 -->
-              <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">7</td>
+              <!-- 9. 리베라 CC 파3 코스 -->
+              <tr class="bg-emerald-50/40 hover:bg-fairway-light/50 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-emerald-700">9</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-7" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>리베라 CC 파3 코스</span>
-                    <span class="text-[10px] text-fairway font-normal">↓</span>
+                    <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">1인+무제한 ⭐</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 화성</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">22km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">35분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 화성</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">22km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">35분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">30,000원 (7홀)</span>
-                  <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주말 80,000원</span>
+                  <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주말 80,000원 (주중 6.5만)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-emerald-700 block">현장 접수</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-emerald-700 block">종일 무제한</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 적극추천</span>
                   <span class="text-[10px] text-gray-500 block">전홀웨지·벙커특화</span>
                 </td>
               </tr>
 
-              <!-- 8. 남양골프랜드 -->
+              <!-- 10. 남양골프랜드 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">8</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">10</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-8" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>남양골프랜드</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 화성</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">48km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">55분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 화성</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">48km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">55분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">35,000원</span>
                   <span class="text-[11px] text-gray-400 block">(18홀 50,000원)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">1인 가능</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">★★☆☆☆ 미추천</span>
                   <span class="text-[10px] text-gray-400 block">220m 롱홀/드라이버</span>
                 </td>
               </tr>
 
-              <!-- 9. 이포 CC 클럽하우스 -->
+              <!-- 11. 이포 CC 클럽하우스 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">9</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">11</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-9-ipo" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>이포 CC 퍼블릭 6홀</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 여주</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">55km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">56분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 여주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">55km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">56분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">25,000원 (6홀)</span>
                   <span class="text-[11px] text-blue-700 font-semibold block">하프(3h): 주말 35,000원</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">시간제(3h)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">★★★☆☆ 보통</span>
                   <span class="text-[10px] text-gray-400 block">하프 3시간제</span>
                 </td>
               </tr>
 
-              <!-- 10. 루이힐스 골프클럽 -->
+              <!-- 12. 루이힐스 골프클럽 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">10</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">12</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-9" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>루이힐스 골프클럽</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 양주</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">65km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">75분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 양주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">65km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">75분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">39,000원</span>
                   <span class="text-[11px] text-gray-400 block">(18홀 69,000원)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 적극추천</span>
                   <span class="text-[10px] text-gray-500 block">어프로치전용장 구비</span>
                 </td>
               </tr>
 
-              <!-- 11. 영재 파3 골프랜드 -->
+              <!-- 13. 영재 파3 골프랜드 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">11</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">13</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-10" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>영재 파3 골프랜드</span>
-                    <span class="text-[10px] text-fairway font-normal">↓</span>
+                    <span class="text-[10px] bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded font-medium">1인불가</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 여주</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">66km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">60분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 여주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">66km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">60분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">35,000원 (18홀)</span>
                   <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주말 65,000원</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">⚠️ 단독 불가</span>
+                  <span class="text-[10px] text-gray-400 block">2인+/조인필수</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-gray-500 block">종일 올데이</span>
+                </td>
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 적극추천</span>
                   <span class="text-[10px] text-gray-500 block">그린우수·무제한</span>
                 </td>
               </tr>
 
-              <!-- 12. 미리내 파3 골프클럽 -->
-              <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">12</td>
+              <!-- 14. 미리내 파3 골프클럽 -->
+              <tr class="bg-emerald-50/50 hover:bg-fairway-light/50 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-emerald-700">14</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-11-mirinae" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>미리내 파3 골프클럽</span>
-                    <span class="text-[10px] text-fairway font-normal">↓</span>
+                    <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">최고추천 ⭐</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">경기도 양평</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">70km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">80분</td>
+                <td class="py-3 px-3 text-gray-600">경기도 양평</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">70km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">80분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">23,000원 (1.5h)</span>
-                  <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주말 60,000원</span>
+                  <span class="text-[11px] text-emerald-700 font-bold block">전일권(무제한): 주말 60,000원</span>
+                  <span class="text-[10px] text-amber-600 block">❄️ 2월말 동계 할인/운영</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-emerald-700 block">2볼 플레이 공식</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-emerald-700 block">파3+인도어 전일</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 최고추천</span>
-                  <span class="text-[10px] text-emerald-700 block font-semibold">잔디티샷·2볼</span>
+                  <span class="text-[10px] text-emerald-700 block font-semibold">천연잔디티샷</span>
                 </td>
               </tr>
 
-              <!-- 13. 힐나인 파3 골프클럽 -->
+              <!-- 15. 힐나인 파3 골프클럽 -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">13</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">15</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
                   <a href="#venue-card-11" class="hover:text-fairway transition-colors flex items-center gap-1.5">
                     <span>힐나인 파3 골프클럽</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">강원도 원주</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">78km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">65분</td>
+                <td class="py-3 px-3 text-gray-600">강원도 원주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">78km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">65분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">30,000원 (9홀)</span>
                   <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주말 70,000원</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">불가(2인+)</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-emerald-700 block">종일 무제한</span>
+                </td>
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">★★★★★ 적극추천</span>
-                  <span class="text-[10px] text-gray-500 block">정규필드급·무제한</span>
+                  <span class="text-[10px] text-gray-500 block">정규필드급 잔디</span>
                 </td>
               </tr>
 
-              <!-- 14. 홍천파3골프랜드 -->
+              <!-- 16. 개미파3골프연습장 (신규) -->
               <tr class="hover:bg-fairway-light/30 transition-colors">
-                <td class="py-3 px-3.5 text-center font-bold text-gray-400">14</td>
+                <td class="py-3 px-3 text-center font-bold text-gray-400">16</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
-                  <a href="#venue-card-12" class="hover:text-fairway transition-colors flex items-center gap-1.5">
-                    <span>홍천파3골프랜드</span>
+                  <a href="#venue-card-gaemi" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>개미골프연습장(개미파3)</span>
                     <span class="text-[10px] text-fairway font-normal">↓</span>
                   </a>
                 </td>
-                <td class="py-3 px-3.5 text-gray-600">강원도 홍천</td>
-                <td class="py-3 px-3.5 text-center font-bold text-fairway">95km</td>
-                <td class="py-3 px-3.5 text-center text-gray-600">80분</td>
+                <td class="py-3 px-3 text-gray-600">충남 당진</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">88km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">70분</td>
+                <td class="py-3 px-3.5">
+                  <span class="font-semibold text-gray-900">25,000원 (9홀)</span>
+                  <span class="text-[11px] text-emerald-700 font-medium block">(평일 20,000원 / 무제한 문의)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200">평일 가능</span>
+                  <span class="text-[10px] text-gray-400 block">주말 문의</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">협의/가능 ♾️</span>
+                  <span class="text-[10px] text-gray-400 block">현장/시즌확인</span>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
+                  <span class="text-[10px] text-gray-500 block">인도어타석 연계</span>
+                </td>
+              </tr>
+
+              <!-- 17. 홍천파3골프랜드 -->
+              <tr class="bg-emerald-50/30 hover:bg-fairway-light/30 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-emerald-700">17</td>
+                <td class="py-3 px-3.5 font-bold text-gray-900">
+                  <a href="#venue-card-12" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>홍천파3골프랜드</span>
+                    <span class="text-[10px] text-emerald-700 font-medium">1인+무제한</span>
+                  </a>
+                </td>
+                <td class="py-3 px-3 text-gray-600">강원도 홍천</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">95km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">80분</td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-gray-900">25,000원 (9홀)</span>
                   <span class="text-[11px] text-emerald-700 font-bold block">무제한: 약 60,000원</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-emerald-700 block">여유로운 환경</span>
                 </td>
-                <td class="py-3 px-3.5 text-center">
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-gray-500 block">종일 무제한</span>
+                </td>
+                <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
-                  <span class="text-[10px] text-gray-500 block">1인플레이·여유로움</span>
+                  <span class="text-[10px] text-gray-500 block">황제골프 연습량</span>
+                </td>
+              </tr>
+
+              <!-- 18. 충주파3골프클럽 (신규) -->
+              <tr class="bg-emerald-50/40 hover:bg-fairway-light/40 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-emerald-700">18</td>
+                <td class="py-3 px-3.5 font-bold text-gray-900">
+                  <a href="#venue-card-chungju" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>충주파3골프클럽</span>
+                    <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">초가성비 무제한</span>
+                  </a>
+                </td>
+                <td class="py-3 px-3 text-gray-600">충북 충주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">110km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">85분</td>
+                <td class="py-3 px-3.5">
+                  <span class="font-semibold text-gray-900">15,000원 (9홀)</span>
+                  <span class="text-[11px] text-emerald-700 font-bold block">무제한: 주중 약 25,000~30,000원</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-gray-500 block">주중 여유</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">가능 ♾️</span>
+                  <span class="text-[10px] text-emerald-700 block">전국 최저가 수준</span>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
+                  <span class="text-[10px] text-gray-500 block">하루종일 무제한</span>
+                </td>
+              </tr>
+
+              <!-- 19. 에버힐 골프클럽 (신규) -->
+              <tr class="bg-blue-50/20 hover:bg-fairway-light/30 transition-colors">
+                <td class="py-3 px-3 text-center font-bold text-blue-700">19</td>
+                <td class="py-3 px-3.5 font-bold text-gray-900">
+                  <a href="#venue-card-everhill" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                    <span>에버힐 골프클럽</span>
+                    <span class="text-[10px] bg-blue-600 text-white px-1.5 py-0.2 rounded font-medium">18홀+드라이버</span>
+                  </a>
+                </td>
+                <td class="py-3 px-3 text-gray-600">충북 청주</td>
+                <td class="py-3 px-2.5 text-center font-bold text-fairway">120km</td>
+                <td class="py-3 px-2.5 text-center text-gray-600">85분</td>
+                <td class="py-3 px-3.5">
+                  <span class="font-semibold text-gray-900">55,000원 (18홀)</span>
+                  <span class="text-[11px] text-gray-500 block">(주중 45,000원 / 수동카트 무료)</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800">단독 가능 👤</span>
+                  <span class="text-[10px] text-blue-600 block">주중 공식 허용</span>
+                </td>
+                <td class="py-3 px-2.5 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500">불가(18홀)</span>
+                </td>
+                <td class="py-3 px-3 text-center">
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
+                  <span class="text-[10px] text-gray-500 block">워킹 18홀 실전</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Approach Quick Tip -->
-        <div class="mt-4 p-3 bg-blue-50/70 rounded-xl border border-blue-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-blue-900">
+        <!-- Approach & 1-Person Quick Tip -->
+        <div class="mt-4 p-3 bg-emerald-50/70 rounded-xl border border-emerald-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-emerald-950">
           <div class="flex items-start sm:items-center gap-2">
-            <span class="text-base shrink-0">🎯</span>
+            <span class="text-base shrink-0">⭐</span>
             <p>
-              <strong class="text-blue-900">어프로치 실전 연습 BEST:</strong>
-              천연 잔디 티샷 &amp; 2볼 플레이 공식 허용의 <strong class="text-emerald-700">미리내</strong>, 정규홀급 에이프런·벙커의 <strong class="text-fairway">남서울CC</strong>, 전홀 웨지거리 &amp; 종일 무제한의 <strong class="text-emerald-700">리베라CC · 힐나인</strong>을 추천합니다.
+              <strong class="text-emerald-900">1인 단독 &amp; 무제한 동시 만족 BEST:</strong>
+              천연 잔디 티샷 &amp; 2볼 허용의 <strong class="text-emerald-700">양평 미리내 (2월말 겨울 할인/운영)</strong>, 분당 22km 근거리 종일권의 <strong class="text-fairway">화성 리베라CC</strong>, 초저가 무제한의 <strong class="text-emerald-700">충북 충주파3</strong>를 가장 추천합니다! 
+              <span class="text-rose-700 font-semibold">(※ 여주 영재파3는 종일 무제한은 가능하나 1인 플레이는 불가하여 조인 필수입니다)</span>
             </p>
           </div>
-          <button type="button" onclick="document.getElementById('tab-approach').click();" class="text-fairway hover:underline font-bold shrink-0 self-end sm:self-auto">
-            어프로치 특화 구장 필터링 →
+          <button type="button" onclick="document.getElementById('tab-single-unlimited').click();" class="text-fairway hover:underline font-bold shrink-0 self-end sm:self-auto">
+            1인 &amp; 무제한 구장 필터링 →
           </button>
         </div>
       </div>
@@ -517,28 +722,38 @@
             <button type="button" id="tab-distance" data-tab="distance"
               class="tab-btn active px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
               <span>📍</span>
-              <span>우리집 기준 거리순 (12곳)</span>
+              <span>우리집 기준 거리순 (15곳)</span>
             </button>
-            <button type="button" id="tab-approach" data-tab="approach"
+            <button type="button" id="tab-single-unlimited" data-tab="single-unlimited"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-emerald-300 bg-emerald-50/50 text-emerald-800 hover:border-emerald-600 transition-all shadow-xs flex items-center gap-1.5">
+              <span>⭐</span>
+              <span>1인 &amp; 무제한 동시 (5곳)</span>
+            </button>
+            <button type="button" id="tab-single" data-tab="single"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
-              <span>🎯</span>
-              <span>어프로치 특화 추천 (10곳)</span>
+              <span>👤</span>
+              <span>1인 단독 가능 (11곳)</span>
             </button>
             <button type="button" id="tab-unlimited" data-tab="unlimited"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
               <span>♾️</span>
-              <span>종일 무제한 &amp; 시간제 (6곳)</span>
+              <span>종일 무제한 코스 (7곳)</span>
+            </button>
+            <button type="button" id="tab-approach" data-tab="approach"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
+              <span>🎯</span>
+              <span>어프로치 특화 (12곳)</span>
             </button>
             <button type="button" id="tab-all" data-tab="all"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
               <span>📋</span>
-              <span>전체 보기 (14곳)</span>
+              <span>전체 보기 (19곳)</span>
             </button>
           </div>
 
           <!-- Search Input -->
           <div class="relative w-full sm:w-64">
-            <input type="text" id="search-input" placeholder="골프장명, 지역, 특징 검색..."
+            <input type="text" id="search-input" placeholder="골프장명, 지역, 1인, 무제한 검색..."
               class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-fairway focus:border-transparent transition-all">
             <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -551,12 +766,14 @@
           <span class="text-gray-500 font-semibold mr-1">지역 필터:</span>
           <button type="button" class="region-chip active px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="all">전체</button>
           <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="성남">성남/분당 (2)</button>
-          <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="용인">용인 (4)</button>
+          <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="광주">광주 (1)</button>
+          <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="용인">용인 (5)</button>
           <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="화성">화성 (2)</button>
           <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="여주">여주 (2)</button>
           <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="양평">양평 (1)</button>
           <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="양주">양주 (1)</button>
-          <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="강원">원주/홍천 (2)</button>
+          <button type="button" class="region-chip px-3 py-1 rounded-full border border-gray-200 bg-white font-medium text-gray-700 hover:border-fairway" data-region="강원">강원(원주/홍천) (2)</button>
+          <button type="button" class="region-chip px-3 py-1 rounded-full border border-emerald-300 bg-emerald-50/40 font-medium text-emerald-800 hover:border-fairway" data-region="충청">충청(청주/당진/충주) (3)</button>
         </div>
 
       </div>
@@ -840,6 +1057,150 @@
           </div>
         </article>
 
+        <!-- 신규 5위. 서창퍼블릭GC -->
+        <article id="venue-card-seochang" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-blue-300 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="seochang" data-distance="14" data-region="광주" data-single="true" data-unlimited="false" data-approach="recommended" data-keywords="서창 서창퍼블릭 서창퍼블릭GC 광주 오포 신현동 1인 단독 나홀로골프 숏게임 어프로치">
+          <div class="absolute -top-3 right-6 bg-blue-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>👤</span>
+            <span>1인 단독 플레이 성지 (조인 없음)</span>
+          </div>
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 bg-blue-600 text-white text-xs font-bold rounded-md">5위 · 14km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 광주시 신현동</span>
+                  <span class="text-xs text-gray-400">약 25분 (분당 바로 옆)</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">서창퍼블릭GC</h3>
+              </div>
+              <a href="http://www.seochanggolf.co.kr" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-fairway bg-fairway-light hover:bg-fairway hover:text-white rounded-lg transition-colors shrink-0">
+                <span>홈페이지</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">9홀 이용료 (1인 단독 동일)</span>
+                <span class="font-bold text-gray-800">주중 30,000원 / 주말 35,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">1인 플레이 &amp; 무제한 여부</span>
+                <span class="font-bold text-blue-700">1인 단독 완벽 보장 · 무제한 불가(9홀제)</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>위치 &amp; 접근성:</strong> 분당 바로 옆 신현동에 위치하여 자차 20~25분 내 진입 가능한 최고의 접근성</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 특화:</strong> 평일 및 주말 모두 <strong>강제 조인 없이 혼자서 편안하게 9홀 단독 라운드</strong> 가능</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>이용 방식:</strong> 현장 선착순 접수(사전 인터넷 예약 없음), 문의: 031-718-8833</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★☆</span>
+                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.2 rounded-full font-bold">추천</span>
+              </span>
+              <span class="text-[10px] text-blue-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-blue-100">1인 단독 집중 숏게임</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-blue-900/90">
+              혼자서 앞뒤 눈치 볼 필요 없이 차분하게 클럽별 거리와 탄도를 점검하며 숏게임을 연마하기에 최적의 환경을 제공합니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 수도권에서 1인 단독 플레이를 가장 부담 없이 즐길 수 있는 혼골족의 대표 성지.
+          </div>
+        </article>
+
+        <!-- 신규 6위. 남부골프연습장 파3 -->
+        <article id="venue-card-namboo" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
+          data-venue-id="namboo" data-distance="15" data-region="용인" data-single="true" data-unlimited="false" data-approach="recommended" data-keywords="남부 남부골프연습장 남부CC 용인 기흥 한국민속촌 1인 플레이 타석패키지 숏게임 어프로치">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">6위 · 15km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 용인시 기흥구</span>
+                  <span class="text-xs text-gray-400">약 25분</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">남부골프연습장 파3</h3>
+              </div>
+              <a href="https://www.namboogolf.co.kr" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-fairway bg-fairway-light hover:bg-fairway hover:text-white rounded-lg transition-colors shrink-0">
+                <span>홈페이지</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">9홀 이용료</span>
+                <span class="font-bold text-gray-800">주중 22,000원 / 주말 25,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">타석 30분 + 파3 9홀 패키지</span>
+                <span class="font-bold text-fairway">주중 28,000원 / 주말 33,000원</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>코스 구성:</strong> 9홀 구성, 한국민속촌 인근에 위치하며 명문 남부CC의 조경과 관리 수준</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인 방문:</strong> 1인 방문 가능(혼잡 시 현장 조인 가능), 안전상 만 10세 미만 입장 불가, 문의: 031-288-2880</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>무제한 여부:</strong> 무제한 제도는 없으며 9홀 단위 이용권 또는 패키지 형태로만 운영</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★☆</span>
+                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.2 rounded-full font-bold">추천</span>
+              </span>
+              <span class="text-[10px] text-blue-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-blue-100">40~90m 웨지 &amp; 타석 연계</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-blue-900/90">
+              웨지 거리 위주로 구성되어 있어 인도어 타석에서 샷을 가다듬은 직후 실전 어프로치 감각을 점검하기에 훌륭합니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 뛰어난 접근성과 저렴한 타석 결합 패키지 요금으로 가성비 높은 숏게임 점검 가능.
+          </div>
+        </article>
+
         <!-- 5. 코리아 퍼블릭 -->
         <article id="venue-card-5" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
           data-venue-id="5" data-distance="16" data-region="용인" data-unlimited="false" data-approach="not-recommended" data-keywords="코리아 코리아퍼블릭 용인 기흥 드라이버 정규 9홀 카트 캐디 실전라운드">
@@ -906,21 +1267,21 @@
           </div>
         </article>
 
-        <!-- 6. 조이프라자 골프클럽(조일프라자) -->
+        <!-- 8. 조일프라자 골프클럽 -->
         <article id="venue-card-6" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-fairway/40 p-6 flex flex-col justify-between shadow-xs relative"
-          data-venue-id="6" data-distance="20" data-region="용인" data-unlimited="false" data-approach="recommended" data-keywords="조이프라자 조일프라자 용인 처인구 삼가동 온천 사우나 300야드 BIG3 어프로치 웨지 숏게임">
+          data-venue-id="6" data-distance="20" data-region="용인" data-single="true" data-unlimited="false" data-approach="recommended" data-keywords="조일프라자 조이프라자 용인 처인구 온천 사우나 300야드 BIG3 1인플레이 어프로치 웨지 숏게임">
           <div class="absolute -top-3 right-6 bg-fairway text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
-            NEW 추천 구장 🌟
+            온천 사우나 무료 ♨️
           </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">6위 · 20km</span>
+                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">8위 · 20km</span>
                   <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">용인시 처인구</span>
                   <span class="text-xs text-gray-400">약 35분</span>
                 </div>
-                <h3 class="text-lg font-bold text-gray-900">조이프라자 골프클럽 (조일프라자)</h3>
+                <h3 class="text-lg font-bold text-gray-900">조일프라자 골프클럽</h3>
               </div>
               <a href="http://www.joilgolf.com/default/" target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-fairway bg-fairway-light hover:bg-fairway hover:text-white rounded-lg transition-colors shrink-0">
@@ -940,7 +1301,7 @@
                 <span class="font-bold text-fairway">주중 29,000원 / 주말 37,000원</span>
               </div>
               <div class="flex justify-between items-center text-gray-500 text-[11px] pt-1">
-                <span>※ 주중 8시 이전 조조할인 적용 (9홀 1.8만 / 18홀 3.4만), 파3 이용 시 천연 온천 사우나 무료</span>
+                <span>※ 평일 1인 플레이 가능(주말 조인), 파3 이용 시 천연 온천 사우나 무료</span>
               </div>
             </div>
 
@@ -949,6 +1310,10 @@
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
                 <p><strong>코스 구성:</strong> 9홀 (총 19,791㎡, 최장 135야드/약 123m, 최단 65야드), 숲과 연못이 어우러진 자연 코스</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인/무제한 여부:</strong> 평일 1인 플레이 유연 허용(주말은 1팀 3~4인 조인 위주), 상시 무제한권 없음(회차제)</p>
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
@@ -978,15 +1343,83 @@
           </div>
         </article>
 
-        <!-- 7. 리베라 CC 파3 코스 -->
-        <article id="venue-card-7" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
-          data-venue-id="7" data-distance="22" data-region="화성" data-unlimited="true" data-approach="recommended" data-keywords="리베라 리베라CC 화성 동탄 트레이닝센터 7홀 무제한 종일권 벙커 어프로치 웨지 숏게임">
+        <!-- 9. 리베라 CC 파3 코스 -->
+        <article id="venue-card-7" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-400 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="7" data-distance="22" data-region="화성" data-single="true" data-unlimited="true" data-approach="recommended" data-keywords="리베라 리베라CC 화성 동탄 트레이닝센터 7홀 1인플레이 무제한 종일권 벙커 어프로치 웨지 숏게임">
+          <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>⭐</span>
+            <span>1인 단독 &amp; 종일 무제한 가능</span>
+          </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">7위 · 22km</span>
-                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 화성시</span>
+                  <span class="px-2.5 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-md">9위 · 22km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 화성시 동탄</span>
+                  <span class="text-xs text-gray-400">약 35분 (근거리)</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">리베라 CC 파3 코스</h3>
+              </div>
+              <a href="http://rtc.shinangolf.com" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-fairway bg-fairway-light hover:bg-fairway hover:text-white rounded-lg transition-colors shrink-0">
+                <span>홈페이지</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">7홀 (1.5시간)</span>
+                <span class="font-bold text-gray-800">주중 20,000원 / 주말 30,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">14홀 (3시간)</span>
+                <span class="font-bold text-gray-800">주중 30,000원 / 주말 55,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">종일 무제한권 (1인 플레이 가능)</span>
+                <span class="font-bold text-emerald-600">주중 65,000원 / 주말 80,000원</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 &amp; 무제한:</strong> <strong>1인 단독 플레이 가능</strong>하며, 종일 무제한권을 끊어 하루 종일 반복 라운드 연습 가능</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>코스 구성:</strong> 7홀 구성(최장 118m), 전 홀이 웨지 거리로 벙커 및 트러블 샷 특화 훈련 최적</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>부대시설:</strong> 300m 직선형 비거리 인도어 연습장, 스윙 분석실 구비, 현장 선착순 접수 운영</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-3 text-xs text-emerald-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★★</span>
+                <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.2 rounded-full font-bold">적극 추천</span>
+              </span>
+              <span class="text-[10px] text-emerald-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-emerald-100">전홀 웨지거리 &amp; 1인 무제한</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-emerald-900/90">
+              전 홀이 웨지/숏아이언 거리이며 그린 주변 벙커와 트러블 장애물 어프로치 집중 훈련에 특화되어 있습니다. 혼자서 종일 무제한 반복 연습하기에 최고의 선택지입니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 분당에서 22km로 매우 가깝고, 1인 단독 플레이와 종일 무제한이 모두 가능한 수도권 최고의 숏게임 구장.
+          </div>
+        </article>
                   <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-md">종일 무제한 가능 ♾️</span>
                 </div>
                 <h3 class="text-lg font-bold text-gray-900">리베라 CC 파3 코스</h3>
@@ -1044,9 +1477,9 @@
           </div>
         </article>
 
-        <!-- 8. 남양골프랜드 -->
+        <!-- 10. 남양골프랜드 -->
         <article id="venue-card-8" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
-          data-venue-id="8" data-distance="48" data-region="화성" data-unlimited="false" data-approach="not-recommended" data-keywords="남양 남양골프랜드 화성 드라이버 220m 산악 가성비 실전티샷">
+          data-venue-id="8" data-distance="48" data-region="화성" data-single="true" data-unlimited="false" data-approach="not-recommended" data-keywords="남양 남양골프랜드 화성 드라이버 220m 산악 가성비 실전티샷">
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
@@ -1240,14 +1673,18 @@
           </div>
         </article>
 
-        <!-- 11. 영재 파3 골프랜드 -->
-        <article id="venue-card-10" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
-          data-venue-id="10" data-distance="66" data-region="여주" data-unlimited="true" data-approach="recommended" data-keywords="영재 영재파3 영재골프랜드 여주 18홀 무제한 종일 그린우수 어프로치 숏게임 웨지">
+        <!-- 13. 영재 파3 골프랜드 -->
+        <article id="venue-card-10" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-rose-200 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="10" data-distance="66" data-region="여주" data-single="false" data-unlimited="true" data-approach="recommended" data-keywords="영재 영재파3 영재골프랜드 여주 18홀 무제한 종일 그린우수 어프로치 숏게임 웨지 1인불가 조인필수">
+          <div class="absolute -top-3 right-6 bg-rose-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>⚠️</span>
+            <span>1인 단독 불가 (2인 이상 / 조인 필수)</span>
+          </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">10위 · 66km</span>
+                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">13위 · 66km</span>
                   <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 여주시</span>
                   <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-md">종일 무제한 가능 ♾️</span>
                 </div>
@@ -1270,17 +1707,24 @@
                 <span class="font-medium">종일 무제한 라운드</span>
                 <span class="font-bold text-emerald-700">주중 55,000원 / 주말 65,000원</span>
               </div>
+              <div class="flex justify-between items-center text-rose-600 font-semibold text-[11px] pt-1">
+                <span>※ 1인 단독 플레이 공식 불가 (안전·진행 규정상 2인 이상 또는 현장 조인 필수)</span>
+              </div>
             </div>
 
             <!-- Features -->
             <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-rose-600 font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 주의:</strong> 종일 무제한은 매우 우수하나 <strong>1인 단독 플레이는 불가</strong>하며, 혼자 방문 시 타 내장객과 조인(Join)하여 라운드해야 함</p>
+              </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
                 <p><strong>코스 구성:</strong> 18홀 구성, 전 홀 숏게임 위주 아기자기한 구성, 그린 관리 상태 최상</p>
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>이용 안내:</strong> 사전 예약 불가(현장 선착순 접수), 2인 이상 플레이 가능, 골프화 착용 필수</p>
+                <p><strong>이용 안내:</strong> 현장 선착순 접수(사전 예약 불가), 골프화 필수 착용, 문의: 031-884-7721</p>
               </div>
             </div>
           </div>
@@ -1296,7 +1740,7 @@
               <span class="text-[10px] text-blue-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-blue-100">최상급 그린 &amp; 종일 무제한</span>
             </div>
             <p class="text-[11px] leading-relaxed text-blue-900/90">
-              18홀 전 홀 숏게임 위주 코스이자 그린 컨디션이 우수하여 칩샷 및 러닝 어프로치의 스핀/런 반응 점검에 최적이며 종일 무제한 라운드가 가능합니다.
+              18홀 전 홀 숏게임 위주 코스이자 그린 컨디션이 우수하여 칩샷 및 러닝 어프로치의 스핀/런 반응 점검에 최적이며 종일 무제한 라운드가 가능합니다. (동반자 방문 추천)
             </p>
           </div>
 
@@ -1306,19 +1750,20 @@
           </div>
         </article>
 
-        <!-- 12. 미리내 파3 골프클럽 (par3-unlimited) -->
-        <article id="venue-card-11-mirinae" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-400/50 p-6 flex flex-col justify-between shadow-xs relative"
-          data-venue-id="11-mirinae" data-distance="70" data-region="양평" data-unlimited="true" data-approach="recommended" data-keywords="미리내 미리내CC 양평 지평면 골프마당 잔디티샷 무제한 1인플레이 어프로치 웨지 숏게임 2볼 투볼">
-          <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
-            어프로치 최고 추천 ⭐
+        <!-- 14. 미리내 파3 골프클럽 -->
+        <article id="venue-card-11-mirinae" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-500 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="11-mirinae" data-distance="70" data-region="양평" data-single="true" data-unlimited="true" data-approach="recommended" data-keywords="미리내 미리내CC 양평 지평면 골프마당 잔디티샷 무제한 1인플레이 어프로치 웨지 숏게임 2볼 투볼 겨울할인 동계">
+          <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>⭐</span>
+            <span>1인 단독 &amp; 무제한 최고추천 (잔디티샷·2볼 허용)</span>
           </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">70km</span>
-                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 양평군</span>
-                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-md">종일 무제한 가능 ♾️</span>
+                  <span class="px-2.5 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-md">14위 · 70km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">경기도 양평군 지평면</span>
+                  <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-md">전일권 무제한 ♾️</span>
                 </div>
                 <h3 class="text-lg font-bold text-gray-900">미리내 파3 골프클럽 (골프마당)</h3>
               </div>
@@ -1337,27 +1782,31 @@
             <!-- Price Box -->
             <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
               <div class="flex justify-between items-center text-gray-600">
-                <span class="font-medium">1.5시간(9홀) / 3시간(18홀)</span>
+                <span class="font-medium">1인 기준: 1.5h(9홀) / 3h(18홀)</span>
                 <span class="font-bold text-gray-800">9홀 2만(주말 2.3만) / 18홀 3.5만(주말 4.2만)</span>
               </div>
               <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
                 <span class="font-medium">전일권 무제한 (파3 + 인도어)</span>
-                <span class="font-bold text-emerald-700">주중 50,000원 / 주말 60,000원 (1인 기준)</span>
+                <span class="font-bold text-emerald-700">1인: 주중 50,000원 / 주말 60,000원</span>
               </div>
-              <div class="flex justify-between items-center text-gray-500 text-[11px] pt-1">
-                <span>※ 2인/3인 이상 동반 시 1인당 추가 할인 적용 (9홀 1.5만~, 18홀 2.8만~, 무제한 4만~)</span>
+              <div class="flex justify-between items-center text-emerald-700 font-semibold text-[11px] pt-1">
+                <span>❄️ 2월말 동계 할인/운영: 동계 시즌 특가 및 부대시설 패키지 (031-774-9019 사전 확인 필수)</span>
               </div>
             </div>
 
             <!-- Features -->
             <div class="space-y-2 text-xs text-gray-600 mb-4">
               <div class="flex items-start gap-1.5">
-                <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>코스 구성:</strong> 9홀 구성, 매트 티샷이 아닌 <strong>천연 잔디 티샷</strong> 가능, 별도 벙커 및 퍼팅 연습장</p>
+                <span class="text-emerald-700 font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 &amp; 2볼 공식 허용:</strong> <strong>1인 단독 라운드가 공식 가능</strong>하며, 혼자서 <strong>투볼(2-ball) 플레이</strong>가 허용되어 어프로치 연습량 2배 확보</p>
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>이용 안내:</strong> 전화 예약 필수, 1인 플레이 가능(투볼 플레이 원칙 운영), 전일권 무제한 이용</p>
+                <p><strong>천연 잔디 티샷:</strong> 인조매트가 아닌 <strong>천연 잔디에서 직접 디봇을 내며 티샷/어프로치</strong> 가능, 별도 벙커 및 퍼팅 연습장 완비</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>이용 안내:</strong> 전화 예약 필수 (031-774-9019), 파3+인도어 결합 전일권으로 하루 종일 실전 연습 가능</p>
               </div>
             </div>
           </div>
@@ -1373,13 +1822,13 @@
               <span class="text-[10px] text-emerald-800 font-semibold bg-white/90 px-2 py-0.5 rounded border border-emerald-200">천연잔디 티샷 · 2볼 공식 허용</span>
             </div>
             <p class="text-[11px] leading-relaxed text-emerald-900">
-              인조매트가 아닌 <strong>천연 잔디에서 직접 디봇</strong>을 내며 어프로치 샷이 가능하고, 1인 플레이 및 <strong>투볼(2-ball) 연습이 공식 허용</strong>된 최고의 숏게임 실전 연습장입니다.
+              인조매트가 아닌 <strong>천연 잔디에서 직접 디봇</strong>을 내며 어프로치 샷이 가능하고, 1인 플레이 및 <strong>투볼(2-ball) 연습이 공식 허용</strong>된 전국 최고의 숏게임 실전 연습장입니다.
             </p>
           </div>
 
           <!-- Highlight Point -->
           <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
-            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 매트가 아닌 천연 잔디에서 직접 티샷과 어프로치가 가능하며, 1인 플레이와 종일권 가성비가 가장 우수.
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 천연 잔디 티샷, 공식 2볼 플레이, 1인 단독 라운드 및 파3+인도어 전일 무제한까지 실전 숏게임 연습에 필요한 모든 조건을 갖춘 원탑 구장.
           </div>
         </article>
 
@@ -1447,9 +1896,73 @@
           </div>
         </article>
 
-        <!-- 14. 홍천파3골프랜드 (12위) -->
+        <!-- 신규 16위. 개미골프연습장 (개미파3) -->
+        <article id="venue-card-gaemi" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
+          data-venue-id="gaemi" data-distance="88" data-region="충청" data-single="true" data-unlimited="true" data-approach="recommended" data-keywords="개미 개미파3 개미골프연습장 당진 충남 인도어 타석 무제한 1인플레이 숏게임 어프로치">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">16위 · 88km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">충남 당진시 정미면</span>
+                  <span class="text-xs text-gray-400">약 70분</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">개미골프연습장 (개미파3)</h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-gray-600 bg-gray-100 rounded-lg shrink-0">
+                <span>041-354-2600</span>
+              </span>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">9홀 이용료</span>
+                <span class="font-bold text-gray-800">주중 약 20,000원 / 주말 약 25,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">무제한 / 추가 라운드</span>
+                <span class="font-bold text-emerald-700">시즌·현장 협의 (사전 전화 확인 필수)</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>시설 구성:</strong> 파3 9홀 코스 + 46타석(비거리 160m) 실외 드라이빙 레인지 + 야외 스크린골프</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 &amp; 무제한:</strong> 평일 및 여유 시간대 1인 플레이 가능, 상시 무제한권보다는 9홀/패키지 위주이므로 종일 연습 여부는 사전 문의 권장</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★☆</span>
+                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.2 rounded-full font-bold">추천</span>
+              </span>
+              <span class="text-[10px] text-blue-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-blue-100">타석+파3 결합</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-blue-900/90">
+              탁 트인 야외 타석에서 샷을 점검하고 파3에서 숏게임과 어프로치를 실전처럼 다듬기에 좋습니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 충남 당진권의 가성비 파3로, 실외 연습장과 파3를 함께 이용하기에 최적.
+          </div>
+        </article>
+
+        <!-- 17. 홍천파3골프랜드 -->
         <article id="venue-card-12" class="venue-card scroll-mt-20 bg-white rounded-2xl border border-gray-200 p-6 flex flex-col justify-between shadow-xs"
-          data-venue-id="12" data-distance="95" data-region="강원" data-unlimited="true" data-approach="recommended" data-keywords="홍천 홍천파3 홍천파3골프랜드 강원 무제한 종일권 1인플레이 친환경 어프로치 웨지 숏게임">
+          data-venue-id="12" data-distance="95" data-region="강원" data-single="true" data-unlimited="true" data-approach="recommended" data-keywords="홍천 홍천파3 홍천파3골프랜드 강원 무제한 종일권 1인플레이 친환경 어프로치 웨지 숏게임">
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
               <div>
@@ -1511,6 +2024,152 @@
           </div>
         </article>
 
+        <!-- 신규 18위. 충주파3골프클럽 -->
+        <article id="venue-card-chungju" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-300 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="chungju" data-distance="110" data-region="충청" data-single="true" data-unlimited="true" data-approach="recommended" data-keywords="충주 충주파3 충주파쓰리골프클럽 충북 무제한 종일권 1인플레이 가성비 숏게임 어프로치">
+          <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>⭐</span>
+            <span>전국 최저가 종일 무제한 &amp; 1인 가능</span>
+          </div>
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 bg-fairway text-white text-xs font-bold rounded-md">18위 · 110km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">충북 충주시 가금면</span>
+                  <span class="text-xs text-gray-400">약 85분</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">충주파3골프클럽 (충주파쓰리)</h3>
+              </div>
+              <span class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-gray-600 bg-gray-100 rounded-lg shrink-0">
+                <span>043-855-3330</span>
+              </span>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">9홀 이용료</span>
+                <span class="font-bold text-gray-800">약 15,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">종일 무제한 이용권</span>
+                <span class="font-bold text-emerald-700">주중 약 25,000원 ~ 30,000원 (초가성비)</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>1인 무제한 특화:</strong> 평일 <strong>1인 단독 라운드가 가능</strong>하며, 종일 무제한 요금이 2~3만 원대로 전국에서 가장 저렴한 수준</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>코스 구성:</strong> 9홀 천연 잔디 코스로, 소박하고 아담한 분위기 속에서 대기 압박 없이 무한 연습 가능</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>이용 팁:</strong> 시설은 다소 소박하나 오직 '어프로치 샷 연습량 채우기' 목적이라면 가성비 만족도 극상 (사전 전화 문의 권장)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-3 text-xs text-emerald-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-emerald-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★☆</span>
+                <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.2 rounded-full font-bold">추천</span>
+              </span>
+              <span class="text-[10px] text-emerald-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-emerald-100">초저가 무제한 반복</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-emerald-900/90">
+              비용 부담 없이 혼자서 하루 종일 웨지 거리별 스윙을 수십 번 반복 훈련하고 싶은 골퍼에게 안성맞춤입니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 1인 방문 가능 + 전국 최저가 수준의 종일 무제한 요금제로 하루 종일 숏게임 집중 훈련 가능.
+          </div>
+        </article>
+
+        <!-- 신규 19위. 에버힐 골프클럽 -->
+        <article id="venue-card-everhill" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-blue-300 p-6 flex flex-col justify-between shadow-xs relative"
+          data-venue-id="everhill" data-distance="120" data-region="충청" data-single="true" data-unlimited="false" data-approach="recommended" data-keywords="에버힐 에버힐골프클럽 에버힐GC 청주 충북 18홀 드라이버 1인플레이 나홀로골프 워킹 숏게임">
+          <div class="absolute -top-3 right-6 bg-blue-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
+            <span>👤</span>
+            <span>주중 1인 플레이 공식 허용 (18홀+드라이버)</span>
+          </div>
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 bg-blue-600 text-white text-xs font-bold rounded-md">19위 · 120km</span>
+                  <span class="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-md">충북 청주시 서원구</span>
+                  <span class="text-xs text-gray-400">약 85분</span>
+                </div>
+                <h3 class="text-lg font-bold text-gray-900">에버힐 골프클럽</h3>
+              </div>
+              <a href="http://www.everhillgc.com" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-fairway bg-fairway-light hover:bg-fairway hover:text-white rounded-lg transition-colors shrink-0">
+                <span>홈페이지</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <!-- Price Box -->
+            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 mb-4 text-xs space-y-1.5">
+              <div class="flex justify-between items-center text-gray-600">
+                <span class="font-medium">18홀 워킹 그린피</span>
+                <span class="font-bold text-gray-800">주중 45,000원 / 주말 55,000원</span>
+              </div>
+              <div class="flex justify-between items-center text-gray-600 pt-1 border-t border-gray-200/60">
+                <span class="font-medium">카트비 / 무제한 여부</span>
+                <span class="font-bold text-blue-700">수동 카트 무료 · 무제한 불가(18홀 라운드 단위)</span>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="space-y-2 text-xs text-gray-600 mb-4">
+              <div class="flex items-start gap-1.5">
+                <span class="text-blue-600 font-bold shrink-0">▪</span>
+                <p><strong>1인 플레이 특화:</strong> 충청권에서 드물게 <strong>주중 1인 플레이(나홀로 골퍼)를 공식 허용</strong>하여 혼자 집중 연습 가능</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>드라이버 티샷 홀:</strong> 18홀 정규 파3 코스 외에 <strong>320m 드라이버 티샷 이벤트 홀</strong>이 포함되어 있어 숏게임과 장타를 동시 점검</p>
+              </div>
+              <div class="flex items-start gap-1.5">
+                <span class="text-fairway font-bold shrink-0">▪</span>
+                <p><strong>이용 방식:</strong> 현장 선착순 접수(사전 예약 없음), 워킹 플레이로 운동량 충분, 문의: 0507-1374-0370</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Approach Box -->
+          <div class="bg-blue-50/80 border border-blue-200/80 rounded-xl p-3 text-xs text-blue-950 mb-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-blue-900 flex items-center gap-1.5">
+                <span>🎯 어프로치 추천:</span>
+                <span class="text-amber-500 font-bold">★★★★☆</span>
+                <span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.2 rounded-full font-bold">추천</span>
+              </span>
+              <span class="text-[10px] text-blue-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-blue-100">18홀 워킹 숏게임</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-blue-900/90">
+              18개 홀의 다양한 경사와 거리에서 실전 어프로치 감각을 끌어올릴 수 있으며, 혼자 걸으며 숏게임 훈련에 온전히 몰입하기에 좋습니다.
+            </p>
+          </div>
+
+          <!-- Highlight Point -->
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 충청권 최고의 1인 플레이 명소로, 18홀 정규 숏게임 코스와 드라이버 이벤트 홀을 합리적인 가격에 이용 가능.
+          </div>
+        </article>
+
       </div>
 
       <!-- Empty State -->
@@ -1562,9 +2221,17 @@
 
         // 1. Tab condition
         let tabMatch = true;
+        const isSingle = card.dataset.single === 'true';
+
         if (currentTab === 'distance') {
-          // Exclude the 2 venues that are only in unlimited list without rank in practice.txt (ipo, mirinae)
-          tabMatch = !venueId.includes('ipo') && !venueId.includes('mirinae');
+          // Distance tab shows all venues sorted by distance
+          tabMatch = true;
+        } else if (currentTab === 'single-unlimited') {
+          // Both 1-person play & unlimited available
+          tabMatch = isSingle && isUnlimited;
+        } else if (currentTab === 'single') {
+          // 1-person play allowed
+          tabMatch = isSingle;
         } else if (currentTab === 'approach') {
           tabMatch = card.dataset.approach === 'recommended';
         } else if (currentTab === 'unlimited') {
