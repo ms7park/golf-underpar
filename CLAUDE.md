@@ -21,3 +21,5 @@
    - `docs/` 하위의 원본 텍스트 데이터(`docs/lesson/`, `docs/practice/`, `docs/fieldnotes/`, `docs/par3-practice/`, `docs/main.txt`)와 웹페이지 내용이 항상 일치하도록 동기화합니다.
 3. **Change Log Maintenance**:
    - 중요한 변경 사항은 항상 [HELP](file:///Users/user/CursorProjects/golf-underpar/HELP) 파일 하단에 작업 날짜와 내용을 기록합니다.
+4. **Git Push Policy (`develop` + `main`)**:
+   - 푸시 요청 시 항상 `develop`과 `main` 브랜치 모두에 반영·푸시합니다 (`main`에 `develop` 병합 후 `origin main` 푸시, 이후 `develop` 브랜치로 복귀해 `origin develop` 푸시).
