@@ -9,3 +9,4 @@
 - Tech Stack: HTML5, Tailwind CSS, Vanilla JavaScript
 - Maintain data synchronization between `docs/` text files and `index.html` / `par3/index.html`.
 - Keep documentation up to date in `HELP` file.
+- When pushing changes, always merge `develop` into `main` and push both `origin main` and `origin develop` (then return to `develop`).
