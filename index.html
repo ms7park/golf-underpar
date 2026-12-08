@@ -19,7 +19,7 @@
           },
           fontFamily: {
             sans: ['"Pretendard"', 'system-ui', '-apple-system', 'sans-serif'],
-          }기존
+          }
         }
       }
     }
@@ -5667,11 +5667,448 @@
         <!-- Container for Paginated Practice Cards -->
         <div id="practice-logs-container" class="space-y-6">
 
-          <!-- Log: 2026.10.02 Wedges (SW/AW/PW) & 9 Iron 20m~100m Distance Practice (Latest) -->
+          <!-- Log: 2026.12.07 ~ 12.08 Iron (7I / 8I / 9I) Practice & Launch Monitor Analysis (Latest) -->
+          <article class="practice-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden p-6" data-page="1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
+              <time class="text-base font-bold text-fairway-dark">2026. 12. 07 ~ 12. 08 — 7·8·9번 아이언(7I/8I/9I) 연습 영상 &amp; 런치모니터 스윙 데이터 비교 분석</time>
+              <span class="px-3 py-1 bg-fairway-light text-fairway text-xs font-bold rounded-full">최신 연습</span>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm text-gray-700">
+              <p class="text-gray-600">
+                12월 7일(7I 2샷)과 12월 8일(7I·8I·9I 각 1샷) 총 5개 샷의 정면·측면 스윙 영상과 런치모니터 실측 데이터를 클럽별로 비교 분석함. 7번 아이언은 볼스피드(44.1→45.5m/s)와 캐리(124.6→128.8m)가 꾸준히 상승했으나, 12/07 유지되던 인-인 패스가 12/08 전 클럽에서 아웃-인으로 회귀하며 8I·9I 거리 및 백스핀 역전 현상이 나타남.
+              </p>
+
+              <!-- Club Summary Cards -->
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-gray-900 text-sm">7번 아이언 (7I · 3샷)</p>
+                    <span class="px-2 py-0.5 bg-fairway-light text-fairway text-[11px] font-bold rounded">124.6~128.8m</span>
+                  </div>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• <strong>12/07 #1:</strong> 캐리 124.6m / 비거리 133.3m / 44.1m/s (인-인 · 닫힘 · 풀 훅)</li>
+                    <li>• <strong>12/07 #2:</strong> 캐리 128.1m / 비거리 135.8m / 45.0m/s (인-인 · 닫힘 · 풀 훅)</li>
+                    <li>• <strong>12/08:</strong> 캐리 128.8m / 비거리 135.3m / 45.5m/s / Apex 28.5m (아웃-인 · 스퀘어 · 페이드 R616)</li>
+                  </ul>
+                </div>
+                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-gray-900 text-sm">8번 아이언 (8I · 1샷)</p>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">111.9 / 120.0m</span>
+                  </div>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• <strong>12/08:</strong> 볼스피드 40.9m/s / Apex 22.1m / 발사각 25.1° / 백스핀 4,558rpm</li>
+                    <li>• <strong>구질:</strong> 아웃-인 + 스퀘어(방향 L1.3°), 사이드스핀 <strong>R705rpm</strong> 강한 페이드/슬라이스</li>
+                    <li>• <strong>진단:</strong> 깎아치기 에너지 손실로 7I과 16.9m 갭 발생 및 9I 대비 거리 역전</li>
+                  </ul>
+                </div>
+                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-gray-900 text-sm">9번 아이언 (9I · 1샷)</p>
+                    <span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">112.6 / 120.5m</span>
+                  </div>
+                  <ul class="text-xs text-gray-600 space-y-1">
+                    <li>• <strong>12/08:</strong> 볼스피드 40.5m/s / Apex 26.4m / 발사각 <strong>29.8°</strong> / 백스핀 <strong>3,531rpm</strong></li>
+                    <li>• <strong>구질:</strong> 아웃-인 + 닫힘(사이드 L69rpm), 방향각 <strong>L4.6°</strong> 스트레이트 풀</li>
+                    <li>• <strong>진단:</strong> 고발사·저스핀(런 7.9m) 스쿠핑 패턴 — 핸드 퍼스트 다운블로우 보강 필요</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Swing Data Comparison Table -->
+              <div class="overflow-x-auto rounded-xl border border-gray-200">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead class="bg-fairway-dark text-white">
+                    <tr>
+                      <th class="py-2.5 px-3 font-semibold whitespace-nowrap">항목 (Metrics)</th>
+                      <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">7I (12/07 #1)</th>
+                      <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">7I (12/07 #2)</th>
+                      <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">7I (12/08)</th>
+                      <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">8I (12/08)</th>
+                      <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap">9I (12/08)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">비거리 (Total)</td>
+                      <td class="py-2 px-3 text-right font-bold text-fairway-dark">133.3 m</td>
+                      <td class="py-2 px-3 text-right font-bold text-fairway-dark">135.8 m</td>
+                      <td class="py-2 px-3 text-right font-bold text-fairway-dark">135.3 m</td>
+                      <td class="py-2 px-3 text-right font-bold text-amber-700">120.0 m</td>
+                      <td class="py-2 px-3 text-right font-bold text-amber-700">120.5 m</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 bg-gray-50/50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">캐리 (Carry)</td>
+                      <td class="py-2 px-3 text-right font-semibold">124.6 m</td>
+                      <td class="py-2 px-3 text-right font-semibold">128.1 m</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">128.8 m</td>
+                      <td class="py-2 px-3 text-right font-semibold text-amber-700">111.9 m</td>
+                      <td class="py-2 px-3 text-right font-semibold">112.6 m</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">런 (Run)</td>
+                      <td class="py-2 px-3 text-right">8.7 m</td>
+                      <td class="py-2 px-3 text-right">7.7 m</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">6.5 m</td>
+                      <td class="py-2 px-3 text-right">8.1 m</td>
+                      <td class="py-2 px-3 text-right">7.9 m</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 bg-gray-50/50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">최고 높이 (Apex)</td>
+                      <td class="py-2 px-3 text-right">23.4 m</td>
+                      <td class="py-2 px-3 text-right">25.1 m</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">28.5 m</td>
+                      <td class="py-2 px-3 text-right text-amber-700">22.1 m</td>
+                      <td class="py-2 px-3 text-right">26.4 m</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">볼 스피드</td>
+                      <td class="py-2 px-3 text-right">44.1 m/s</td>
+                      <td class="py-2 px-3 text-right">45.0 m/s</td>
+                      <td class="py-2 px-3 text-right font-bold text-fairway">45.5 m/s</td>
+                      <td class="py-2 px-3 text-right text-amber-700">40.9 m/s</td>
+                      <td class="py-2 px-3 text-right">40.5 m/s</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 bg-gray-50/50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">발사각</td>
+                      <td class="py-2 px-3 text-right">22.3°</td>
+                      <td class="py-2 px-3 text-right">22.6°</td>
+                      <td class="py-2 px-3 text-right">24.7°</td>
+                      <td class="py-2 px-3 text-right">25.1°</td>
+                      <td class="py-2 px-3 text-right font-semibold text-amber-700">29.8°</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">백스핀</td>
+                      <td class="py-2 px-3 text-right">4,727 rpm</td>
+                      <td class="py-2 px-3 text-right">4,780 rpm</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">5,072 rpm</td>
+                      <td class="py-2 px-3 text-right text-amber-700">4,558 rpm</td>
+                      <td class="py-2 px-3 text-right font-bold text-red-600">3,531 rpm</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 bg-gray-50/50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">사이드스핀</td>
+                      <td class="py-2 px-3 text-right">L387 rpm</td>
+                      <td class="py-2 px-3 text-right">L462 rpm</td>
+                      <td class="py-2 px-3 text-right text-orange-700">R616 rpm</td>
+                      <td class="py-2 px-3 text-right font-bold text-red-600">R705 rpm</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">L69 rpm</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">방향각</td>
+                      <td class="py-2 px-3 text-right">L3.0°</td>
+                      <td class="py-2 px-3 text-right">L2.6°</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">L0.9°</td>
+                      <td class="py-2 px-3 text-right">L1.3°</td>
+                      <td class="py-2 px-3 text-right font-bold text-red-600">L4.6°</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50 bg-gray-50/50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">클럽 패스</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">인-인</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">인-인</td>
+                      <td class="py-2 px-3 text-right font-semibold text-red-600">아웃-인</td>
+                      <td class="py-2 px-3 text-right font-semibold text-red-600">아웃-인</td>
+                      <td class="py-2 px-3 text-right font-semibold text-red-600">아웃-인</td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                      <td class="py-2 px-3 font-semibold text-gray-800">페이스 앵글</td>
+                      <td class="py-2 px-3 text-right text-amber-700">닫힘</td>
+                      <td class="py-2 px-3 text-right text-amber-700">닫힘</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">스퀘어</td>
+                      <td class="py-2 px-3 text-right font-semibold text-fairway">스퀘어</td>
+                      <td class="py-2 px-3 text-right text-amber-700">닫힘</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Key Correction Summary Box -->
+              <div class="bg-fairway-light/40 p-3.5 rounded-xl border border-fairway/20 text-xs space-y-1.5">
+                <p class="font-bold text-fairway-dark">💡 핵심 교정 포인트 (레슨 18/19일차 연계)</p>
+                <p class="text-gray-700">• <strong>아웃-인 패스 재교정:</strong> 12/08 전 클럽 아웃-인 회귀 방지 — 매 샷 스퀘어 스탠스 점검, 백스윙 탑에서 왼쪽 골반 7~8시 선행 회전(Hip Clearing) 및 오른쪽 어깨를 허리 뒤쪽에 남기는 우측 사이드 벤드 유지.</p>
+                <p class="text-gray-700">• <strong>8I·9I 백스핀 복원 &amp; 갭핑 정상화:</strong> 8I 슬라이스 손실(R705rpm) 및 9I 저스핀(3,531rpm)·고발사(29.8°) 스쿠핑 교정 — 핸드 퍼스트 + 공 앞쪽 디보트 다운블로우 임팩트로 10m 갭 회복.</p>
+                <p class="text-gray-700">• <strong>페이스 중립화:</strong> 12/07 7I 닫힘(풀 훅) 및 12/08 9I 풀(L4.6°) 방지를 위해 임팩트 존에서 왼 손등이 타겟을 향한 상태로 길게 통과하는 익스텐션 릴리스 적용.</p>
+              </div>
+
+              <!-- Expandable Swing Videos & Launch Monitor Images by Club -->
+              <details class="group rounded-xl border border-gray-200 bg-gray-50/70 overflow-hidden">
+                <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-fairway-dark hover:bg-fairway-light/30 transition-colors">
+                  <span class="flex items-center gap-2">
+                    <span>🎬</span>
+                    <span>클럽별 스윙 영상(정면·측면) &amp; 런치모니터 원본 이미지 펼쳐보기 (5샷 · 15개 파일)</span>
+                  </span>
+                  <span class="text-xs font-semibold text-fairway group-open:hidden">펼치기 ▾</span>
+                  <span class="text-xs font-semibold text-fairway hidden group-open:inline">접기 ▴</span>
+                </summary>
+                <div class="p-4 pt-2 space-y-5 border-t border-gray-200 bg-white">
+
+                  <!-- Club Group 1: Iron 7 -->
+                  <div class="space-y-4">
+                    <h4 class="text-xs sm:text-sm font-bold text-fairway-dark flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 bg-fairway text-white text-[11px] font-bold rounded-full">Iron 7</span>
+                      <span>7번 아이언 (12/07 2샷 · 12/08 1샷)</span>
+                    </h4>
+
+                    <!-- 7I: 2026.12.07 #1 -->
+                    <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+                        <span class="font-bold text-xs sm:text-sm text-gray-900">2026.12.07 #1 — 7번 아이언 (인-인 / 닫힘)</span>
+                        <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-gray-200">캐리 124.6m / 비거리 133.3m / 볼스피드 44.1m/s</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758258/2026_12_07_07_04_44_e2qvic.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758258/2026_12_07_07_04_46_roiegj.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                          <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                            <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1796758259/20261207_070500_igs1dv.jpg" alt="2026.12.07 7번 아이언 #1 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                            <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-lg p-3 border border-green-200">
+                          <p class="font-bold text-green-700 mb-0.5">👍 장점</p>
+                          <p class="text-gray-700">스퀘어 스탠스·센터드 피벗으로 안정적인 인-인 패스 유지, 일관된 발사각(22.3°)과 44.1m/s 볼스피드 확보.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-orange-200">
+                          <p class="font-bold text-orange-700 mb-0.5">🛠️ 교정</p>
+                          <p class="text-gray-700">페이스 닫힘(방향 L3.0° · 사이드 L387rpm 풀 훅) 완화 및 다운블로우 컴프레션으로 백스핀(4,727rpm) 보강.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 7I: 2026.12.07 #2 -->
+                    <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+                        <span class="font-bold text-xs sm:text-sm text-gray-900">2026.12.07 #2 — 7번 아이언 (인-인 / 닫힘)</span>
+                        <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-gray-200">캐리 128.1m / 비거리 135.8m / 볼스피드 45.0m/s</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758258/2026_12_07_07_09_13_kcp9em.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758258/2026_12_07_07_09_16_xofl3q.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                          <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                            <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1796758259/20261207_070933_aphlch.jpg" alt="2026.12.07 7번 아이언 #2 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                            <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-lg p-3 border border-green-200">
+                          <p class="font-bold text-green-700 mb-0.5">👍 장점</p>
+                          <p class="text-gray-700">1차 샷 대비 볼스피드(+0.9m/s), 캐리(+3.5m), Apex(25.1m) 고르게 상승하며 인-인 패스 일관성 유지.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-orange-200">
+                          <p class="font-bold text-orange-700 mb-0.5">🛠️ 교정</p>
+                          <p class="text-gray-700">페이스 닫힘 반복(L462rpm 풀 훅) — 그립 스트롱 점검 및 끝까지 여는 힙 클리어링으로 손목 덮힘 억제.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- 7I: 2026.12.08 -->
+                    <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+                        <span class="font-bold text-xs sm:text-sm text-gray-900">2026.12.08 — 7번 아이언 (아웃-인 / 스퀘어)</span>
+                        <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-gray-200">캐리 128.8m / 비거리 135.3m / 볼스피드 45.5m/s</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758413/2026_12_08_06_59_18_sbhp4p.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758414/2026_12_08_06_59_21_kv3cdw.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                          <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                            <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1796758415/20261208_065933_ab1vep.jpg" alt="2026.12.08 7번 아이언 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                            <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-lg p-3 border border-green-200">
+                          <p class="font-bold text-green-700 mb-0.5">👍 장점</p>
+                          <p class="text-gray-700">7I 최고 지표(볼스피드 45.5m/s, 캐리 128.8m, Apex 28.5m, 백스핀 5,072rpm, 런 6.5m) 및 스퀘어 페이스(L0.9°) 정렬.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-orange-200">
+                          <p class="font-bold text-orange-700 mb-0.5">🛠️ 교정</p>
+                          <p class="text-gray-700">아웃-인 패스 회귀로 인한 강한 페이드(R616rpm) 교정 — 우측 어깨 뒤쪽 유지 및 인-인 궤도 복원.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Club Group 2: Iron 8 -->
+                  <div class="space-y-3">
+                    <h4 class="text-xs sm:text-sm font-bold text-fairway-dark flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 bg-fairway text-white text-[11px] font-bold rounded-full">Iron 8</span>
+                      <span>8번 아이언 (12/08 1샷)</span>
+                    </h4>
+                    <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+                        <span class="font-bold text-xs sm:text-sm text-gray-900">2026.12.08 — 8번 아이언 (아웃-인 / 스퀘어)</span>
+                        <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-gray-200">캐리 111.9m / 비거리 120.0m / 볼스피드 40.9m/s</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758400/2026_12_08_06_56_41_yf20nc.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758400/2026_12_08_06_56_44_o2fa8l.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                          <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                            <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1796758402/20261208_065655_xjzji8.jpg" alt="2026.12.08 8번 아이언 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                            <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-lg p-3 border border-green-200">
+                          <p class="font-bold text-green-700 mb-0.5">👍 장점</p>
+                          <p class="text-gray-700">스퀘어 페이스 및 방향각 L1.3°로 초기 출발 방향 안정적 형성.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-orange-200">
+                          <p class="font-bold text-orange-700 mb-0.5">🛠️ 교정</p>
+                          <p class="text-gray-700">강한 아웃-인 슬라이스(R705rpm) 및 낮은 백스핀(4,558rpm)으로 인한 거리 손실(9I 대비 역전) 교정 필수.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Club Group 3: Iron 9 -->
+                  <div class="space-y-3">
+                    <h4 class="text-xs sm:text-sm font-bold text-fairway-dark flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 bg-fairway text-white text-[11px] font-bold rounded-full">Iron 9</span>
+                      <span>9번 아이언 (12/08 1샷)</span>
+                    </h4>
+                    <div class="bg-gray-50 rounded-xl border border-gray-200 p-4 space-y-3">
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200">
+                        <span class="font-bold text-xs sm:text-sm text-gray-900">2026.12.08 — 9번 아이언 (아웃-인 / 닫힘)</span>
+                        <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-gray-200">캐리 112.6m / 비거리 120.5m / 볼스피드 40.5m/s</span>
+                      </div>
+                      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758298/2026_12_08_06_41_52_hoaye6.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-5">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상</p>
+                          <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                            <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                              <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1796758299/2026_12_08_06_41_54_licx3q.mp4" type="video/mp4">
+                            </video>
+                          </div>
+                        </div>
+                        <div class="md:col-span-2 flex flex-col">
+                          <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                          <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                            <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1796758300/20261208_064205_jz6xjd.jpg" alt="2026.12.08 9번 아이언 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                            <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="grid md:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white rounded-lg p-3 border border-green-200">
+                          <p class="font-bold text-green-700 mb-0.5">👍 장점</p>
+                          <p class="text-gray-700">9I 목표 스탯(캐리 110m / 비거리 120m / 볼스피드 40m/s) 달성 및 사이드스핀(L69rpm) 최소화.</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-3 border border-orange-200">
+                          <p class="font-bold text-orange-700 mb-0.5">🛠️ 교정</p>
+                          <p class="text-gray-700">방향각 L4.6° 스트레이트 풀 교정 및 고발사(29.8°)·저스핀(3,531rpm) 스쿠핑 억제를 위한 핸드 퍼스트 다운블로우 필수.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </details>
+
+              <!-- Media link banner -->
+              <div class="p-3.5 bg-fairway-light/30 rounded-xl border border-fairway/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="space-y-0.5">
+                  <p class="text-xs font-bold text-fairway-dark flex items-center gap-1.5">
+                    <span>📂</span>
+                    <span>Cloudinary 원본 미디어 폴더 (2026.12.07 · 2026.12.08)</span>
+                  </p>
+                  <p class="text-[11px] text-gray-600">
+                    상세 기록은 <code class="bg-white px-1.5 py-0.5 rounded border border-gray-200">docs/practice/20261208-iron.txt</code>와 동기화되어 있습니다.
+                  </p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                  <a href="https://console.cloudinary.com/app/c-e9ce328f0f28ab6c3c356762abc263/assets/media_library/folders/d12b912175094e8b70191e6f0059487dad?view_mode=list" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 bg-fairway text-white text-xs font-bold rounded-lg hover:bg-fairway-dark transition-colors shadow-xs">
+                    <span>12/07 폴더</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                  <a href="https://console.cloudinary.com/app/c-e9ce328f0f28ab6c3c356762abc263/assets/media_library/folders/d12b910b100974724506e59afc8db0bd2b?view_mode=list" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 bg-fairway text-white text-xs font-bold rounded-lg hover:bg-fairway-dark transition-colors shadow-xs">
+                    <span>12/08 폴더</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Log: 2026.10.02 Wedges (SW/AW/PW) & 9 Iron 20m~100m Distance Practice -->
           <article class="practice-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden p-6" data-page="1">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
               <time class="text-base font-bold text-fairway-dark">2026. 10. 02 — 웨지(SW/AW/PW) 및 9번 아이언 20m~100m 비거리별 연습 &amp; 스윙 분석</time>
-              <span class="px-3 py-1 bg-fairway-light text-fairway text-xs font-bold rounded-full">최신 연습</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-full">웨지/9I 연습</span>
             </div>
             <div class="space-y-4 text-xs sm:text-sm text-gray-700">
               <p class="text-gray-600">
@@ -6259,6 +6696,7 @@
           item.classList.remove('hidden');
         } else {
           item.classList.add('hidden');
+          item.querySelectorAll('video').forEach(v => v.pause());
         }
       });
 
