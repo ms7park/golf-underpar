@@ -23,3 +23,5 @@
    - 중요한 변경 사항은 항상 [HELP](file:///Users/user/CursorProjects/golf-underpar/HELP) 파일 하단에 작업 날짜와 내용을 기록합니다.
 4. **Git Push Policy (`develop` + `main`)**:
    - 푸시 요청 시 항상 `develop`과 `main` 브랜치 모두에 반영·푸시합니다 (`main`에 `develop` 병합 후 `origin main` 푸시, 이후 `develop` 브랜치로 복귀해 `origin develop` 푸시).
+5. **Cloudinary API Credentials (`~/.env`)**:
+   - Cloudinary 인증 정보(`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`)는 `~/.env` (`/Users/user/.env`)에 저장되어 있습니다. Cloudinary 콘솔 폴더 URL(`/folders/<external_id>`)이 주어지면 다시 묻지 말고 `~/.env`를 로드해 Cloudinary Admin API로 직접 파일 목록과 `res.cloudinary.com` URL을 조회합니다.

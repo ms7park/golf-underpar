@@ -24,4 +24,5 @@
 2. **안전성 및 최적화**: 코드 변경 및 명령어 실행 시 프로젝트의 기본 작동 방식을 존중하며, 최선의 웹/소프트웨어 설계 표준을 준수합니다.
 3. **작업 내역 공유**: 수정/생성한 주요 내용 및 실행한 명령어 결과에 대해 사용자에게 명확한 요약을 제공합니다.
 4. **Git 푸시 원칙 (`develop` + `main` 동시 반영)**: 변경 사항을 푸시할 때는 항상 **`develop`과 `main` 브랜치 모두에 푸시**합니다. (`develop` 커밋 후 `main`을 `origin/main`과 동기화하고 `develop`을 병합해 `origin main` 푸시 → `develop` 복귀 후 `origin develop` 푸시)
+5. **Cloudinary API 키 위치 (`~/.env`)**: Cloudinary API 키(`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`)는 항상 사용자 홈 디렉토리의 `~/.env` (`/Users/user/.env`)에 저장되어 있습니다. `console.cloudinary.com/.../folders/<external_id>` URL을 전달받으면 사용자에게 키나 브라우저 접근을 다시 묻지 말고 즉시 `~/.env`를 읽어 Cloudinary Admin API(`folders`에서 `external_id` 매칭 → `resources/by_asset_folder`)로 개별 `res.cloudinary.com` URL과 이미지를 조회합니다.
 

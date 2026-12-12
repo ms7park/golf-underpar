@@ -10,3 +10,4 @@
 - Maintain data synchronization between `docs/` text files and `index.html` / `par3/index.html`.
 - Keep documentation up to date in `HELP` file.
 - When pushing changes, always merge `develop` into `main` and push both `origin main` and `origin develop` (then return to `develop`).
+- Cloudinary API credentials (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) are stored in `~/.env` (`/Users/user/.env`). When given a `console.cloudinary.com/.../folders/<external_id>` URL, read `~/.env` directly and query the Cloudinary Admin API without asking the user again.

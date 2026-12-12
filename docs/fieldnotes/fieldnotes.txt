@@ -74,3 +74,45 @@
   - 드라이버 연습이 가장 필요해 보이며, 아이언 -> 유틸리티 -> 드라이버 연습을 통하여 안정성을 증가시킬 예정이다.
   - 최종 스코어: 94타.
 
+2026.12.12 - 충주파3골프클럽 : 어프로치연습 (단독/종일)
+ 0) hole1 ~ 7 : 홀별 코스 정보 및 사진 (총 7홀 / 30m ~ 140m, 총 18장)
+  (1) Hole 1 - 35m (오르막 어프로치 홀 · 좌측 경사/배수로, 대형 연습용 홀컵)
+   - 티박스 → 핀 (35m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103850/20261212_103504_sh5oqy.jpg
+   - 그린 전경 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103850/20261212_103936_uifisz.jpg
+   - 핀 → 티박스 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103854/20261212_103954_qlbvjl.jpg
+   - 홀컵/핀 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103855/20261212_105132_jgajsx.jpg
+   - 티박스 연습볼 세팅 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103873/20261212_112745_gir7pk.jpg
+  (2) Hole 2 - 30m (표지석 30m · 좌우 나무로 감싸인 좁은 직선 숏 어프로치 홀)
+   - 티박스 (30m 표지석) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103854/20261212_110242_uj9grq.jpg
+   - 티박스 → 핀 (30m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103860/20261212_110250_sz1yfl.jpg
+  (3) Hole 3 - 40m (표지석 40m · 좌측 언덕·우측 방망 경계의 평탄한 직선 어프로치 홀)
+   - 티박스 (40m 표지석) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103864/20261212_110526_hsu33z.jpg
+   - 티박스 → 핀 (40m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103865/20261212_110533_dxgzhd.jpg
+  (4) Hole 4 - 85m (완만한 오르막 · 좌측 산비탈·우측 그물망, 웨지 풀샷/숏아이언 홀)
+   - 티박스 → 핀 (85m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103858/20261212_104208_wtlhrn.jpg
+   - 핀 → 티박스 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103859/20261212_105125_ubosqq.jpg
+  (5) Hole 5 - 65m (평지성 65m 웨지 컨트롤 홀 · 매트 없는 천연잔디 티샷, 우측 수풀/OB 주의)
+   - 티박스 → 핀 (65m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103866/20261212_122447_fwjmki.jpg
+  (6) Hole 6 - 그린앞 120m / 그린뒤 140m (최장 7~9번 아이언 홀 · 전방 수풀/계곡 넘기는 캐리 샷, 볼 분실 주의)
+   - 티박스 (그린앞 120m / 그린뒤 140m 표지석) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103872/20261212_122608_amsb1e.jpg
+   - 티박스 → 핀 (140m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103871/20261212_122616_hqil5n.jpg
+   - 티박스 연습볼 세팅 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103873/20261212_114757_ubrv79.jpg
+  (7) Hole 7 - 30m / 40m (표지석 40m · 안내판 42m · 상단 40m 및 전방 30m 2개 티박스에서 내리막 그린 공략)
+   - 티박스 (40m 표지석 · 7번홀 42m 안내판) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103875/20261212_123907_lpi33q.jpg
+   - 티박스 → 핀 (40m 상단 티박스) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103872/20261212_123912_yqrwlr.jpg
+   - 티박스 → 핀 (30m 전방 티박스) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1797103875/20261212_123931_bmvnrq.jpg
+ 1) 어프로치 (웨지)
+  - 기존에 사용하던 오픈 스탠스 대신 스퀘어 스탠스(Square Stance)로 변경하여 실전 감각을 익혔다.
+ 2) 9번 / 7번 아이언
+  - 연습장(매트)에서 연습할 때와 달리 실전에서는 거리, 방향, 정확도가 전반적으로 크게 흔들렸다.
+  - 특히 티박스가 아닌 잔디 위에서의 스윙 시 밑땅(뒤땅, Fat Shot)이 많이 발생했다.
+ 3) 원인 분석 및 추천 연습 방법 (잔디 위 밑땅·방향성 극복)
+  - 원인: 연습장 매트에서는 공 뒤를 약간 먼저 쳐도 클럽이 미끄러져 정타처럼 나가지만(12/08 9I 저백스핀 3,531rpm·고발사각 29.8°), 잔디 위에서는 스윙 최저점(Low Point)이 공 뒤에 형성되면 바로 밑땅으로 연결된다.
+  - [드릴 1] 수건/테이프 저점 교정 드릴: 연습장 매트에서 공 뒤 5~10cm 지점에 얇은 수건(또는 종이·테이프)을 두고, 건드리지 않은 채 공과 공 앞쪽 바닥만 치는 연습.
+  - [드릴 2] 볼 퍼스트(Ball First) & 왼발 체중 이동: 임팩트 시 체중이 왼발(70~80%)로 확실히 이동되고 핸드 퍼스트(Forward Lean) 자세로 공을 먼저 압박한 뒤 공 앞쪽을 스치듯('딱-쓱' 소리) 타격하는 감각 훈련.
+  - [드릴 3] 3/4 컴팩트 스윙 정타 훈련: 잔디 위 풀스윙 시 욕심으로 축이 흔들리거나 아웃-인으로 엎어치기 쉬우므로, 레슨 18/19일차 루틴(스퀘어 스탠스 + 센터드 피벗 + 왼쪽 골반 선행 클리어링)을 70~80% 힘의 3/4 스윙으로 적용해 정타율과 방향성부터 고정.
+  - [드릴 4] 실전 잔디 적응 루틴: 연습 스윙 시 잔디를 스치는 최저점이 항상 공 앞쪽인지 확인한 뒤 샷에 들어가며, 파3 재도전 시에도 하프~3/4 스윙으로 정타를 만든 뒤 점진적으로 스윙 크기를 키울 것.
+ 10) 종합
+  - 단독/종일 코스로 스퀘어 스탠스 어프로치 감각을 실전에서 집중적으로 익혔다.
+  - 9번·7번 아이언의 잔디 위 밑땅과 정확도 난조로 공 30개 중 약 25개를 잃어버렸다.
+  - 연습장에서 저점 교정(볼 퍼스트)과 3/4 스윙 정타 연습을 충분히 쌓은 뒤 다시 도전할 계획이며, 다음 방문 시에는 여분의 공을 훨씬 넉넉하게(50개 이상) 준비해야겠다.
