@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>수도권 Par3 연습장 가이드 — golf-underpar</title>
+  <script>
+    if (window.location.pathname.endsWith('/par3')) {
+      window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -52,17 +57,17 @@
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-xs">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="flex items-center justify-between h-16">
-        <a href="/" class="flex items-center gap-2 group">
+        <a href="../index.html" class="flex items-center gap-2 group">
           <span class="w-8 h-8 rounded-full bg-fairway flex items-center justify-center text-white text-sm font-bold shadow">⛳</span>
           <span class="text-lg font-bold text-fairway-dark tracking-tight group-hover:text-fairway transition-colors">golf-underpar</span>
           <span class="text-xs bg-fairway-light text-fairway font-semibold px-2 py-0.5 rounded-full ml-1">Par3 Guide</span>
         </a>
         <div class="flex items-center gap-2 sm:gap-3">
-          <button type="button" onclick="document.getElementById('tab-visited').click(); document.getElementById('venues-container').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/20 transition-colors">
+          <button type="button" onclick="showVisitedVenues()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/20 transition-colors">
             <span>📝</span>
             <span>방문 후기 (1)</span>
           </button>
-          <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-gray-700 hover:text-fairway hover:bg-fairway-light border border-gray-200 transition-colors">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-gray-700 hover:text-fairway hover:bg-fairway-light border border-gray-200 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
@@ -654,7 +659,7 @@
                       <span>충주파3골프클럽</span>
                       <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">주말 1인 무제한 ⭐</span>
                     </a>
-                    <a href="/par3/reviews/chungju.html" class="text-[10px] bg-fairway text-white hover:bg-fairway-accent px-1.5 py-0.5 rounded font-semibold transition-colors">
+                    <a href="reviews/chungju.html" class="text-[10px] bg-fairway text-white hover:bg-fairway-accent px-1.5 py-0.5 rounded font-semibold transition-colors">
                       📝 방문후기 →
                     </a>
                   </div>
@@ -788,7 +793,7 @@
             <div class="space-y-1">
               <p>
                 <strong class="text-emerald-900">주말 1인 단독 &amp; 무제한 BEST:</strong>
-                주중 2.5만/주말 3만(공사 할인 중) 실측 7홀(30~140m) 무제한 <strong class="text-emerald-700">충북 충주파3</strong>(<a href="/par3/reviews/chungju.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/12 방문후기 →</a>), 천연 잔디 티샷 &amp; 2볼 허용 <strong class="text-emerald-700">양평 미리내</strong>를 추천합니다!
+                주중 2.5만/주말 3만(공사 할인 중) 실측 7홀(30~140m) 무제한 <strong class="text-emerald-700">충북 충주파3</strong>(<a href="reviews/chungju.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/12 방문후기 →</a>), 천연 잔디 티샷 &amp; 2볼 허용 <strong class="text-emerald-700">양평 미리내</strong>를 추천합니다!
               </p>
               <p>
                 <strong class="text-fairway">주중 1인 무제한 &amp; 근거리 주말 1인:</strong>
@@ -2153,7 +2158,7 @@
           </div>
 
           <!-- Visit Review CTA -->
-          <a href="/par3/reviews/chungju.html" class="inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-fairway hover:bg-fairway-accent text-white text-xs font-bold transition-colors shadow-xs">
+          <a href="reviews/chungju.html" class="inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-fairway hover:bg-fairway-accent text-white text-xs font-bold transition-colors shadow-xs">
             <span>📝</span>
             <span>2026.12.12 충주파3 방문 후기 보기 (홀별 사진 18장) →</span>
           </a>
@@ -2399,7 +2404,7 @@
       </div>
       <p class="text-xs text-gray-600 mb-3">수도권 Par3 골프 연습장 가이드 — 실전 감각을 완성하고 스코어를 줄이세요.</p>
       <div class="flex items-center justify-center gap-4 text-xs">
-        <a href="/" class="text-fairway hover:underline font-medium">← 홈 대시보드로 돌아가기</a>
+        <a href="../index.html" class="text-fairway hover:underline font-medium">← 홈 대시보드로 돌아가기</a>
       </div>
     </div>
   </footer>
@@ -2496,6 +2501,17 @@
 
     // Initial Filter
     filterVenues();
+
+    function showVisitedVenues() {
+      currentTab = 'visited';
+      currentRegion = 'all';
+      searchQuery = '';
+      searchInput.value = '';
+      tabButtons.forEach(b => b.classList.toggle('active', b.dataset.tab === 'visited'));
+      regionChips.forEach(c => c.classList.toggle('active', c.dataset.region === 'all'));
+      filterVenues();
+      document.getElementById('venues-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     // Summary table click: ensure target card is visible
     document.querySelectorAll('a[href^="#venue-card-"]').forEach(anchor => {
