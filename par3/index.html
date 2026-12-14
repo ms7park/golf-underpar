@@ -57,7 +57,11 @@
           <span class="text-lg font-bold text-fairway-dark tracking-tight group-hover:text-fairway transition-colors">golf-underpar</span>
           <span class="text-xs bg-fairway-light text-fairway font-semibold px-2 py-0.5 rounded-full ml-1">Par3 Guide</span>
         </a>
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button type="button" onclick="document.getElementById('tab-visited').click(); document.getElementById('venues-container').scrollIntoView({ behavior: 'smooth', block: 'start' });" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/20 transition-colors">
+            <span>📝</span>
+            <span>방문 후기 (1)</span>
+          </button>
           <a href="/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-gray-700 hover:text-fairway hover:bg-fairway-light border border-gray-200 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
@@ -645,10 +649,15 @@
               <tr class="bg-emerald-50/50 hover:bg-fairway-light/50 transition-colors">
                 <td class="py-3 px-3 text-center font-bold text-emerald-700">18</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
-                  <a href="#venue-card-chungju" class="hover:text-fairway transition-colors flex items-center gap-1.5">
-                    <span>충주파3골프클럽</span>
-                    <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">주말 1인 무제한 ⭐</span>
-                  </a>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <a href="#venue-card-chungju" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                      <span>충주파3골프클럽</span>
+                      <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">주말 1인 무제한 ⭐</span>
+                    </a>
+                    <a href="/par3/reviews/chungju.html" class="text-[10px] bg-fairway text-white hover:bg-fairway-accent px-1.5 py-0.5 rounded font-semibold transition-colors">
+                      📝 방문후기 →
+                    </a>
+                  </div>
                 </td>
                 <td class="py-3 px-3 text-gray-600">충북 충주</td>
                 <td class="py-3 px-2.5 text-center font-bold text-fairway">110km</td>
@@ -658,7 +667,7 @@
                 </td>
                 <td class="py-3 px-3.5">
                   <span class="font-semibold text-emerald-700">주말 30,000원 (무제한)</span>
-                  <span class="text-[11px] text-gray-600 font-medium block">주중 25,000원 (6홀 무제한)</span>
+                  <span class="text-[11px] text-gray-600 font-medium block">주중 25,000원 (7홀 무제한 · 실측)</span>
                   <span class="text-[10px] text-amber-700 font-semibold block">※ 주말 정가 3.5만 (퍼터장 공사 5천원 할인 중)</span>
                 </td>
                 <td class="py-3 px-2.5 text-center">
@@ -671,7 +680,7 @@
                 </td>
                 <td class="py-3 px-3 text-center">
                   <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800">★★★★☆ 추천</span>
-                  <span class="text-[10px] text-gray-500 block">6홀·어프로치 가능</span>
+                  <span class="text-[10px] text-gray-500 block">7홀(30~140m)·실측</span>
                 </td>
               </tr>
 
@@ -779,7 +788,7 @@
             <div class="space-y-1">
               <p>
                 <strong class="text-emerald-900">주말 1인 단독 &amp; 무제한 BEST:</strong>
-                주중 2.5만/주말 3만(공사 할인 중) 6홀 무제한 <strong class="text-emerald-700">충북 충주파3</strong>, 천연 잔디 티샷 &amp; 2볼 허용 <strong class="text-emerald-700">양평 미리내</strong>를 추천합니다!
+                주중 2.5만/주말 3만(공사 할인 중) 실측 7홀(30~140m) 무제한 <strong class="text-emerald-700">충북 충주파3</strong>(<a href="/par3/reviews/chungju.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/12 방문후기 →</a>), 천연 잔디 티샷 &amp; 2볼 허용 <strong class="text-emerald-700">양평 미리내</strong>를 추천합니다!
               </p>
               <p>
                 <strong class="text-fairway">주중 1인 무제한 &amp; 근거리 주말 1인:</strong>
@@ -830,6 +839,11 @@
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
               <span>🎯</span>
               <span>어프로치 특화 (16곳)</span>
+            </button>
+            <button type="button" id="tab-visited" data-tab="visited"
+              class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-amber-300 bg-amber-50/60 text-amber-900 hover:border-amber-500 transition-all shadow-xs flex items-center gap-1.5">
+              <span>📝</span>
+              <span>직접 방문 (1곳)</span>
             </button>
             <button type="button" id="tab-all" data-tab="all"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
@@ -2070,10 +2084,10 @@
 
         <!-- 18. 충주파3골프클럽 -->
         <article id="venue-card-chungju" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-400 p-6 flex flex-col justify-between shadow-xs relative"
-          data-venue-id="chungju" data-distance="110" data-region="충청" data-single="true" data-weekend-single="true" data-unlimited="true" data-approach="recommended" data-keywords="충주 충주파3 충주파쓰리골프클럽 충북 6홀 무제한 종일권 1인플레이 주말1인 가성비 할인 숏게임 어프로치 043-851-3406">
+          data-venue-id="chungju" data-distance="110" data-region="충청" data-single="true" data-weekend-single="true" data-unlimited="true" data-visited="true" data-approach="recommended" data-keywords="충주 충주파3 충주파쓰리골프클럽 충북 6홀 7홀 30m 140m 무제한 종일권 1인플레이 주말1인 가성비 할인 숏게임 어프로치 방문후기 리뷰 043-851-3406">
           <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
             <span>⭐</span>
-            <span>주말/주중 1인 단독 무제한 (초가성비)</span>
+            <span>주말/주중 1인 단독 무제한 · 직접 방문 완료</span>
           </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
@@ -2109,7 +2123,7 @@
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>코스 구성:</strong> <strong>6홀 구성</strong>, 어프로치 연습 가능 (여유로운 분위기 속에서 반복 숏게임 연습에 최적)</p>
+                <p><strong>코스 구성 (실측):</strong> <strong>총 7홀 (30m~140m)</strong> — 30~40m 숏어프로치 4홀, 65~85m 웨지 2홀(5번홀 천연잔디 티샷), 120~140m 아이언 1홀(6번홀 계곡 캐리)</p>
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
@@ -2126,17 +2140,23 @@
                 <span class="text-amber-500 font-bold">★★★★☆</span>
                 <span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.2 rounded-full font-bold">추천</span>
               </span>
-              <span class="text-[10px] text-emerald-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-emerald-100">6홀 · 주말 1인 무제한</span>
+              <span class="text-[10px] text-emerald-700 font-semibold bg-white/80 px-2 py-0.5 rounded border border-emerald-100">실측 7홀 · 주말 1인 무제한</span>
             </div>
             <p class="text-[11px] leading-relaxed text-emerald-900/90">
-              주말에도 비용 부담 없이 혼자서 하루 종일 어프로치와 6홀 숏게임을 수십 번 반복 훈련하고 싶은 골퍼에게 안성맞춤입니다.
+              주말에도 비용 부담 없이 혼자서 하루 종일 어프로치(30~85m)와 아이언(120~140m) 7개 홀을 반복 훈련하기에 최적입니다. (6번홀 수풀 대비 로스트볼 50개 이상 준비 추천)
             </p>
           </div>
 
           <!-- Highlight Point -->
-          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900 mb-3">
             <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 주말 1인 단독 무제한 가능 + 전국 최저가 수준(주중 2.5만 / 주말 할인가 3만)으로 하루 종일 어프로치 집중 훈련 가능.
           </div>
+
+          <!-- Visit Review CTA -->
+          <a href="/par3/reviews/chungju.html" class="inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-fairway hover:bg-fairway-accent text-white text-xs font-bold transition-colors shadow-xs">
+            <span>📝</span>
+            <span>2026.12.12 충주파3 방문 후기 보기 (홀별 사진 18장) →</span>
+          </a>
         </article>
 
         <!-- 신규 19위. 에버힐 골프클럽 -->
@@ -2367,6 +2387,7 @@
 
     </section>
 
+
   </main>
 
   <!-- Footer -->
@@ -2424,6 +2445,8 @@
           tabMatch = isSingle;
         } else if (currentTab === 'approach') {
           tabMatch = card.dataset.approach === 'recommended';
+        } else if (currentTab === 'visited') {
+          tabMatch = card.dataset.visited === 'true';
         } else if (currentTab === 'unlimited') {
           tabMatch = isUnlimited;
         } else if (currentTab === 'all') {
