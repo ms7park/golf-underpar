@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>겨울철 Par3 날씨 &amp; 주말 추천 날짜 가이드 (2026.12~2027.02) — golf-underpar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fairway: {
+              DEFAULT: '#1b5e20',
+              dark: '#004d40',
+              light: '#e8f5e9',
+              accent: '#2e7d32'
+            }
+          },
+          fontFamily: {
+            sans: ['"Pretendard"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    .filter-btn.active {
+      background-color: #1b5e20;
+      color: #ffffff;
+      border-color: #1b5e20;
+    }
+    .pick-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="../index.html" class="flex items-center gap-2 group">
+          <span class="w-8 h-8 rounded-full bg-fairway flex items-center justify-center text-white text-sm font-bold shadow">⛳</span>
+          <span class="text-lg font-bold text-fairway-dark tracking-tight group-hover:text-fairway transition-colors">golf-underpar</span>
+          <span class="text-xs bg-sky-100 text-sky-800 font-semibold px-2 py-0.5 rounded-full ml-1">Winter Weather</span>
+        </a>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/20 transition-colors">
+            <span>← Par3 가이드</span>
+          </a>
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-700 hover:text-fairway hover:bg-fairway-light border border-gray-200 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span class="hidden sm:inline">홈 대시보드</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-b from-sky-50/90 via-fairway-light/40 to-gray-50 py-8 sm:py-10 border-b border-gray-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-3 py-1 bg-fairway text-white text-xs font-bold rounded-full">2026.12 ~ 2027.02 겨울철 분석</span>
+          <span class="px-2.5 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded-full">수도권(서울·경기) 기준</span>
+          <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">분석 기준일 2026.12.24</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-fairway-dark tracking-tight mb-2.5">
+          ☀️ 겨울철 Par3 골프 날씨 &amp; 온화한 날짜 가이드
+        </h1>
+        <p class="text-sm sm:text-base text-gray-600 max-w-3xl leading-relaxed mb-6">
+          지난해(2025.12~2026.02) 실측 일별 기온, 최근 10년(2016~2026) 평년 통계, 기상청 3개월·1개월 전망 및 ECMWF·GFS 수치예보를 종합 분석해 <strong>혼자 파3 연습장에 다녀오기 가장 온화한 날짜</strong>를 정리했습니다.
+          <span class="block text-xs text-gray-500 mt-1">※ 충청·남부지방은 수도권 대비 약 +2~5℃, 제주는 +6~8℃ 더 온화합니다.</span>
+        </p>
+
+        <!-- Quick Summary KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-xs">
+            <p class="text-[11px] font-bold text-amber-700 uppercase tracking-wide">내일(12/25 금) 체크</p>
+            <p class="text-lg font-extrabold text-gray-900 mt-0.5">11~14시만 추천</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">낮 최고 1~2℃ · 15시 이후 급랭</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-xs">
+            <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">가장 가까운 추천 주말</p>
+            <p class="text-lg font-extrabold text-emerald-700 mt-0.5">1월 3일 (일)</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">예보 -3℃ / 8℃ · 맑음 (강수 0)</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-blue-200 shadow-xs">
+            <p class="text-[11px] font-bold text-blue-700 uppercase tracking-wide">1월 중 최고 추천 주말</p>
+            <p class="text-lg font-extrabold text-blue-700 mt-0.5">1월 16일 (토)</p>
+            <p class="text-[11px] text-gray-500 mt-0.5">지난해 6.7℃ · 1월 주말 확률 1위</p>
+          </div>
+          <div class="bg-white p-3.5 rounded-xl border border-fairway/30 bg-fairway-light/20 shadow-xs">
+            <p class="text-[11px] font-bold text-fairway uppercase tracking-wide">겨울 최고 황금 주말</p>
+            <p class="text-lg font-extrabold text-fairway-dark mt-0.5">2/13~14 · 2/20~28</p>
+            <p class="text-[11px] text-gray-600 mt-0.5">지난해 9~15℃ · 5℃+ 확률 최대 100%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Body Sections -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+      <!-- SECTION 1: 주말 기준 파3 연습장 가기 좋은 날짜 추천 (최상단 핵심) -->
+      <section id="weekend-picks" class="scroll-mt-20">
+        <div class="bg-white rounded-2xl border-2 border-fairway/25 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-gray-100">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-fairway text-white text-[11px] font-bold rounded-full mb-1.5">
+                <span>⭐ WEEKEND BEST PICKS</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-fairway-dark flex items-center gap-2">
+                <span>🗓️ 주말 기준 파3 연습장 가기 좋은 날짜 추천</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">토요일·일요일 및 공휴일 기준으로 기온·강수·과거 온화 확률을 종합해 선정한 베스트 주말 일정입니다.</p>
+            </div>
+            <a href="#daily-calendar" class="inline-flex items-center gap-1 self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white transition-colors">
+              <span>전체 67일 날짜별 표 보기 ↓</span>
+            </a>
+          </div>
+
+          <!-- TOP 5 Weekend Pick Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5 mb-6">
+            <!-- Rank 1 -->
+            <div class="pick-card rounded-xl p-4 bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-400 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 bg-emerald-600 text-white text-[11px] font-bold rounded-full">🥇 1순위 · 최상급</span>
+                  <span class="text-[11px] font-bold text-emerald-700">★★★★★</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-900">2월 27일(토) ~ 28일(일)</h3>
+                <p class="text-xs font-semibold text-emerald-700 mt-0.5">겨울 피날레 · 초봄 컨디션</p>
+                <ul class="mt-3 space-y-1 text-xs text-gray-700">
+                  <li>• <strong>지난해:</strong> <span class="font-bold text-emerald-800">12.3℃ / 13.9℃</span> (맑음)</li>
+                  <li>• <strong>10년 통계:</strong> 평균 9.4~10.0℃ (<strong>5℃+ 90~100%</strong>)</li>
+                  <li>• <strong>올해 예측:</strong> 평균 최고 6.6~7.0℃ (63~69%)</li>
+                </ul>
+              </div>
+              <p class="mt-3 pt-2 border-t border-emerald-200/70 text-[11px] text-emerald-900 font-medium">
+                가장 확실하게 포근해 충주·양평 원정 종일 무제한 강력 추천
+              </p>
+            </div>
+
+            <!-- Rank 2 -->
+            <div class="pick-card rounded-xl p-4 bg-gradient-to-b from-emerald-50/70 to-white border border-emerald-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 bg-emerald-500 text-white text-[11px] font-bold rounded-full">🥈 2순위 · 황금기</span>
+                  <span class="text-[11px] font-bold text-emerald-700">★★★★★</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-900">2월 20일(토) ~ 21일(일)</h3>
+                <p class="text-xs font-semibold text-emerald-700 mt-0.5">지난해 겨울 최고기온 주말</p>
+                <ul class="mt-3 space-y-1 text-xs text-gray-700">
+                  <li>• <strong>지난해:</strong> <span class="font-bold text-emerald-800">10.8℃ / 15.3℃</span> (맑음)</li>
+                  <li>• <strong>10년 통계:</strong> 평균 5.8~6.8℃ (5℃+ 40~60%)</li>
+                  <li>• <strong>올해 예측:</strong> 평균 최고 5.7~5.8℃ (59%)</li>
+                </ul>
+              </div>
+              <p class="mt-3 pt-2 border-t border-emerald-200/70 text-[11px] text-emerald-900 font-medium">
+                우수(雨水) 직후 기온 급상승 구간, 2월 중 가장 쾌적한 라운드
+              </p>
+            </div>
+
+            <!-- Rank 3 -->
+            <div class="pick-card rounded-xl p-4 bg-gradient-to-b from-teal-50/70 to-white border border-teal-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 bg-teal-600 text-white text-[11px] font-bold rounded-full">🥉 3순위 · 1차 포근</span>
+                  <span class="text-[11px] font-bold text-teal-700">★★★★☆</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-900">2월 13일(토) ~ 14일(일)</h3>
+                <p class="text-xs font-semibold text-teal-700 mt-0.5">설 연휴 직후 1차 봄기운</p>
+                <ul class="mt-3 space-y-1 text-xs text-gray-700">
+                  <li>• <strong>지난해:</strong> <span class="font-bold text-teal-800">8.7℃ / 10.9℃</span> (맑음)</li>
+                  <li>• <strong>10년 통계:</strong> 2/14 평균 9.4℃ (<strong>5℃+ 90%</strong>)</li>
+                  <li>• <strong>올해 예측:</strong> 평균 최고 5.0℃ (57~61%)</li>
+                </ul>
+              </div>
+              <p class="mt-3 pt-2 border-t border-teal-200/70 text-[11px] text-teal-900 font-medium">
+                최근 10년 기준 2월 14일은 10번 중 9번이 5℃ 이상 포근
+              </p>
+            </div>
+
+            <!-- Rank 4 -->
+            <div class="pick-card rounded-xl p-4 bg-gradient-to-b from-sky-50 to-white border-2 border-sky-300 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 bg-sky-600 text-white text-[11px] font-bold rounded-full">🔥 단기 예보 추천</span>
+                  <span class="text-[11px] font-bold text-sky-700">★★★★☆</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-900">1월 3일 (일)</h3>
+                <p class="text-xs font-semibold text-sky-700 mt-0.5">가장 가까운 중기예보 골든데이</p>
+                <ul class="mt-3 space-y-1 text-xs text-gray-700">
+                  <li>• <strong>올해 예보:</strong> <span class="font-bold text-sky-800">-3℃ / 8℃</span> (맑음 · 강수 0)</li>
+                  <li>• <strong>비교:</strong> 직전 1/1~2 한파(-11℃) 직후 급반등</li>
+                  <li>• <strong>참고:</strong> GFS 모델은 4℃로 다소 보수적</li>
+                </ul>
+              </div>
+              <p class="mt-3 pt-2 border-t border-sky-200/70 text-[11px] text-sky-900 font-medium">
+                연말~연초 중 가장 따뜻한 일요일! 1/1 전후 최종 예보 확인 권장
+              </p>
+            </div>
+
+            <!-- Rank 5 -->
+            <div class="pick-card rounded-xl p-4 bg-gradient-to-b from-blue-50/60 to-white border border-blue-200 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-2">
+                  <span class="px-2 py-0.5 bg-blue-600 text-white text-[11px] font-bold rounded-full">❄️ 1월 BEST</span>
+                  <span class="text-[11px] font-bold text-blue-700">★★★☆☆</span>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-900">1월 16일 (토)</h3>
+                <p class="text-xs font-semibold text-blue-700 mt-0.5">한겨울 1월의 반짝 온화 구간</p>
+                <ul class="mt-3 space-y-1 text-xs text-gray-700">
+                  <li>• <strong>지난해:</strong> <span class="font-bold text-blue-800">-1.4℃ / 6.7℃</span> (1월 5℃+ 2일 중 1일)</li>
+                  <li>• <strong>올해 예측:</strong> 평균 최고 3.2℃ (<strong>5℃+ 39%</strong>)</li>
+                  <li>• <strong>팁:</strong> 금요일(1/15) 가능 시 2일 연속 포근 구간</li>
+                </ul>
+              </div>
+              <p class="mt-3 pt-2 border-t border-blue-200/70 text-[11px] text-blue-900 font-medium">
+                1월 20일 이후 강추위 시작 전 마지막으로 노려볼 만한 주말
+              </p>
+            </div>
+          </div>
+
+          <!-- Full Weekend & Holiday Overview Table -->
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-gray-900 mb-3 flex items-center gap-2">
+              <span>📋 12월 ~ 2월 말 전체 주말 · 공휴일 일정표 (총 12개 구간)</span>
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-gray-200">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                    <th class="py-2.5 px-3 font-bold whitespace-nowrap">주말 / 공휴일</th>
+                    <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">구분</th>
+                    <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">예측 / 예상 기온</th>
+                    <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">지난해 실측</th>
+                    <th class="py-2.5 px-3 font-bold text-center whitespace-nowrap">추천 등급</th>
+                    <th class="py-2.5 px-3 font-bold">라운드 전략 및 코멘트</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+                  <tr class="bg-amber-50/40 hover:bg-amber-50/80">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">12/25 (금)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-semibold">성탄절</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold whitespace-nowrap">-1℃ / 2℃ <span class="text-[10px] text-rose-600">(밤 -10℃)</span></td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-9.6 / -0.8℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">🟡 낮 시간만</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>11:00~14:30</strong> 사이 집중 라운드 후 조기 귀가 권장 (15시 이후 찬 바람 급랭)</td>
+                  </tr>
+                  <tr class="bg-rose-50/30 hover:bg-rose-50/60">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">12/26(토) ~ 12/27(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">주말</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-rose-700 whitespace-nowrap">-13~-11℃ / -7~1℃</td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-12.0~-8.5 / -5.5~2.4℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">🔴 비추천</span></td>
+                    <td class="py-2.5 px-3 text-xs">성탄 한파 절정(26일 종일 영하 7℃ 이하), 실내 연습장·스크린 권장</td>
+                  </tr>
+                  <tr class="bg-rose-50/30 hover:bg-rose-50/60">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">01/01(금) ~ 01/02(토)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[11px] font-semibold">신정·토</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-rose-700 whitespace-nowrap">-11~-10℃ / -4~0℃</td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-12.0~-11.0 / -5.5~-4.1℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">🔴 비추천</span></td>
+                    <td class="py-2.5 px-3 text-xs">연초 강한 한파 및 그린 결빙 우려</td>
+                  </tr>
+                  <tr class="bg-sky-50/60 hover:bg-sky-50">
+                    <td class="py-2.5 px-3 font-bold text-sky-900 whitespace-nowrap">01/03 (일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">일요일</span></td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-sky-800 whitespace-nowrap">-3℃ / 8℃ <span class="text-[10px] font-normal">(실예보)</span></td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-10.4 / -0.6℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">🟢 강력추천</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>가장 가까운 황금 일요일!</strong> 맑고 포근 예상 (단, 2~3일 전 최종 예보 재확인)</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">01/09(토) ~ 01/10(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">주말</span></td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">최고 2.2~2.6℃ <span class="text-[10px] text-gray-500">(5℃+ 24~29%)</span></td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-7.4~-6.0 / 3.3~4.4℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">🔵 주의</span></td>
+                    <td class="py-2.5 px-3 text-xs">평년상 쌀쌀한 구간, 당일 예보 5℃+ 확인 시 근거리(서창·남부) 위주</td>
+                  </tr>
+                  <tr class="bg-emerald-50/40 hover:bg-emerald-50/80">
+                    <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">01/16(토) ~ 01/17(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">주말</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-emerald-800 whitespace-nowrap">최고 2.3~3.2℃ <span class="text-[10px]">(토 5℃+ 39%)</span></td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-emerald-700 whitespace-nowrap">토 6.7℃ / 일 2.0℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">🟢 토 추천</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>1월 중 가장 온화할 확률이 높은 토요일(1/16)</strong> · 일요일은 다소 하강 경향</td>
+                  </tr>
+                  <tr class="bg-rose-50/20 hover:bg-rose-50/50">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">01/23(토) ~ 01/24(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">주말</span></td>
+                    <td class="py-2.5 px-3 text-center text-rose-700 whitespace-nowrap">최고 1.5~1.8℃ <span class="text-[10px]">(5℃+ 24~29%)</span></td>
+                    <td class="py-2.5 px-3 text-center text-rose-600 whitespace-nowrap">-13.0~-12.4 / -3.3~-2.0℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">🔴 한파경계</span></td>
+                    <td class="py-2.5 px-3 text-xs">대한(大寒) 직후 최강 한파 시기 · 지난해 영하 13℃ 강추위</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">01/30(토) ~ 01/31(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-gray-100 text-gray-600 text-[11px] font-medium">주말</span></td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">최고 2.5~2.6℃ <span class="text-[10px] text-gray-500">(5℃+ 27~29%)</span></td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">-11.9~-11.1 / -3.4~-0.3℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold">🔵 주의</span></td>
+                    <td class="py-2.5 px-3 text-xs">추위가 서서히 풀리기 시작하는 시점 (1/31 일요일은 10년 평균 3.8℃)</td>
+                  </tr>
+                  <tr class="bg-amber-50/30 hover:bg-amber-50/60">
+                    <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">02/06(토) ~ 02/09(화)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">설 연휴 4일</span></td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap">최고 3.3~4.1℃ <span class="text-[10px] font-bold text-amber-800">(2/9 55%)</span></td>
+                    <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">초반 -4.8℃ → 2/9 +1.5℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">🟡 2/9 추천</span></td>
+                    <td class="py-2.5 px-3 text-xs">연휴 초반(2/6~8) 반짝 추위 주의 · <strong>2/9(화·대체공휴일) 오후</strong>부터 온화 확률 55% 급상승</td>
+                  </tr>
+                  <tr class="bg-emerald-50/50 hover:bg-emerald-50">
+                    <td class="py-2.5 px-3 font-bold text-emerald-900 whitespace-nowrap">02/13(토) ~ 02/14(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[11px] font-bold">주말</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold text-emerald-800 whitespace-nowrap">최고 5.0℃ <span class="text-[10px]">(5℃+ 57~61%)</span></td>
+                    <td class="py-2.5 px-3 text-center font-bold text-emerald-700 whitespace-nowrap">토 8.7℃ / 일 10.9℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">🟢 3순위 추천</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>1차 봄기운 황금 주말!</strong> 특히 2/14(일)은 최근 10년 중 9회(90%) 5℃ 이상</td>
+                  </tr>
+                  <tr class="bg-emerald-50/70 hover:bg-emerald-100/60">
+                    <td class="py-2.5 px-3 font-bold text-emerald-950 whitespace-nowrap">02/20(토) ~ 02/21(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 text-[11px] font-bold">주말</span></td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-emerald-800 whitespace-nowrap">최고 5.7~5.8℃ <span class="text-[10px]">(5℃+ 59%)</span></td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700 whitespace-nowrap">토 10.8℃ / 일 15.3℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-bold">🟢 2순위 최상</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>지난해 겨울 최고기온(15.3℃) 기록 주말!</strong> 얇은 방풍 재킷으로 종일 라운드 최적</td>
+                  </tr>
+                  <tr class="bg-emerald-100/50 hover:bg-emerald-100/80">
+                    <td class="py-2.5 px-3 font-bold text-emerald-950 whitespace-nowrap">02/27(토) ~ 02/28(일)</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-fairway text-white text-[11px] font-bold">주말 BEST</span></td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-fairway-dark whitespace-nowrap">최고 6.6~7.0℃ <span class="text-[10px]">(5℃+ 63~69%)</span></td>
+                    <td class="py-2.5 px-3 text-center font-extrabold text-fairway-dark whitespace-nowrap">토 12.3℃ / 일 13.9℃</td>
+                    <td class="py-2.5 px-3 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-fairway text-white text-[11px] font-bold">🏆 1순위 최고</span></td>
+                    <td class="py-2.5 px-3 text-xs"><strong>최근 10년 통계 5℃+ 확률 90~100%!</strong> 겨울~초봄 사이 가장 확실한 베스트 주말</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Weekend Solo Par3 Quick Links -->
+          <div class="mt-4 p-3.5 rounded-xl bg-fairway-light/50 border border-fairway/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span class="font-bold text-fairway-dark">👤 주말 1인 단독 가능한 추천 파3 구장 바로가기:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <a href="index.html#venue-card-chungju" class="px-2.5 py-1 bg-white hover:bg-fairway hover:text-white text-fairway-dark font-semibold rounded-lg border border-fairway/25 transition-colors">충주파3 (무제한)</a>
+              <a href="index.html#venue-card-11-mirinae" class="px-2.5 py-1 bg-white hover:bg-fairway hover:text-white text-fairway-dark font-semibold rounded-lg border border-fairway/25 transition-colors">양평 미리내 (무제한)</a>
+              <a href="index.html#venue-card-seochang" class="px-2.5 py-1 bg-white hover:bg-fairway hover:text-white text-fairway-dark font-semibold rounded-lg border border-fairway/25 transition-colors">광주 서창퍼블릭 (25분)</a>
+              <a href="index.html#venue-card-namboo" class="px-2.5 py-1 bg-white hover:bg-fairway hover:text-white text-fairway-dark font-semibold rounded-lg border border-fairway/25 transition-colors">용인 남부파3 (25분)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 내일(12/25) 시간대별 상세 체크 & 월별 비교 -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: 12/25 Hourly Guide -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-amber-200 p-5 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
+                <span>🎄 내일(12/25 금) 시간대별 체크</span>
+              </h2>
+              <span class="px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded-full">서울 기준</span>
+            </div>
+            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+              바로 다음 날(12/26 토) <strong>-13℃/-7℃ 성탄 한파</strong>가 예고돼 있어 내일 낮이 당분간 가장 낫습니다. 다만 <strong>오후 3시 이후 찬 바람이 강해지며 급랭</strong>하므로 점심시간대 집중 라운드를 추천합니다.
+            </p>
+            <div class="grid grid-cols-5 gap-1.5 text-center text-[11px] mb-3">
+              <div class="p-2 rounded-lg bg-gray-50 border border-gray-200">
+                <p class="text-gray-500 font-medium">09시</p>
+                <p class="font-bold text-blue-700 mt-0.5">-1.0℃</p>
+                <p class="text-[10px] text-gray-400">체감 -5℃</p>
+              </div>
+              <div class="p-2 rounded-lg bg-emerald-50 border-2 border-emerald-400">
+                <p class="text-emerald-800 font-bold">11시 ⭐</p>
+                <p class="font-extrabold text-emerald-700 mt-0.5">+0.4℃</p>
+                <p class="text-[10px] text-emerald-600">체감 -4℃</p>
+              </div>
+              <div class="p-2 rounded-lg bg-emerald-50 border-2 border-emerald-400">
+                <p class="text-emerald-800 font-bold">13시 ⭐</p>
+                <p class="font-extrabold text-emerald-700 mt-0.5">+1.4℃</p>
+                <p class="text-[10px] text-emerald-600">최고기온</p>
+              </div>
+              <div class="p-2 rounded-lg bg-amber-50 border border-amber-300">
+                <p class="text-amber-800 font-semibold">15시</p>
+                <p class="font-bold text-amber-700 mt-0.5">+0.6℃</p>
+                <p class="text-[10px] text-amber-600">바람 강화</p>
+              </div>
+              <div class="p-2 rounded-lg bg-rose-50 border border-rose-200">
+                <p class="text-rose-700 font-semibold">17시</p>
+                <p class="font-bold text-rose-700 mt-0.5">-2.5℃</p>
+                <p class="text-[10px] text-rose-600">체감 -8℃</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs text-amber-950">
+            <strong>💡 내일 베스트 타임:</strong> <strong>11:00 ~ 14:30</strong> · 용인/경기 남부권은 낮 최고 <strong>1.9℃</strong>이나 오후 풍속이 <strong>25~29km/h</strong>로 강해지므로 방풍 외투·넥워머·핫팩 필수!
+          </div>
+        </div>
+
+        <!-- Right: Last Winter vs This Winter Monthly Comparison -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200 p-5 shadow-xs">
+          <h2 class="text-base sm:text-lg font-bold text-fairway-dark mb-3 flex items-center gap-2">
+            <span>📈 지난해(25/26) 실적 vs 올해(26/27) 겨울 전망</span>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- Dec -->
+            <div class="rounded-xl p-3.5 bg-gray-50 border border-gray-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-gray-900">12월</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">평년보다 높음</span>
+              </div>
+              <div class="text-xs space-y-1 text-gray-700">
+                <p><strong>작년 평균최고:</strong> 3.7℃</p>
+                <p><strong>작년 5℃+ 일수:</strong> <span class="font-bold text-fairway">13일</span></p>
+                <p><strong>작년 종일영하:</strong> 5일</p>
+              </div>
+              <p class="text-[11px] text-gray-600 pt-2 border-t border-gray-200 leading-relaxed">
+                강한 엘니뇨로 전반적 포근하나, 12/26~27·연말 반짝 한파 주의
+              </p>
+            </div>
+            <!-- Jan -->
+            <div class="rounded-xl p-3.5 bg-blue-50/40 border border-blue-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-blue-950">1월</span>
+                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">변동성 매우 큼</span>
+              </div>
+              <div class="text-xs space-y-1 text-gray-700">
+                <p><strong>작년 평균최고:</strong> -0.6℃</p>
+                <p><strong>작년 5℃+ 일수:</strong> <span class="font-bold text-rose-600">단 2일</span> (1/15~16)</p>
+                <p><strong>작년 종일영하:</strong> 18일</p>
+              </div>
+              <p class="text-[11px] text-gray-600 pt-2 border-t border-blue-200/70 leading-relaxed">
+                평균은 평년 비슷~높으나 기습 한파 잦음. <strong>1/3~4 · 1/14~16</strong> 공략
+              </p>
+            </div>
+            <!-- Feb -->
+            <div class="rounded-xl p-3.5 bg-emerald-50/60 border border-emerald-300 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-extrabold text-emerald-950">2월 ⭐</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">최적 황금달</span>
+              </div>
+              <div class="text-xs space-y-1 text-gray-700">
+                <p><strong>작년 평균최고:</strong> 6.1℃</p>
+                <p><strong>작년 5℃+ 일수:</strong> <span class="font-bold text-emerald-700">19일</span> (8℃+ 10일)</p>
+                <p><strong>작년 종일영하:</strong> 4일</p>
+              </div>
+              <p class="text-[11px] text-emerald-900 pt-2 border-t border-emerald-200 leading-relaxed">
+                남풍 강화로 평년보다 높음. <strong>2/10 이후</strong> 파3 최적기 본격 진입!
+              </p>
+            </div>
+          </div>
+          <p class="text-[11px] text-gray-500 mt-3 leading-relaxed">
+            <strong>데이터 출처:</strong> 기상청 2026~2027 겨울철 3개월·1개월 전망 · Open-Meteo 서울(37.57°N, 126.98°E) 2016~2026 실측 아카이브 · ECMWF IFS / GFS 중기예보 · ECMWF SEAS5 51멤버 장기 앙상블
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 전체 67일 날짜별 상세 캘린더 (인터랙티브 필터) -->
+      <section id="daily-calendar" class="scroll-mt-20">
+        <div class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-xs">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-fairway-dark flex items-center gap-2">
+                <span>📅 날짜별 기온 예측 &amp; 추천 캘린더 (2026.12.24 ~ 2027.02.28)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                <strong>12/24~1/8</strong>은 단기·중기 실예보, <strong>1/9~2/28</strong>은 지난해 실측 + 10년 평균 + 올해 ECMWF 51멤버 장기 예측(5℃+ 확률)입니다.
+              </p>
+            </div>
+            <span id="row-count-badge" class="text-xs font-bold text-fairway bg-fairway-light px-3 py-1 rounded-full self-start md:self-auto">
+              총 67일 표시 중
+            </span>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="날짜 필터">
+            <button type="button" data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              전체 보기 (67일)
+            </button>
+            <button type="button" data-filter="weekend" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              🗓️ 주말·공휴일만
+            </button>
+            <button type="button" data-filter="good" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              🟢 추천일만
+            </button>
+            <button type="button" data-filter="short" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              ⚡ 단기·중기 실예보 (12/24~1/8)
+            </button>
+            <button type="button" data-filter="jan" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              ❄️ 1월 중·하순 (1/9~1/31)
+            </button>
+            <button type="button" data-filter="feb" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-colors">
+              🌸 2월 전체 (2/1~2/28)
+            </button>
+          </div>
+
+          <!-- Daily Table -->
+          <div class="overflow-x-auto rounded-xl border border-gray-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-fairway-dark text-white text-xs">
+                  <th class="py-2.5 px-3 font-semibold whitespace-nowrap">날짜 (요일)</th>
+                  <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">유형</th>
+                  <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">올해 예보 / 장기예측</th>
+                  <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">지난해 실측</th>
+                  <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">10년 평균최고</th>
+                  <th class="py-2.5 px-3 font-semibold text-center whitespace-nowrap">추천도</th>
+                  <th class="py-2.5 px-3 font-semibold">특이사항 / 코멘트</th>
+                </tr>
+              </thead>
+              <tbody id="daily-table-body" class="divide-y divide-gray-100 text-xs">
+                <!-- Populated by inline script -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: 겨울철 혼자 파3 라운드 실전 팁 -->
+      <section class="bg-white rounded-2xl border border-gray-200 p-5 sm:p-6 shadow-xs">
+        <h2 class="text-base sm:text-lg font-bold text-fairway-dark mb-4 flex items-center gap-2">
+          <span>🎒 겨울철 혼자 파3 라운드 실전 체크리스트</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-gray-700">
+          <div class="bg-fairway-light/40 rounded-xl p-4 border border-fairway/15">
+            <p class="font-bold text-fairway-dark mb-1.5">⏰ 최적 티오프 시간 (11:30 ~ 15:00)</p>
+            <p class="text-xs leading-relaxed">겨울철 오전 10시 이전에는 그린이 얼어 어프로치 공이 크게 튕겨 나갑니다. 해가 가장 높은 정오~오후 3시 사이를 공략해야 체감온도와 그린 상태 모두 최상입니다.</p>
+          </div>
+          <div class="bg-sky-50/60 rounded-xl p-4 border border-sky-200/70">
+            <p class="font-bold text-sky-900 mb-1.5">💨 출발 2~3일 전 필수 3원칙</p>
+            <p class="text-xs leading-relaxed">엘니뇨 영향으로 포근한 날이 많아도 눈·비와 바람 변수가 큽니다. <strong>① 낮 최고 ≥ 5℃ ② 풍속 ≤ 3~4m/s(14km/h) ③ 강수 없음</strong> 세 가지만 확인하고 출발하세요.</p>
+          </div>
+          <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-200/70">
+            <p class="font-bold text-amber-900 mb-1.5">🧤 동계 숏게임 준비물</p>
+            <p class="text-xs leading-relaxed">손가락 감각 유지를 위해 양손 방한장갑(이동 시 착용), 주머니용 핫팩 2개, 방풍 조끼, 그리고 낙엽·겨울 러프 대비 여분 로스트볼(무제한 구장 시 30~50개)을 챙기면 좋습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+        <a href="index.html" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 py-2.5 bg-fairway text-white text-xs sm:text-sm font-bold rounded-xl hover:bg-fairway-accent transition-all shadow-xs">
+          <span>← 수도권 Par3 골프 연습장 가이드로 돌아가기</span>
+        </a>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+          <a href="reviews/chungju.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white text-fairway border border-fairway/25 hover:bg-fairway-light text-xs sm:text-sm font-bold rounded-xl transition-all">
+            <span>📝 충주파3 방문 후기</span>
+          </a>
+          <a href="../index.html" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white text-gray-700 border border-gray-200 hover:border-fairway hover:text-fairway text-xs sm:text-sm font-semibold rounded-xl transition-all">
+            <span>홈 대시보드</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-sm text-gray-500">
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="w-6 h-6 rounded-full bg-fairway text-white text-xs flex items-center justify-center font-bold">⛳</span>
+        <span class="font-bold text-fairway-dark">golf-underpar</span>
+      </div>
+      <p class="text-xs text-gray-600 mb-3">겨울철 Par3 날씨 &amp; 온화한 날짜 가이드 — 날씨 좋은 날, 숏게임 감각을 끌어올리세요.</p>
+      <div class="flex items-center justify-center gap-4 text-xs">
+        <a href="index.html" class="text-fairway hover:underline font-medium">← Par3 연습장 가이드</a>
+        <span class="text-gray-300">|</span>
+        <a href="../index.html" class="text-gray-600 hover:text-fairway hover:underline font-medium">홈 대시보드</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Daily dataset: 2026-12-24 ~ 2027-02-28 (Seoul 기준)
+    // fields: [date, day, isWeekendOrHoliday, holidayLabel, period('short'|'jan'|'feb'), fcstText, lastYrText, avg10Text, grade('good'|'ok'|'caution'|'bad'), badgeText, note]
+    const DAILY_DATA = [
+      // 단기·중기 실예보 (12/24 ~ 1/8)
+      ['2026-12-24', '목', false, '', 'short', '-2℃ / 5℃ (강수 0)', '-2.8 / 3.4℃', '1.9℃ (10%)', 'ok', '🟡 보통', '오늘 오후까지는 비교적 무난'],
+      ['2026-12-25', '금', true, '성탄절', 'short', '-1℃ / 2℃ (밤 -10℃)', '-9.6 / -0.8℃', '1.5℃ (20%)', 'ok', '🟡 낮 시간만', '11:00~14:30 추천 · 15시 이후 찬바람 급랭'],
+      ['2026-12-26', '토', true, '주말', 'short', '-13℃ / -7℃ (강수 0)', '-12.0 / -5.5℃', '0.5℃ (20%)', 'bad', '🔴 비추천', '성탄 한파 절정 · 종일 강추위'],
+      ['2026-12-27', '일', true, '주말', 'short', '-11℃ / 1℃ (0.1mm)', '-8.5 / 2.4℃', '0.8℃ (20%)', 'caution', '🔵 주의', '아침 강추위, 오후 약간 풀림'],
+      ['2026-12-28', '월', false, '', 'short', '-5℃ / 3℃ (강수 0)', '-3.3 / 6.2℃', '2.1℃ (30%)', 'ok', '🟡 보통', '낮 시간 방한 준비 시 가능'],
+      ['2026-12-29', '화', false, '', 'short', '-7℃ / 1℃ (강수 0)', '-2.2 / 8.3℃', '3.1℃ (40%)', 'caution', '🔵 주의', '낮에도 체감온도 영하권'],
+      ['2026-12-30', '수', false, '', 'short', '-7℃ / 3℃ (0.2mm)', '-4.3 / 2.0℃', '1.6℃ (20%)', 'ok', '🟡 보통', '바람 약해 낮 시간 무난'],
+      ['2026-12-31', '목', false, '', 'short', '-8℃ / 5℃ (0.4mm)', '-8.7 / -1.9℃', '0.4℃ (20%)', 'ok', '🟡 보통', '낮 5℃ 안팎 · 단 바람 다소 강함'],
+      ['2027-01-01', '금', true, '신정', 'short', '-11℃ / -4℃ (강수 0)', '-11.0 / -4.1℃', '2.2℃ (30%)', 'bad', '🔴 비추천', '새해 첫날 강한 한파'],
+      ['2027-01-02', '토', true, '주말', 'short', '-10℃ / 0℃ (강수 0)', '-12.0 / -5.5℃', '1.5℃ (10%)', 'bad', '🔴 비추천', '종일 추위 지속 · 그린 결빙'],
+      ['2027-01-03', '일', true, '주말', 'short', '-3℃ / 8℃ (강수 0)', '-10.4 / -0.6℃', '1.3℃ (10%)', 'good', '🟢 강력추천', '단기 예보 베스트 일요일 (맑고 포근)'],
+      ['2027-01-04', '월', false, '', 'short', '-2℃ / 9℃ (강수 0)', '-4.3 / 2.7℃', '2.9℃ (30%)', 'good', '🟢 강력추천', '단기 예보 최고기온 (바람 세기 확인)'],
+      ['2027-01-05', '화', false, '', 'short', '-4℃ / 3℃ (강수 0)', '-4.9 / 0.3℃', '3.0℃ (30%)', 'ok', '🟡 보통', '평년 수준으로 다시 하강'],
+      ['2027-01-06', '수', false, '', 'short', '-7℃ / 1℃ (5.4mm)', '-7.3 / 2.7℃', '2.7℃ (20%)', 'bad', '🔴 비추천', '눈 또는 비 예보'],
+      ['2027-01-07', '목', false, '', 'short', '-10℃ / 0℃ (강수 0)', '-5.4 / 1.3℃', '1.8℃ (20%)', 'bad', '🔴 비추천', '눈/비 후 아침 강추위'],
+      ['2027-01-08', '금', false, '', 'short', '-3℃ / 2℃ (0.9mm)', '-8.3 / -2.8℃', '1.6℃ (30%)', 'caution', '🔵 주의', '바람 강하고 약한 눈/비 가능'],
+
+      // 1월 중·하순 장기예측 (1/9 ~ 1/31)
+      ['2027-01-09', '토', true, '주말', 'jan', '-4.6 / 2.6℃ (5℃+ 29%)', '-7.4 / 3.3℃', '0.1℃ (10%)', 'caution', '🔵 주의', '평년상 쌀쌀한 주말'],
+      ['2027-01-10', '일', true, '주말', 'jan', '-5.6 / 2.2℃ (5℃+ 24%)', '-6.0 / 4.4℃', '1.5℃ (10%)', 'caution', '🔵 주의', '당일 예보 5℃+ 시 근거리 위주'],
+      ['2027-01-11', '월', false, '', 'jan', '-5.7 / 2.1℃ (5℃+ 27%)', '-9.5 / -4.7℃', '0.0℃ (20%)', 'caution', '🔵 주의', '1월 중순 초반 추위 가능'],
+      ['2027-01-12', '화', false, '', 'jan', '-4.9 / 3.2℃ (5℃+ 35%)', '-10.4 / 0.7℃', '1.7℃ (20%)', 'ok', '🟡 보통', '기온 완만 회복 구간'],
+      ['2027-01-13', '수', false, '', 'jan', '-4.7 / 2.9℃ (5℃+ 31%)', '-8.6 / 1.2℃', '2.9℃ (30%)', 'ok', '🟡 보통', '무난한 겨울 낮 기온'],
+      ['2027-01-14', '목', false, '', 'jan', '-4.7 / 3.6℃ (5℃+ 47%)', '-10.3 / 0.2℃', '3.0℃ (40%)', 'good', '🟢 추천', '1월 중 올해 5℃+ 확률 최고일'],
+      ['2027-01-15', '금', false, '', 'jan', '-4.4 / 3.2℃ (5℃+ 37%)', '-1.4 / 7.5℃', '2.9℃ (30%)', 'good', '🟢 추천', '지난해 1월 최고 온화일 (7.5℃)'],
+      ['2027-01-16', '토', true, '주말', 'jan', '-4.6 / 3.2℃ (5℃+ 39%)', '-1.4 / 6.7℃', '1.5℃ (10%)', 'good', '🟢 1월 주말 추천', '지난해 6.7℃ · 1월 주말 중 최고 확률'],
+      ['2027-01-17', '일', true, '주말', 'jan', '-4.6 / 2.3℃ (5℃+ 27%)', '-5.4 / 2.0℃', '2.0℃ (10%)', 'caution', '🔵 주의', '토요일 대비 기온 소폭 하강 경향'],
+      ['2027-01-18', '월', false, '', 'jan', '-4.8 / 2.4℃ (5℃+ 27%)', '-4.1 / 3.5℃', '3.8℃ (30%)', 'ok', '🟡 보통', '평년 기준으로는 무난한 편'],
+      ['2027-01-19', '화', false, '', 'jan', '-4.5 / 2.5℃ (5℃+ 16%)', '-10.9 / -0.7℃', '3.4℃ (40%)', 'caution', '🔵 주의', '한파 전환 가능성 주의'],
+      ['2027-01-20', '수', false, '', 'jan', '-4.8 / 2.9℃ (5℃+ 35%)', '-13.5 / -5.5℃', '2.3℃ (30%)', 'caution', '🔵 주의', '대한(大寒) · 기습 한파 경계'],
+      ['2027-01-21', '목', false, '', 'jan', '-5.2 / 2.2℃ (5℃+ 35%)', '-14.0 / -6.9℃', '1.9℃ (20%)', 'bad', '🔴 한파경계', '지난해 최강 한파 구간 (-14℃)'],
+      ['2027-01-22', '금', false, '', 'jan', '-5.5 / 1.6℃ (5℃+ 22%)', '-14.5 / -5.9℃', '2.3℃ (40%)', 'bad', '🔴 한파경계', '한파 위험 높음'],
+      ['2027-01-23', '토', true, '주말', 'jan', '-6.2 / 1.5℃ (5℃+ 29%)', '-13.0 / -2.0℃', '1.9℃ (40%)', 'bad', '🔴 한파경계', '1월 중 가장 추운 주말 구간'],
+      ['2027-01-24', '일', true, '주말', 'jan', '-5.5 / 1.8℃ (5℃+ 24%)', '-12.4 / -3.3℃', '1.0℃ (40%)', 'bad', '🔴 한파경계', '한파 지속 가능성 높음'],
+      ['2027-01-25', '월', false, '', 'jan', '-5.3 / 2.3℃ (5℃+ 29%)', '-12.0 / -3.4℃', '1.6℃ (40%)', 'caution', '🔵 주의', '강추위 여파 주의'],
+      ['2027-01-26', '화', false, '', 'jan', '-5.6 / 1.8℃ (5℃+ 20%)', '-11.1 / -2.2℃', '2.3℃ (40%)', 'bad', '🔴 한파경계', '온화 확률 낮은 구간'],
+      ['2027-01-27', '수', false, '', 'jan', '-5.6 / 2.2℃ (5℃+ 24%)', '-8.7 / -1.5℃', '2.0℃ (30%)', 'caution', '🔵 주의', '추위 지속 경향'],
+      ['2027-01-28', '목', false, '', 'jan', '-5.7 / 2.1℃ (5℃+ 24%)', '-10.5 / -2.2℃', '1.2℃ (10%)', 'bad', '🔴 한파경계', '평년·작년 모두 추움'],
+      ['2027-01-29', '금', false, '', 'jan', '-5.4 / 2.5℃ (5℃+ 25%)', '-10.3 / -1.6℃', '0.8℃ (10%)', 'bad', '🔴 한파경계', '평년·작년 모두 추움'],
+      ['2027-01-30', '토', true, '주말', 'jan', '-5.4 / 2.5℃ (5℃+ 27%)', '-11.1 / -3.4℃', '2.3℃ (40%)', 'caution', '🔵 주의', '추위 서서히 완화 시작'],
+      ['2027-01-31', '일', true, '주말', 'jan', '-5.1 / 2.6℃ (5℃+ 29%)', '-11.9 / -0.3℃', '3.8℃ (40%)', 'ok', '🟡 보통', '1월 말 반등 시작 (10년 평균 3.8℃)'],
+
+      // 2월 전체 장기예측 (2/1 ~ 2/28)
+      ['2027-02-01', '월', false, '', 'feb', '-5.0 / 3.2℃ (5℃+ 35%)', '-8.6 / 0.9℃', '3.8℃ (40%)', 'ok', '🟡 보통', '2월 초순 완만한 기온 상승'],
+      ['2027-02-02', '화', false, '', 'feb', '-4.7 / 3.3℃ (5℃+ 41%)', '-6.4 / -0.2℃', '2.4℃ (30%)', 'ok', '🟡 보통', '5℃+ 확률 40%대 진입'],
+      ['2027-02-03', '수', false, '', 'feb', '-4.7 / 3.5℃ (5℃+ 31%)', '-8.6 / 3.2℃', '2.4℃ (30%)', 'ok', '🟡 보통', '입춘 전후 무난한 낮 기온'],
+      ['2027-02-04', '목', false, '', 'feb', '-4.5 / 3.4℃ (5℃+ 18%)', '-2.1 / 6.0℃', '1.9℃ (30%)', 'ok', '🟡 보통', '입춘 · 지난해 반짝 포근(6.0℃)'],
+      ['2027-02-05', '금', false, '', 'feb', '-5.5 / 3.4℃ (5℃+ 29%)', '-3.6 / 7.7℃', '2.0℃ (50%)', 'ok', '🟡 보통', '지난해 7.7℃ 포근'],
+      ['2027-02-06', '토', true, '설연휴', 'feb', '-4.8 / 3.3℃ (5℃+ 31%)', '-9.5 / -3.6℃', '2.3℃ (30%)', 'caution', '🔵 연휴초 주의', '설 연휴 시작 · 반짝 추위 가능'],
+      ['2027-02-07', '일', true, '설날', 'feb', '-4.4 / 4.1℃ (5℃+ 37%)', '-10.7 / -4.8℃', '1.3℃ (20%)', 'caution', '🔵 주의', '설날 당일 (평년상 다소 쌀쌀)'],
+      ['2027-02-08', '월', true, '설연휴', 'feb', '-4.8 / 4.0℃ (5℃+ 37%)', '-13.0 / -4.5℃', '1.2℃ (10%)', 'caution', '🔵 주의', '설 연휴 · 아침 추위 주의'],
+      ['2027-02-09', '화', true, '대체공휴일', 'feb', '-4.8 / 4.0℃ (5℃+ 55%)', '-10.7 / 1.5℃', '3.0℃ (30%)', 'ok', '🟡 오후 추천', '대체공휴일 · 5℃+ 확률 55% 급상승'],
+      ['2027-02-10', '수', false, '', 'feb', '-3.9 / 4.6℃ (5℃+ 61%)', '-3.0 / 5.0℃', '4.1℃ (60%)', 'good', '🟢 추천', '1차 포근기 시작 (확률 61%)'],
+      ['2027-02-11', '목', false, '', 'feb', '-4.5 / 4.7℃ (5℃+ 47%)', '-1.8 / 5.6℃', '5.1℃ (60%)', 'good', '🟢 추천', '안정적 영상권 진입'],
+      ['2027-02-12', '금', false, '', 'feb', '-4.2 / 4.7℃ (5℃+ 55%)', '-3.7 / 6.9℃', '5.8℃ (60%)', 'good', '🟢 추천', '지난해 6.9℃ · 포근'],
+      ['2027-02-13', '토', true, '주말', 'feb', '-3.6 / 5.0℃ (5℃+ 61%)', '-0.1 / 8.7℃', '7.8℃ (70%)', 'good', '🟢 주말 추천', '3순위 황금 주말! 지난해 8.7℃'],
+      ['2027-02-14', '일', true, '주말', 'feb', '-3.7 / 5.0℃ (5℃+ 57%)', '-0.2 / 10.9℃', '9.4℃ (90%)', 'good', '🟢 주말 강력추천', '10년 중 9회(90%) 5℃+ · 지난해 10.9℃'],
+      ['2027-02-15', '월', false, '', 'feb', '-3.9 / 4.8℃ (5℃+ 51%)', '-1.6 / 9.6℃', '6.2℃ (70%)', 'good', '🟢 추천', '지난해 9.6℃ 포근 지속'],
+      ['2027-02-16', '화', false, '', 'feb', '-3.9 / 4.7℃ (5℃+ 53%)', '-3.5 / 6.3℃', '4.2℃ (50%)', 'ok', '🟡 보통', '대체로 온화'],
+      ['2027-02-17', '수', false, '', 'feb', '-3.4 / 5.5℃ (5℃+ 57%)', '-4.7 / 5.0℃', '2.5℃ (40%)', 'ok', '🟡 보통', '간혹 꽃샘추위 변수 있으나 올해 57% 온화'],
+      ['2027-02-18', '목', false, '', 'feb', '-3.3 / 5.5℃ (5℃+ 57%)', '-2.4 / 5.2℃', '4.4℃ (50%)', 'good', '🟢 추천', '평균 최고 5.5℃ · 온화'],
+      ['2027-02-19', '금', false, '', 'feb', '-2.8 / 5.1℃ (5℃+ 51%)', '-4.0 / 5.3℃', '6.0℃ (70%)', 'good', '🟢 추천', '우수(雨水) · 본격 봄기운'],
+      ['2027-02-20', '토', true, '주말', 'feb', '-2.8 / 5.7℃ (5℃+ 59%)', '-2.2 / 10.8℃', '5.8℃ (60%)', 'good', '🟢 2순위 최상', '최상급 황금 주말 시작 · 지난해 10.8℃'],
+      ['2027-02-21', '일', true, '주말', 'feb', '-3.1 / 5.8℃ (5℃+ 59%)', '1.4 / 15.3℃', '6.8℃ (40%)', 'good', '🟢 2순위 최상', '지난해 겨울 최고기온(15.3℃) 주말!'],
+      ['2027-02-22', '월', false, '', 'feb', '-2.4 / 6.3℃ (5℃+ 67%)', '-0.4 / 11.1℃', '5.6℃ (60%)', 'good', '🟢 강력추천', '온화 확률 67% · 지난해 11.1℃'],
+      ['2027-02-23', '화', false, '', 'feb', '-2.1 / 7.0℃ (5℃+ 73%)', '-2.4 / 4.7℃', '5.1℃ (50%)', 'good', '🟢 강력추천', '온화 확률 73% · 평균 최고 7.0℃'],
+      ['2027-02-24', '수', false, '', 'feb', '-1.4 / 7.0℃ (5℃+ 76%)', '-1.1 / 4.1℃', '6.3℃ (60%)', 'good', '🟢 강력추천', '올해 장기모델 5℃+ 확률 최고일(76%)'],
+      ['2027-02-25', '목', false, '', 'feb', '-2.1 / 6.7℃ (5℃+ 67%)', '-1.4 / 12.7℃', '7.3℃ (90%)', 'good', '🟢 최상급', '10년 중 9회 5℃+ · 지난해 12.7℃'],
+      ['2027-02-26', '금', false, '', 'feb', '-2.1 / 6.8℃ (5℃+ 65%)', '-1.1 / 11.1℃', '9.3℃ (100%)', 'good', '🟢 최상급', '10년 중 10회(100%) 5℃+ · 지난해 11.1℃'],
+      ['2027-02-27', '토', true, '주말', 'feb', '-2.1 / 6.6℃ (5℃+ 63%)', '3.8 / 12.3℃', '10.0℃ (100%)', 'good', '🏆 1순위 최고', '10년 100% 5℃+ · 겨울 최고 황금 토요일'],
+      ['2027-02-28', '일', true, '주말', 'feb', '-1.9 / 7.0℃ (5℃+ 69%)', '-0.2 / 13.9℃', '9.4℃ (90%)', 'good', '🏆 1순위 최고', '지난해 13.9℃ · 겨울 최고 황금 일요일']
+    ];
+
+    const tbody = document.getElementById('daily-table-body');
+    const countBadge = document.getElementById('row-count-badge');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function gradeBadgeClass(grade, badgeText) {
+      if (badgeText.includes('🏆')) return 'bg-fairway text-white';
+      if (grade === 'good') return 'bg-emerald-100 text-emerald-800';
+      if (grade === 'ok') return 'bg-amber-100 text-amber-800';
+      if (grade === 'caution') return 'bg-blue-100 text-blue-800';
+      return 'bg-rose-100 text-rose-800';
+    }
+
+    function renderTable(filter) {
+      const filtered = DAILY_DATA.filter(row => {
+        const [, , isWknd, , period, , , , grade] = row;
+        if (filter === 'all') return true;
+        if (filter === 'weekend') return isWknd;
+        if (filter === 'good') return grade === 'good';
+        return period === filter;
+      });
+
+      countBadge.textContent = `총 ${filtered.length}일 표시 중`;
+
+      tbody.innerHTML = filtered.map(row => {
+        const [date, day, isWknd, holidayLabel, period, fcst, lastYr, avg10, grade, badgeText, note] = row;
+        const shortDate = date.slice(5).replace('-', '/');
+        const dayColor = day === '일' || (holidayLabel && holidayLabel !== '주말')
+          ? 'text-rose-600'
+          : (day === '토' ? 'text-blue-600' : 'text-gray-500');
+        const rowBg = isWknd
+          ? (grade === 'good' ? 'bg-emerald-50/50 hover:bg-emerald-50' : 'bg-sky-50/30 hover:bg-sky-50/60')
+          : 'hover:bg-gray-50';
+        const periodChip = period === 'short'
+          ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">실예보</span>'
+          : '<span class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[10px] font-medium">장기예측</span>';
+        const wkndTag = holidayLabel
+          ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${holidayLabel === '주말' ? 'bg-blue-100 text-blue-700' : 'bg-rose-100 text-rose-700'}">${holidayLabel}</span>`
+          : '';
+
+        return `
+          <tr class="${rowBg} transition-colors">
+            <td class="py-2.5 px-3 font-bold text-gray-900 whitespace-nowrap">
+              ${shortDate} <span class="${dayColor}">(${day})</span>${wkndTag}
+            </td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">${periodChip}</td>
+            <td class="py-2.5 px-3 text-center font-semibold ${grade === 'good' ? 'text-emerald-800' : (grade === 'bad' ? 'text-rose-700' : 'text-gray-800')} whitespace-nowrap">${fcst}</td>
+            <td class="py-2.5 px-3 text-center text-gray-600 whitespace-nowrap">${lastYr}</td>
+            <td class="py-2.5 px-3 text-center text-gray-500 whitespace-nowrap">${avg10}</td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${gradeBadgeClass(grade, badgeText)}">${badgeText}</span>
+            </td>
+            <td class="py-2.5 px-3 text-gray-700">${note}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable(btn.dataset.filter);
+      });
+    });
+
+    renderTable('all');
+  </script>
+</body>
+</html>
