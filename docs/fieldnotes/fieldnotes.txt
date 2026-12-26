@@ -120,7 +120,8 @@
 2026.12.25 - 양평 미리내파3골프클럽 : 어프로치연습 (단독/종일)
  0) 코스 안내도 및 hole1 ~ 9 : 홀별 코스 정보 및 사진 (총 9홀 / 22m ~ 72m, 총 19장)
   (0) 코스 안내도 (9홀 + 퍼팅 그린 + 인도어/어프로치 연습장 · 2볼 플레이 원칙)
-   - 코스 안내도 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1798169582/20261225_111111_obtrdc.jpg
+   - 공식 코스 안내도 URL : https://mirinaegolfclub.com/golf_sub02.php
+   - 현장 코스 안내도 사진 : https://res.cloudinary.com/dn8qzpehj/image/upload/v1798169582/20261225_111111_obtrdc.jpg
   (1) Hole 1 - 35m (천연잔디 티샷 · 그린 앞 벙커, 우측 인도어 그물망·좌측 퍼팅 그린 인접)
    - 티박스 → 핀 (35m) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1798169327/20261225_111215_kdw9wy.jpg
    - 티박스 → 그린 확대 (앞 벙커) : https://res.cloudinary.com/dn8qzpehj/image/upload/v1798169327/20261225_111226_ouheiu.jpg
