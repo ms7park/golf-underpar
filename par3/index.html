@@ -70,7 +70,7 @@
           </a>
           <button type="button" onclick="showVisitedVenues()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/20 transition-colors">
             <span>📝</span>
-            <span>방문 후기 (1)</span>
+            <span>방문 후기 (2)</span>
           </button>
           <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium text-gray-700 hover:text-fairway hover:bg-fairway-light border border-gray-200 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -537,10 +537,15 @@
               <tr class="bg-emerald-50/50 hover:bg-fairway-light/50 transition-colors">
                 <td class="py-3 px-3 text-center font-bold text-emerald-700">14</td>
                 <td class="py-3 px-3.5 font-bold text-gray-900">
-                  <a href="#venue-card-11-mirinae" class="hover:text-fairway transition-colors flex items-center gap-1.5">
-                    <span>미리내 파3 골프클럽</span>
-                    <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">최고추천 ⭐</span>
-                  </a>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <a href="#venue-card-11-mirinae" class="hover:text-fairway transition-colors flex items-center gap-1.5">
+                      <span>미리내 파3 골프클럽</span>
+                      <span class="text-[10px] bg-emerald-600 text-white px-1.5 py-0.2 rounded font-medium">최고추천 ⭐</span>
+                    </a>
+                    <a href="reviews/mirinae.html" class="text-[10px] bg-fairway text-white hover:bg-fairway-accent px-1.5 py-0.5 rounded font-semibold transition-colors">
+                      📝 방문후기 →
+                    </a>
+                  </div>
                 </td>
                 <td class="py-3 px-3 text-gray-600">경기도 양평</td>
                 <td class="py-3 px-2.5 text-center font-bold text-fairway">70km</td>
@@ -802,7 +807,7 @@
             <div class="space-y-1">
               <p>
                 <strong class="text-emerald-900">주말 1인 단독 &amp; 무제한 BEST:</strong>
-                주중 2.5만/주말 3만(공사 할인 중) 실측 7홀(30~140m) 무제한 <strong class="text-emerald-700">충북 충주파3</strong>(<a href="reviews/chungju.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/12 방문후기 →</a>), 천연 잔디 티샷 &amp; 2볼 허용 <strong class="text-emerald-700">양평 미리내</strong>를 추천합니다!
+                주중 2.5만/주말 3만(공사 할인 중) 실측 7홀(30~140m) 무제한 <strong class="text-emerald-700">충북 충주파3</strong>(<a href="reviews/chungju.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/12 방문후기 →</a>), 실측 9홀(22~72m · 천연잔디 5홀)·2볼 허용·무료 인도어 <strong class="text-emerald-700">양평 미리내</strong>(<a href="reviews/mirinae.html" class="underline font-bold text-fairway hover:text-fairway-dark">12/25 방문후기 →</a>)를 추천합니다!
               </p>
               <p>
                 <strong class="text-fairway">주중 1인 무제한 &amp; 근거리 주말 1인:</strong>
@@ -857,7 +862,7 @@
             <button type="button" id="tab-visited" data-tab="visited"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-amber-300 bg-amber-50/60 text-amber-900 hover:border-amber-500 transition-all shadow-xs flex items-center gap-1.5">
               <span>📝</span>
-              <span>직접 방문 (1곳)</span>
+              <span>직접 방문 (2곳)</span>
             </button>
             <button type="button" id="tab-all" data-tab="all"
               class="tab-btn px-4 py-2 text-xs sm:text-sm font-bold rounded-xl border border-gray-200 bg-white text-gray-700 hover:border-fairway transition-all shadow-xs flex items-center gap-1.5">
@@ -1823,10 +1828,10 @@
 
         <!-- 14. 미리내 파3 골프클럽 -->
         <article id="venue-card-11-mirinae" class="venue-card scroll-mt-20 bg-white rounded-2xl border-2 border-emerald-500 p-6 flex flex-col justify-between shadow-xs relative"
-          data-venue-id="11-mirinae" data-distance="70" data-region="양평" data-single="true" data-weekend-single="true" data-unlimited="true" data-approach="recommended" data-keywords="미리내 미리내CC 양평 지평면 골프마당 잔디티샷 무제한 1인플레이 주말1인 어프로치 웨지 숏게임 2볼 투볼 겨울할인 동계">
+          data-venue-id="11-mirinae" data-distance="70" data-region="양평" data-single="true" data-weekend-single="true" data-unlimited="true" data-visited="true" data-approach="recommended" data-keywords="미리내 미리내CC 양평 지평면 골프마당 잔디티샷 무제한 1인플레이 주말1인 어프로치 웨지 숏게임 2볼 투볼 겨울할인 동계 인도어 무료 방문후기 리뷰 9홀 22m 72m">
           <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm flex items-center gap-1">
             <span>⭐</span>
-            <span>1인 단독 &amp; 무제한 최고추천 (잔디티샷·2볼 허용)</span>
+            <span>1인 단독 &amp; 무제한 최고추천 · 직접 방문 완료</span>
           </div>
           <div>
             <div class="flex items-start justify-between gap-3 mb-3">
@@ -1873,11 +1878,11 @@
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>천연 잔디 티샷:</strong> 인조매트가 아닌 <strong>천연 잔디에서 직접 디봇을 내며 티샷/어프로치</strong> 가능, 별도 벙커 및 퍼팅 연습장 완비</p>
+                <p><strong>실측 코스(9홀 · 22~72m):</strong> 1·2·3·4·6번홀 <strong>천연잔디 티샷</strong>, 5·7·8·9번홀 매트 티박스 · 앞벙커(1·2·5·6홀)와 급내리막(8·9홀) 조화</p>
               </div>
               <div class="flex items-start gap-1.5">
                 <span class="text-fairway font-bold shrink-0">▪</span>
-                <p><strong>이용 안내:</strong> 전화 예약 필수 (031-774-9019), 파3+인도어 결합 전일권으로 하루 종일 실전 연습 가능</p>
+                <p><strong>이용 안내 &amp; 무료 인도어:</strong> 전화 예약 필수 (031-774-9019), <strong>인도어 연습장 무료 이용</strong>으로 드라이버 연습 병행 가능 · 겨울 비수기 일 5팀 수준 한적</p>
               </div>
             </div>
           </div>
@@ -1890,7 +1895,7 @@
                 <span class="text-amber-500 font-bold">★★★★★</span>
                 <span class="text-[11px] bg-emerald-600 text-white px-2 py-0.2 rounded-full font-bold">최고 추천</span>
               </span>
-              <span class="text-[10px] text-emerald-800 font-semibold bg-white/90 px-2 py-0.5 rounded border border-emerald-200">천연잔디 티샷 · 2볼 공식 허용</span>
+              <span class="text-[10px] text-emerald-800 font-semibold bg-white/90 px-2 py-0.5 rounded border border-emerald-200">실측 9홀(22~72m) · 잔디 5홀</span>
             </div>
             <p class="text-[11px] leading-relaxed text-emerald-900">
               인조매트가 아닌 <strong>천연 잔디에서 직접 디봇</strong>을 내며 어프로치 샷이 가능하고, 1인 플레이 및 <strong>투볼(2-ball) 연습이 공식 허용</strong>된 전국 최고의 숏게임 실전 연습장입니다.
@@ -1898,9 +1903,15 @@
           </div>
 
           <!-- Highlight Point -->
-          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900">
-            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 천연 잔디 티샷, 공식 2볼 플레이, 1인 단독 라운드 및 파3+인도어 전일 무제한까지 실전 숏게임 연습에 필요한 모든 조건을 갖춘 원탑 구장.
+          <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-3 text-xs text-emerald-900 mb-3">
+            <span class="font-bold text-emerald-800">💡 핵심 장점:</span> 천연 잔디 티샷(5홀), 공식 2볼 플레이, 1인 단독 라운드 및 무료 인도어(드라이버 병행)까지 실전 숏게임 연습에 필요한 모든 조건을 갖춘 원탑 구장.
           </div>
+
+          <!-- Visit Review CTA -->
+          <a href="reviews/mirinae.html" class="inline-flex items-center justify-center gap-1.5 w-full px-3.5 py-2 rounded-xl bg-fairway hover:bg-fairway-accent text-white text-xs font-bold transition-colors shadow-xs">
+            <span>📝</span>
+            <span>2026.12.25 양평 미리내파3 방문 후기 보기 (코스 안내도·홀별 사진 19장) →</span>
+          </a>
         </article>
 
         <!-- 15. 힐나인 파3 골프클럽 -->

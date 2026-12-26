@@ -442,3 +442,19 @@ correction.txt 파일을 참고해 주세요.
  - index.html:
    - Best Swing Videos(Driver)에 `2026.12.24 직진성 Best (217.2m · R0.2° · R17rpm)` 카드 및 서브 필터 추가 (기존 2026.12.20은 '비거리 개인 최고 🏆'로 유지)
    - Practice Logs 최상단에 2026.12.24 드라이버 분석 카드 반영 (3대 요약 카드, 4연속 세션 비교표, 24fps 진단 & 225m+ 돌파 드릴, 정면·측면 영상 및 런치모니터 데이터 뷰어 / 기존 2026.12.23 배지 갱신)
+
+
+
+== 2026.12.27 : 2026.12.25 양평 미리내파3골프클럽 어프로치 연습(fieldnotes.txt / par3-reviews.txt) 및 전용 후기 페이지(/par3/reviews/mirinae.html)·홈페이지 반영
+18. Field Notes & Par3 Visit Reviews
+ - Cloudinary 미디어 폴더(`golf-underpar/field/20261225-양평-미리내파3`, external_id `d1559ea64b097761c265a9a128b2e2c140`) 19장(코스 안내도 1장 + Hole 1~9 실측 22m~72m 현장 사진 18장) 육안 검수 및 URL 정리
+ - docs/fieldnotes/fieldnotes.txt 갱신:
+   - 2026.12.25 양평 미리내파3골프클럽(단독/종일) 홀별 코스 정보(총 9홀 22~72m·총 402m / 천연잔디 5홀·매트 4홀) 및 19장 URL 정리
+   - 웨지(S/W/P)·퍼터 전용 오픈 스탠스 어프로치 연습, 스윙 교정(백스윙 Sway 방지·오른발 안쪽 지지·Body Rotation / 다운스윙 하체 리드·Weight Transfer / 임팩트 전방 임팩트 Forward Impact), 무료 인도어 드라이버 병행, 겨울 비수기(일 약 5팀) 한적한 방문 체감 정리
+ - docs/par3-practice/par3-reviews.txt & par3-unlimited.txt 갱신:
+   - 2번 방문 후기(양평 미리내 파3 골프클럽 · 2026.12.25) 및 실측 9홀·무료 인도어 정보 반영
+ - par3/reviews/mirinae.html 신규 생성:
+   - 양평 미리내파3 전용 방문 후기 페이지 구축 (기본 방문 정보, Hole 1~9 실측 거리/티박스 표, 코스 안내도 + 홀별 19장 갤러리, 스윙 교정 3단계 카드, 종합 후기 및 충주파3/가이드/홈 내비게이션 연결)
+ - index.html & par3/index.html & par3/reviews/chungju.html 갱신:
+   - index.html Field Notes 최상단에 2026.12.25 양평 미리내파3골프클럽 카드 반영 (기존 2026.12.12 충주파3 배지 'Par3 실전'으로 갱신) 및 SECTION 9 Par3 가이드에 미리내파3 방문 후기 배지·버튼 연결
+   - par3/index.html 방문 후기 카운트(1 → 2) 갱신, 요약표 14위·추천 팁·미리내파3 카드(`data-visited="true"`)에 실측 9홀 정보 및 `reviews/mirinae.html` 링크 반영
