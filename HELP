@@ -458,3 +458,14 @@ correction.txt 파일을 참고해 주세요.
  - index.html & par3/index.html & par3/reviews/chungju.html 갱신:
    - index.html Field Notes 최상단에 2026.12.25 양평 미리내파3골프클럽 카드 반영 (기존 2026.12.12 충주파3 배지 'Par3 실전'으로 갱신) 및 SECTION 9 Par3 가이드에 미리내파3 방문 후기 배지·버튼 연결
    - par3/index.html 방문 후기 카운트(1 → 2) 갱신, 요약표 14위·추천 팁·미리내파3 카드(`data-visited="true"`)에 실측 9홀 정보 및 `reviews/mirinae.html` 링크 반영
+
+
+
+== 2026.12.27 : 레슨 24/25일차 드라이버(204.0m/214.2m · 60.8m/s · 발사각 14.3° · 0rpm · 인-인/스퀘어) 분석 및 홈페이지 반영
+19. Lesson Logs
+ - Cloudinary 미디어 폴더(`golf-underpar/lesson/20261227-lesson24`, external_id `d15ae0ed488966ae913bc909944f7c55f2`) 3개 자산(정면·측면 영상 + 런치모니터 데이터 이미지) 육안 검수 및 URL 정리
+ - docs/lesson/day24-25-driver.txt 작성:
+   - 실측 수치(2026.12.27 12:41): 캐리 204.0m / 비거리 214.2m (런 10.2m) / 볼스피드 60.8 m/s / 최고 높이 38.1m / 발사각 14.3° / 백스핀 3,374 rpm / 사이드스핀 0 rpm / 방향각 R0.4° / 클럽 패스 인-인 / 페이스 앵글 스퀘어 / 티 높이 50mm
+   - 4단계 스윙 교정 포인트(백스윙 Arm Connection·Right Side Sway 방지·Pause at Top / 다운스윙 Lower Body Lead·Hip Clearance·OTT 및 오른어깨 조기 돌출 방지 / 임팩트 Impact Zone·Shoulder Alignment / 피니시 Full Weight Transfer·Balanced Finish) 및 6대 핵심 요약표 + AI 전문 용어·영상·데이터 심화 분석(225m+ 돌파를 위한 백스핀 3,374→2,400rpm 최적화 제안) 정리
+ - index.html 갱신:
+   - Lesson Logs에 `Day 24-25` 탭 및 최신 레슨 패널(`#lesson-day-24-25`) 추가 (정면·측면 영상, 런치모니터 데이터, 6대 핵심 요약표, 4단계 교정 카드, AI 심화 분석 및 6대 체크포인트 / 기존 `Day 22-23` 패널은 이전 레슨으로 숨김 전환)
