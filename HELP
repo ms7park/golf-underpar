@@ -469,3 +469,12 @@ correction.txt 파일을 참고해 주세요.
    - 4단계 스윙 교정 포인트(백스윙 Arm Connection·Right Side Sway 방지·Pause at Top / 다운스윙 Lower Body Lead·Hip Clearance·OTT 및 오른어깨 조기 돌출 방지 / 임팩트 Impact Zone·Shoulder Alignment / 피니시 Full Weight Transfer·Balanced Finish) 및 6대 핵심 요약표 + AI 전문 용어·영상·데이터 심화 분석(225m+ 돌파를 위한 백스핀 3,374→2,400rpm 최적화 제안) 정리
  - index.html 갱신:
    - Lesson Logs에 `Day 24-25` 탭 및 최신 레슨 패널(`#lesson-day-24-25`) 추가 (정면·측면 영상, 런치모니터 데이터, 6대 핵심 요약표, 4단계 교정 카드, AI 심화 분석 및 6대 체크포인트 / 기존 `Day 22-23` 패널은 이전 레슨으로 숨김 전환)
+
+
+
+== 2026.12.27 : My Stats 클럽별 10대 스윙 지표(현재 vs 목표) 클릭 펼치기 상세 패널 추가
+20. My Stats
+ - Best Swing Videos 12개 클럽(Driver ~ SW) 대표 런치모니터 스윙 데이터 이미지 12장 육안 검수 완료
+ - index.html 갱신:
+   - `My Stats > 클럽별 정상(목표) 발사각 vs 현재 발사각` 표의 각 클럽 행 클릭 시 바로 아래에 펼쳐지는 10대 지표 상세 비교 패널(`#club-detail-<id>`) 및 상단 `전체 클럽 상세 펼치기/접기` 버튼 추가
+   - 12개 클럽 전원의 현재(실측) vs 목표(My Stats 목표 + TrackMan 정상 기준) 10대 지표(비거리·캐리·최고높이·볼스피드·사이드스핀·방향각·백스핀·발사각·클럽패스·페이스앵글)와 판정·차이 및 런치모니터 원본 이미지 링크 연결
