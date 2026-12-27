@@ -11636,6 +11636,90 @@
     </div>
   </footer>
 
+  <!-- Swing Video Expand / Zoom Modal -->
+  <div id="swing-video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="스윙 영상 확대 뷰어">
+    <div class="w-full max-w-5xl bg-gray-950 rounded-2xl border border-gray-800 shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-fairway text-white text-[11px] font-bold shrink-0">📹 확대 뷰어</span>
+          <p id="modal-video-title" class="text-xs sm:text-sm font-bold text-gray-100 truncate">스윙 영상</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="modal-video-fullscreen" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition-colors cursor-pointer" title="브라우저 전체화면">⛶ 전체화면</button>
+          <button type="button" id="modal-video-close" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-rose-600 text-gray-200 hover:text-white text-xs font-bold transition-colors cursor-pointer" title="닫기 (ESC)">✕ 닫기</button>
+        </div>
+      </div>
+
+      <!-- Modal Video Stage (Zoomable & Pannable) -->
+      <div id="modal-video-stage" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[45vh] max-h-[72vh] select-none">
+        <video id="modal-swing-video" class="max-w-full max-h-[72vh] object-contain bg-black transition-transform duration-150" controls playsinline preload="auto"></video>
+      </div>
+
+      <!-- Modal Controls Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-t border-gray-800 text-xs text-gray-200 select-none">
+        <!-- Playback & Frame Step -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="modal-video-play" class="px-3 py-1 rounded-lg bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer">▶ 재생</button>
+          <button type="button" id="modal-video-back" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 뒤로 (←)">⏪ -0.1s</button>
+          <button type="button" id="modal-video-fwd" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 앞으로 (→)">+0.1s ⏩</button>
+          <button type="button" id="modal-video-loop" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer" title="반복 재생">🔁 반복</button>
+        </div>
+
+        <!-- Speed & Video Zoom -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-1">
+            <span class="text-[11px] text-gray-400 mr-0.5">배속</span>
+            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-rate="0.25">0.25x</button>
+            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-rate="0.5">0.5x</button>
+            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-rate="1">1.0x</button>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-[11px] text-gray-400 mr-0.5">확대</span>
+            <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-zoom="1">1x</button>
+            <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-zoom="1.5">1.5x</button>
+            <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-zoom="2">2x</button>
+            <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-zoom="2.5">2.5x</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swing Data & Photo Image Lightbox Viewer Modal -->
+  <div id="swing-image-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/92 backdrop-blur-xs p-2 sm:p-5" role="dialog" aria-modal="true" aria-label="스윙 데이터 이미지 뷰어">
+    <div class="w-full max-w-6xl bg-gray-950 rounded-2xl border border-gray-800 shadow-2xl overflow-hidden flex flex-col h-[92vh]">
+      <!-- Top Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-gray-900 border-b border-gray-800">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-fairway text-white text-[11px] font-bold shrink-0">📊 이미지 뷰어</span>
+          <span id="modal-image-counter" class="hidden px-2 py-0.5 rounded bg-gray-800 text-emerald-300 text-[11px] font-bold shrink-0">1 / 1</span>
+          <p id="modal-image-caption" class="text-xs sm:text-sm font-bold text-gray-100 truncate">스윙 데이터</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" id="modal-img-zoom-out" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-bold transition-colors cursor-pointer" title="축소 (-)">➖</button>
+          <button type="button" id="modal-img-zoom-reset" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-emerald-300 text-xs font-bold transition-colors cursor-pointer min-w-[54px]" title="100% 초기화 (0)">100%</button>
+          <button type="button" id="modal-img-zoom-in" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-bold transition-colors cursor-pointer" title="확대 (+)">➕</button>
+          <a id="modal-img-open-raw" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-fairway text-gray-200 hover:text-white text-xs font-semibold transition-colors">↗ 새 탭</a>
+          <button type="button" id="modal-image-close" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-rose-600 text-gray-200 hover:text-white text-xs font-bold transition-colors cursor-pointer" title="닫기 (ESC)">✕ 닫기</button>
+        </div>
+      </div>
+
+      <!-- Main Image Viewport -->
+      <div id="modal-image-stage" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden select-none">
+        <button type="button" id="modal-img-prev" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-fairway text-white border border-white/20 text-lg font-bold items-center justify-center transition-colors cursor-pointer" title="이전 이미지 (←)">‹</button>
+        <img id="modal-viewer-img" src="" alt="" class="max-w-full max-h-full object-contain transition-transform duration-100 select-none" draggable="false">
+        <button type="button" id="modal-img-next" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-fairway text-white border border-white/20 text-lg font-bold items-center justify-center transition-colors cursor-pointer" title="다음 이미지 (→)">›</button>
+      </div>
+
+      <!-- Bottom Hint Bar -->
+      <div class="px-4 py-2 bg-gray-900 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+        <span>💡 더블클릭·마우스 휠로 확대/축소 · 확대 상태에서 드래그하여 이동</span>
+        <span class="hidden sm:inline">단축키: ← / → 이전·다음 · + / - / 0 확대·초기화 · ESC 닫기</span>
+      </div>
+    </div>
+  </div>
+
   <!-- JavaScript Logic -->
   <script>
     // 1. Mobile Menu Toggle
@@ -11865,11 +11949,227 @@
       });
     }
 
-    // 8. Swing Video Playback Controls (Play/Pause, 0.25x/0.5x/1.0x Slow-Motion, +/-0.1s Step, Loop)
+    // 8. Swing Video Playback Controls & Expand/Zoom Modal (Play/Pause, 0.25x/0.5x/1.0x, +/-0.1s Step, Loop, Expand+Zoom)
     (function initSwingVideoControls() {
       const speeds = [0.25, 0.5, 1];
+      const videoModal = document.getElementById('swing-video-modal');
+      const modalVideo = document.getElementById('modal-swing-video');
+      const modalVideoStage = document.getElementById('modal-video-stage');
+      const modalVideoTitle = document.getElementById('modal-video-title');
+      const modalPlayBtn = document.getElementById('modal-video-play');
+      const modalBackBtn = document.getElementById('modal-video-back');
+      const modalFwdBtn = document.getElementById('modal-video-fwd');
+      const modalLoopBtn = document.getElementById('modal-video-loop');
+      const modalFullscreenBtn = document.getElementById('modal-video-fullscreen');
+      const modalCloseBtn = document.getElementById('modal-video-close');
+      const modalSpeedBtns = document.querySelectorAll('.modal-speed-btn');
+      const modalZoomBtns = document.querySelectorAll('.modal-vzoom-btn');
+
+      let activeSource = null;
+      let modalRate = 1;
+      let modalZoom = 1;
+      let vPanX = 0, vPanY = 0, vDragging = false, vStartX = 0, vStartY = 0;
+
+      function applyModalVideoTransform() {
+        if (!modalVideo) return;
+        modalVideo.style.transform = `translate(${vPanX}px, ${vPanY}px) scale(${modalZoom})`;
+        if (modalVideoStage) {
+          modalVideoStage.style.cursor = modalZoom > 1 ? (vDragging ? 'grabbing' : 'grab') : 'default';
+        }
+        modalZoomBtns.forEach(btn => {
+          const active = Number(btn.dataset.zoom) === modalZoom;
+          btn.className = active
+            ? 'modal-vzoom-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer'
+            : 'modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer';
+        });
+      }
+
+      function syncModalPlayBtn() {
+        if (!modalVideo || !modalPlayBtn) return;
+        const playing = !modalVideo.paused && !modalVideo.ended;
+        modalPlayBtn.textContent = playing ? '⏸ 멈춤' : '▶ 재생';
+        modalPlayBtn.className = playing
+          ? 'px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold transition-colors cursor-pointer'
+          : 'px-3 py-1 rounded-lg bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer';
+      }
+
+      function syncModalSpeedBtns() {
+        modalSpeedBtns.forEach(btn => {
+          const active = Number(btn.dataset.rate) === modalRate;
+          btn.className = active
+            ? 'modal-speed-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer'
+            : 'modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer';
+        });
+      }
+
+      function syncModalLoopBtn() {
+        if (!modalVideo || !modalLoopBtn) return;
+        modalLoopBtn.className = modalVideo.loop
+          ? 'px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition-colors cursor-pointer'
+          : 'px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
+      }
+
+      function openVideoModal(sourceObj) {
+        if (!videoModal || !modalVideo) return;
+        const { video, getRate, setRate, syncLoop, title } = sourceObj;
+        const srcEl = video.querySelector('source');
+        const srcUrl = (srcEl && srcEl.src) || video.currentSrc || video.src;
+        if (!srcUrl) return;
+
+        const wasPlaying = !video.paused && !video.ended;
+        const startTime = video.currentTime || 0;
+        video.pause();
+
+        activeSource = sourceObj;
+        modalRate = getRate();
+        modalZoom = 1;
+        vPanX = 0;
+        vPanY = 0;
+        if (modalVideoTitle) modalVideoTitle.textContent = title || '스윙 영상 확대 뷰어';
+
+        modalVideo.pause();
+        modalVideo.src = srcUrl;
+        modalVideo.loop = video.loop;
+        modalVideo.defaultPlaybackRate = modalRate;
+        modalVideo.playbackRate = modalRate;
+
+        const onReady = () => {
+          if (startTime > 0 && Number.isFinite(modalVideo.duration)) {
+            modalVideo.currentTime = Math.min(startTime, modalVideo.duration);
+          }
+          modalVideo.defaultPlaybackRate = modalRate;
+          modalVideo.playbackRate = modalRate;
+          if (wasPlaying) {
+            const p = modalVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+          syncModalPlayBtn();
+        };
+        modalVideo.addEventListener('loadedmetadata', onReady, { once: true });
+        modalVideo.load();
+
+        syncModalSpeedBtns();
+        syncModalLoopBtn();
+        applyModalVideoTransform();
+
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeVideoModal() {
+        if (!videoModal || videoModal.classList.contains('hidden')) return;
+        const endTime = modalVideo ? (modalVideo.currentTime || 0) : 0;
+        if (modalVideo) {
+          modalVideo.pause();
+          modalVideo.removeAttribute('src');
+          modalVideo.load();
+        }
+        if (activeSource) {
+          const { video, setRate, syncLoop } = activeSource;
+          setRate(modalRate);
+          video.loop = modalVideo ? modalVideo.loop : video.loop;
+          syncLoop();
+          if (Number.isFinite(video.duration) && endTime > 0) {
+            video.currentTime = Math.min(endTime, video.duration);
+          }
+          activeSource = null;
+        }
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      if (modalVideo && videoModal) {
+        modalPlayBtn.addEventListener('click', () => {
+          if (modalVideo.paused || modalVideo.ended) {
+            if (modalVideo.ended) modalVideo.currentTime = 0;
+            modalVideo.defaultPlaybackRate = modalRate;
+            modalVideo.playbackRate = modalRate;
+            const p = modalVideo.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            modalVideo.pause();
+          }
+        });
+        modalBackBtn.addEventListener('click', () => {
+          modalVideo.pause();
+          modalVideo.currentTime = Math.max(0, (modalVideo.currentTime || 0) - 0.1);
+          syncModalPlayBtn();
+        });
+        modalFwdBtn.addEventListener('click', () => {
+          modalVideo.pause();
+          const maxT = Number.isFinite(modalVideo.duration) ? modalVideo.duration : (modalVideo.currentTime || 0) + 0.1;
+          modalVideo.currentTime = Math.min(maxT, (modalVideo.currentTime || 0) + 0.1);
+          syncModalPlayBtn();
+        });
+        modalLoopBtn.addEventListener('click', () => {
+          modalVideo.loop = !modalVideo.loop;
+          syncModalLoopBtn();
+        });
+        modalSpeedBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalRate = Number(btn.dataset.rate);
+            modalVideo.defaultPlaybackRate = modalRate;
+            modalVideo.playbackRate = modalRate;
+            syncModalSpeedBtns();
+          });
+        });
+        modalZoomBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            modalZoom = Number(btn.dataset.zoom);
+            if (modalZoom === 1) { vPanX = 0; vPanY = 0; }
+            applyModalVideoTransform();
+          });
+        });
+        modalFullscreenBtn.addEventListener('click', () => {
+          if (modalVideo.requestFullscreen) modalVideo.requestFullscreen();
+          else if (modalVideo.webkitEnterFullscreen) modalVideo.webkitEnterFullscreen();
+        });
+        modalCloseBtn.addEventListener('click', closeVideoModal);
+        videoModal.addEventListener('click', (e) => {
+          if (e.target === videoModal) closeVideoModal();
+        });
+        modalVideo.addEventListener('play', () => {
+          modalVideo.playbackRate = modalRate;
+          syncModalPlayBtn();
+        });
+        modalVideo.addEventListener('pause', syncModalPlayBtn);
+        modalVideo.addEventListener('ended', syncModalPlayBtn);
+
+        // Drag to pan video when zoomed > 1x
+        if (modalVideoStage) {
+          modalVideoStage.addEventListener('mousedown', (e) => {
+            if (modalZoom <= 1) return;
+            vDragging = true;
+            vStartX = e.clientX - vPanX;
+            vStartY = e.clientY - vPanY;
+            applyModalVideoTransform();
+          });
+          window.addEventListener('mousemove', (e) => {
+            if (!vDragging) return;
+            vPanX = e.clientX - vStartX;
+            vPanY = e.clientY - vStartY;
+            applyModalVideoTransform();
+          });
+          window.addEventListener('mouseup', () => {
+            if (!vDragging) return;
+            vDragging = false;
+            applyModalVideoTransform();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (videoModal.classList.contains('hidden')) return;
+          if (e.key === 'Escape') { closeVideoModal(); }
+          else if (e.key === ' ') { e.preventDefault(); modalPlayBtn.click(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); modalBackBtn.click(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); modalFwdBtn.click(); }
+        });
+      }
+
       document.querySelectorAll('video').forEach(video => {
-        if (video.dataset.swingEnhanced === 'true') return;
+        if (video.id === 'modal-swing-video' || video.dataset.swingEnhanced === 'true') return;
         video.dataset.swingEnhanced = 'true';
         video.playsInline = true;
         video.setAttribute('playsinline', '');
@@ -11879,6 +12179,15 @@
         const frame = video.closest('.video-frame') || video;
         const parent = frame.parentNode;
         if (!parent) return;
+
+        // Extract descriptive label near this video for modal header
+        let labelText = '';
+        const prevEl = frame.previousElementSibling;
+        if (prevEl && prevEl.textContent) labelText = prevEl.textContent.trim();
+        else {
+          const cap = frame.querySelector('p');
+          if (cap && cap.textContent) labelText = cap.textContent.trim();
+        }
 
         const wrap = document.createElement('div');
         wrap.className = 'video-player-wrap flex flex-col gap-1.5';
@@ -11911,7 +12220,7 @@
 
         leftGroup.append(playBtn, stepBackBtn, stepFwdBtn);
 
-        // Right controls: Speed buttons (0.25x / 0.5x / 1.0x) + Loop toggle
+        // Right controls: Speed buttons (0.25x / 0.5x / 1.0x) + Loop + Expand
         const rightGroup = document.createElement('div');
         rightGroup.className = 'flex items-center gap-1';
 
@@ -11936,14 +12245,37 @@
         loopBtn.className = 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
         loopBtn.textContent = '🔁';
         loopBtn.title = '반복 재생 켜기/끄기';
-        loopBtn.addEventListener('click', () => {
-          video.loop = !video.loop;
+        function syncLoopBtn() {
           loopBtn.className = video.loop
             ? 'px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold transition-colors cursor-pointer'
             : 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
+        }
+        loopBtn.addEventListener('click', () => {
+          video.loop = !video.loop;
+          syncLoopBtn();
         });
-        rightGroup.appendChild(loopBtn);
 
+        const expandBtn = document.createElement('button');
+        expandBtn.type = 'button';
+        expandBtn.className = 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-fairway text-gray-200 hover:text-white font-semibold transition-colors cursor-pointer';
+        expandBtn.textContent = '🔍 확대';
+        expandBtn.title = '동영상 크게 보기 & 확대 배율 조절';
+        expandBtn.addEventListener('click', () => {
+          openVideoModal({
+            video,
+            getRate: () => currentRate,
+            setRate: (r) => {
+              currentRate = r;
+              video.defaultPlaybackRate = r;
+              video.playbackRate = r;
+              syncSpeedButtons();
+            },
+            syncLoop: syncLoopBtn,
+            title: labelText || '스윙 영상'
+          });
+        });
+
+        rightGroup.append(loopBtn, expandBtn);
         bar.append(leftGroup, rightGroup);
         wrap.appendChild(bar);
 
@@ -12004,6 +12336,185 @@
 
         syncPlayButton();
         syncSpeedButtons();
+      });
+    })();
+
+    // 9. Swing Data & Photo Image Lightbox Viewer (Zoom, Pan, Prev/Next Gallery, Keyboard)
+    (function initImageLightboxViewer() {
+      const imgModal = document.getElementById('swing-image-modal');
+      const stage = document.getElementById('modal-image-stage');
+      const viewerImg = document.getElementById('modal-viewer-img');
+      const captionEl = document.getElementById('modal-image-caption');
+      const counterEl = document.getElementById('modal-image-counter');
+      const zoomOutBtn = document.getElementById('modal-img-zoom-out');
+      const zoomResetBtn = document.getElementById('modal-img-zoom-reset');
+      const zoomInBtn = document.getElementById('modal-img-zoom-in');
+      const openRawLink = document.getElementById('modal-img-open-raw');
+      const closeBtn = document.getElementById('modal-image-close');
+      const prevBtn = document.getElementById('modal-img-prev');
+      const nextBtn = document.getElementById('modal-img-next');
+
+      if (!imgModal || !viewerImg || !stage) return;
+
+      let gallery = [];
+      let currentIdx = 0;
+      let scale = 1;
+      let panX = 0, panY = 0;
+      let isDragging = false, dragStartX = 0, dragStartY = 0;
+
+      function applyImageTransform() {
+        viewerImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+        zoomResetBtn.textContent = Math.round(scale * 100) + '%';
+        stage.style.cursor = scale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in';
+      }
+
+      function setScale(nextScale) {
+        scale = Math.max(0.5, Math.min(3.5, Math.round(nextScale * 100) / 100));
+        if (scale <= 1) { panX = 0; panY = 0; }
+        applyImageTransform();
+      }
+
+      function renderGalleryItem() {
+        const item = gallery[currentIdx];
+        if (!item) return;
+        scale = 1;
+        panX = 0;
+        panY = 0;
+        viewerImg.src = item.url;
+        viewerImg.alt = item.caption || '스윙 데이터 이미지';
+        captionEl.textContent = item.caption || '스윙 데이터 이미지';
+        openRawLink.href = item.url;
+
+        const hasMulti = gallery.length > 1;
+        counterEl.textContent = `${currentIdx + 1} / ${gallery.length}`;
+        counterEl.classList.toggle('hidden', !hasMulti);
+        prevBtn.classList.toggle('hidden', !hasMulti);
+        prevBtn.classList.toggle('flex', hasMulti);
+        nextBtn.classList.toggle('hidden', !hasMulti);
+        nextBtn.classList.toggle('flex', hasMulti);
+        applyImageTransform();
+      }
+
+      function openImageModal(items, startIndex) {
+        gallery = items;
+        currentIdx = Math.max(0, Math.min(items.length - 1, startIndex || 0));
+        renderGalleryItem();
+        imgModal.classList.remove('hidden');
+        imgModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeImageModal() {
+        if (imgModal.classList.contains('hidden')) return;
+        imgModal.classList.add('hidden');
+        imgModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function extractImgUrl(img) {
+        const oc = img.getAttribute('onclick') || '';
+        const m = oc.match(/window\.open\(['"]([^'"]+)['"]/);
+        if (m && m[1]) return m[1];
+        return img.currentSrc || img.src;
+      }
+
+      // Bind all clickable swing data & gallery images (replacing raw window.open)
+      document.querySelectorAll('img[onclick*="window.open"]').forEach(img => {
+        const fullUrl = extractImgUrl(img);
+        img.dataset.viewerUrl = fullUrl;
+        img.removeAttribute('onclick');
+        img.onclick = null;
+        img.title = '클릭 시 이미지 뷰어로 확대 보기';
+
+        img.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const scope = img.closest('article, .dist-card-item, .video-card-item, details') || document;
+          const groupImgs = Array.from(scope.querySelectorAll('img[data-viewer-url]'));
+          const items = groupImgs.map(el => ({
+            url: el.dataset.viewerUrl,
+            caption: el.alt || '스윙 데이터 이미지'
+          }));
+          const idx = Math.max(0, groupImgs.indexOf(img));
+          openImageModal(items.length ? items : [{ url: fullUrl, caption: img.alt || '스윙 데이터' }], idx);
+        });
+      });
+
+      // Bind My Stats & table launch monitor original image links
+      document.querySelectorAll('a[href*="res.cloudinary.com/dn8qzpehj/image/upload/"]').forEach(link => {
+        if (link.id === 'modal-img-open-raw') return;
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const rowScope = link.closest('.club-detail-row, article, section') || document;
+          const badge = rowScope.querySelector('.bg-fairway.text-white');
+          const caption = badge ? `${badge.textContent.trim()} — 런치모니터 스윙 데이터` : (link.textContent.trim() || '런치모니터 스윙 데이터');
+          openImageModal([{ url: link.href, caption }], 0);
+        });
+      });
+
+      zoomOutBtn.addEventListener('click', () => setScale(scale - 0.25));
+      zoomInBtn.addEventListener('click', () => setScale(scale + 0.25));
+      zoomResetBtn.addEventListener('click', () => setScale(1));
+      closeBtn.addEventListener('click', closeImageModal);
+      imgModal.addEventListener('click', (e) => {
+        if (e.target === imgModal) closeImageModal();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (gallery.length <= 1) return;
+        currentIdx = (currentIdx - 1 + gallery.length) % gallery.length;
+        renderGalleryItem();
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (gallery.length <= 1) return;
+        currentIdx = (currentIdx + 1) % gallery.length;
+        renderGalleryItem();
+      });
+
+      // Double-click to toggle 100% <-> 200% zoom
+      viewerImg.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        setScale(scale > 1.2 ? 1 : 2);
+      });
+
+      // Mouse wheel zoom on stage
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        setScale(scale + (e.deltaY < 0 ? 0.2 : -0.2));
+      }, { passive: false });
+
+      // Drag to pan when zoomed in
+      stage.addEventListener('mousedown', (e) => {
+        if (scale <= 1 || e.target.closest('button')) return;
+        isDragging = true;
+        dragStartX = e.clientX - panX;
+        dragStartY = e.clientY - panY;
+        applyImageTransform();
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        panX = e.clientX - dragStartX;
+        panY = e.clientY - dragStartY;
+        applyImageTransform();
+      });
+      window.addEventListener('mouseup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        applyImageTransform();
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (imgModal.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeImageModal();
+        else if (e.key === 'ArrowLeft' && gallery.length > 1) prevBtn.click();
+        else if (e.key === 'ArrowRight' && gallery.length > 1) nextBtn.click();
+        else if (e.key === '+' || e.key === '=') setScale(scale + 0.25);
+        else if (e.key === '-') setScale(scale - 0.25);
+        else if (e.key === '0') setScale(1);
       });
     })();
   </script>
