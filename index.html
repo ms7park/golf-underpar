@@ -1034,7 +1034,7 @@
                   <div class="md:col-span-5">
                     <p class="text-xs font-semibold text-gray-600 mb-1">📹 정면 스윙 영상 (Sway 방지 · 탑 정지 · 왼발 100% 피니시)</p>
                     <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
-                      <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                      <video class="w-full h-full object-contain bg-black" controls playsinline preload="metadata">
                         <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798345800/2026_12_27_12_41_35_cc1plr.mp4" type="video/mp4">
                       </video>
                     </div>
@@ -1042,7 +1042,7 @@
                   <div class="md:col-span-5">
                     <p class="text-xs font-semibold text-gray-600 mb-1">📹 측면 스윙 영상 (오른손 받침 · 힙 클리어 · OTT 차단)</p>
                     <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
-                      <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                      <video class="w-full h-full object-contain bg-black" controls playsinline preload="metadata">
                         <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798345800/2026_12_27_12_41_37_nuya1y.mp4" type="video/mp4">
                       </video>
                     </div>
@@ -11694,6 +11694,9 @@
         lessonPanels.forEach(panel => {
           const show = panel.id === 'lesson-day-' + day;
           panel.hidden = !show;
+          if (!show) {
+            panel.querySelectorAll('video').forEach(v => v.pause());
+          }
         });
       });
     });
@@ -11861,6 +11864,148 @@
         syncToggleAllBtn();
       });
     }
+
+    // 8. Swing Video Playback Controls (Play/Pause, 0.25x/0.5x/1.0x Slow-Motion, +/-0.1s Step, Loop)
+    (function initSwingVideoControls() {
+      const speeds = [0.25, 0.5, 1];
+      document.querySelectorAll('video').forEach(video => {
+        if (video.dataset.swingEnhanced === 'true') return;
+        video.dataset.swingEnhanced = 'true';
+        video.playsInline = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('webkit-playsinline', '');
+
+        let currentRate = 1;
+        const frame = video.closest('.video-frame') || video;
+        const parent = frame.parentNode;
+        if (!parent) return;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'video-player-wrap flex flex-col gap-1.5';
+        parent.insertBefore(wrap, frame);
+        wrap.appendChild(frame);
+
+        const bar = document.createElement('div');
+        bar.className = 'flex flex-wrap items-center justify-between gap-1 px-2 py-1.5 bg-gray-900 text-gray-200 rounded-lg border border-gray-800 text-[11px] select-none';
+
+        // Left controls: Play/Pause + Frame Step (-0.1s / +0.1s)
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'flex items-center gap-1';
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = 'px-2 py-0.5 rounded bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer';
+        playBtn.textContent = '▶ 재생';
+
+        const stepBackBtn = document.createElement('button');
+        stepBackBtn.type = 'button';
+        stepBackBtn.className = 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer';
+        stepBackBtn.textContent = '⏪ -0.1s';
+        stepBackBtn.title = '0.1초 뒤로 이동 후 정지';
+
+        const stepFwdBtn = document.createElement('button');
+        stepFwdBtn.type = 'button';
+        stepFwdBtn.className = 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer';
+        stepFwdBtn.textContent = '+0.1s ⏩';
+        stepFwdBtn.title = '0.1초 앞으로 이동 후 정지';
+
+        leftGroup.append(playBtn, stepBackBtn, stepFwdBtn);
+
+        // Right controls: Speed buttons (0.25x / 0.5x / 1.0x) + Loop toggle
+        const rightGroup = document.createElement('div');
+        rightGroup.className = 'flex items-center gap-1';
+
+        const speedBtns = speeds.map(rate => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.dataset.rate = String(rate);
+          btn.textContent = rate === 1 ? '1.0x' : rate + 'x';
+          btn.className = 'px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer';
+          btn.addEventListener('click', () => {
+            currentRate = rate;
+            video.defaultPlaybackRate = rate;
+            video.playbackRate = rate;
+            syncSpeedButtons();
+          });
+          rightGroup.appendChild(btn);
+          return btn;
+        });
+
+        const loopBtn = document.createElement('button');
+        loopBtn.type = 'button';
+        loopBtn.className = 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
+        loopBtn.textContent = '🔁';
+        loopBtn.title = '반복 재생 켜기/끄기';
+        loopBtn.addEventListener('click', () => {
+          video.loop = !video.loop;
+          loopBtn.className = video.loop
+            ? 'px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold transition-colors cursor-pointer'
+            : 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
+        });
+        rightGroup.appendChild(loopBtn);
+
+        bar.append(leftGroup, rightGroup);
+        wrap.appendChild(bar);
+
+        function syncPlayButton() {
+          const playing = !video.paused && !video.ended;
+          playBtn.textContent = playing ? '⏸ 멈춤' : '▶ 재생';
+          playBtn.className = playing
+            ? 'px-2 py-0.5 rounded bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold transition-colors cursor-pointer'
+            : 'px-2 py-0.5 rounded bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer';
+        }
+
+        function syncSpeedButtons() {
+          speedBtns.forEach(btn => {
+            const active = Number(btn.dataset.rate) === currentRate;
+            btn.className = active
+              ? 'px-1.5 py-0.5 rounded bg-fairway text-white font-bold transition-colors cursor-pointer'
+              : 'px-1.5 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer';
+          });
+        }
+
+        playBtn.addEventListener('click', () => {
+          if (video.paused || video.ended) {
+            if (video.ended) video.currentTime = 0;
+            video.defaultPlaybackRate = currentRate;
+            video.playbackRate = currentRate;
+            const p = video.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+
+        stepBackBtn.addEventListener('click', () => {
+          video.pause();
+          video.currentTime = Math.max(0, (video.currentTime || 0) - 0.1);
+          syncPlayButton();
+        });
+
+        stepFwdBtn.addEventListener('click', () => {
+          video.pause();
+          const maxT = Number.isFinite(video.duration) ? video.duration : (video.currentTime || 0) + 0.1;
+          video.currentTime = Math.min(maxT, (video.currentTime || 0) + 0.1);
+          syncPlayButton();
+        });
+
+        video.addEventListener('play', () => {
+          video.playbackRate = currentRate;
+          syncPlayButton();
+        });
+        video.addEventListener('pause', syncPlayButton);
+        video.addEventListener('ended', syncPlayButton);
+        video.addEventListener('ratechange', () => {
+          if (speeds.includes(video.playbackRate)) {
+            currentRate = video.playbackRate;
+            syncSpeedButtons();
+          }
+        });
+
+        syncPlayButton();
+        syncSpeedButtons();
+      });
+    })();
   </script>
 </body>
 </html>
