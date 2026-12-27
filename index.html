@@ -6047,12 +6047,17 @@
                 🚀 클럽별 정상(목표) 발사각 vs 현재 발사각
               </h3>
               <p class="text-[11px] text-gray-500 mt-0.5">
-                <a href="#swing-videos" class="text-fairway hover:underline font-medium">Best Swing Videos</a> 런치모니터 스윙 데이터 이미지 실측값 기준 · TrackMan 아마추어 상급자 정상(목표) 구간 비교
+                <a href="#swing-videos" class="text-fairway hover:underline font-medium">Best Swing Videos</a> 런치모니터 실측값 기준 · <strong class="text-fairway-dark">각 클럽 클릭 시 아래에 10대 지표(비거리·캐리·최고높이·볼스피드·사이드스핀·방향각·백스핀·발사각·클럽패스·페이스앵글) 현재 vs 목표 상세가 펼쳐집니다</strong>
               </p>
             </div>
-            <span class="text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-              단위: ° (Launch Angle)
-            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" id="toggle-all-club-metrics" class="text-[11px] font-bold text-fairway bg-fairway-light hover:bg-fairway hover:text-white border border-fairway/25 px-2.5 py-1 rounded-full transition-colors cursor-pointer">
+                전체 클럽 상세 펼치기 ▾
+              </button>
+              <span class="text-[11px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                단위: m · m/s · rpm · °
+              </span>
+            </div>
           </div>
 
           <!-- 3-Card Diagnostic Summary -->
@@ -6108,157 +6113,1385 @@
                 </tr>
               </thead>
               <tbody class="divide-y divide-gray-200 text-xs">
-                <!-- Driver -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">드라이버 (Driver)</td>
+                <!-- 드라이버 (Driver) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-driver" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>드라이버 (Driver)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">10.5°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-emerald-700 bg-slate-50/50 whitespace-nowrap">14.3°</td>
-                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">
-                    26.12.20 Best <span class="text-gray-400">(08.14: 12.4°)</span>
-                  </td>
+                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.12.20 Best <span class="text-gray-400">(12.27: 14.3° · 08.14: 12.4°)</span></td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">12° ~ 15°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✅ 정상</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">투어급 골든존 탄도 완성 (최고높이 30.9m · 백스핀 2,302rpm)</td>
                 </tr>
-                <!-- 3W -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">3번 우드 (3W)</td>
+                <tr id="club-detail-driver" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">드라이버 (Driver) · 10.5°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.12.20 개인 최고 Best (참고: 26.12.27 214.2/204.0m · 60.8m/s · 0rpm · R0.4° · 인-인/스퀘어)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1797768031/20261220_191844_gfucft.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">218.5 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">230 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-11.5 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">204.8 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">220 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-15.2 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">30.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">28 ~ 33 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">61.0 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">65 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-4.0 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R250 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±200 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">소폭 우회전</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R4.2°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">우측 출발 (+2.2°)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">2,302 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">2,200 ~ 2,600 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 최적</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">14.3°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">12° ~ 15° (13.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 아웃</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">열림</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">스퀘어 보완</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 3번 우드 (3W) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-3w" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>3번 우드 (3W)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">15°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-sky-700 bg-slate-50/50 whitespace-nowrap">8.3°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.09 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">12° ~ 14°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">🔽 -3.7° 낮음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -3.7° 낮음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">저탄도(15.4m)·긴 런(21.9m) 발생 → 쓸어치는 레벨 블로우로 탄도 확보</td>
                 </tr>
-                <!-- 3U -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">3번 유틸 (3U)</td>
+                <tr id="club-detail-3w" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">3번 우드 (3W) · 15°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.09 3번 우드 Best (티 높이 45mm)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786267835/20260809_174938_kmjwmg.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">190.7 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">200 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-9.3 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">168.8 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">190 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">-21.2 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">15.4 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">25 ~ 30 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 저탄도 (-9.6m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">56.9 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">60 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-3.1 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L400 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">좌회전 과다</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L0.5°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">2,051 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">3,200 ~ 3,800 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 저스핀</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">8.3°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">12° ~ 14° (13.0°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -3.7° 낮음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 아웃</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 3번 유틸 (3U) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-3u" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>3번 유틸 (3U)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">19°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-sky-700 bg-slate-50/50 whitespace-nowrap">9.6°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.09 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">13° ~ 16°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">🔽 -3.4° 낮음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -3.4° 낮음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">페이스 닫힘·찍어치기 완화 → 완만한 레벨 블로우로 발사각 상향</td>
                 </tr>
-                <!-- 4U -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">4번 유틸 (4U)</td>
+                <tr id="club-detail-3u" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">3번 유틸 (3U) · 19°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.09 3번 유틸리티 Best (티 높이 45mm)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786267807/20260809_174635_lmngbg.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">182.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">190 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-7.8 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">165.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">180 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-14.1 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">20.0 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">25 ~ 30 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 저탄도 (-5.0m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">53.7 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">58 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-4.3 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L233 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L1.8°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,051 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">3,500 ~ 4,200 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 소폭 부족</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">9.6°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">13° ~ 16° (14.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -3.4° 낮음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">닫힘</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">스퀘어 보완</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 4번 유틸 (4U) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-4u" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>4번 유틸 (4U)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">22°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-sky-700 bg-slate-50/50 whitespace-nowrap">11.8°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.16 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">14° ~ 17°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 border border-sky-200">🔽 -2.2° 낮음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -2.2° 낮음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">페이스 닫힘(L1,164rpm) 억제 · 로프트 유지 <span class="text-gray-400">(12/17 레슨 Best 15.1°)</span></td>
                 </tr>
-                <!-- 5I -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">5번 아이언 (5I)</td>
+                <tr id="club-detail-4u" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">4번 유틸 (4U) · 22°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.16 4번 유틸리티 Best (참고: 26.12.17 레슨 Best 15.1° · 3,803rpm · R32rpm · 26.12.22 172.4m · 14.4°)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786885509/20260816_184402_hzvjs9.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">175.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">180 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-4.1 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">160.7 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">170 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-9.3 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">21.1 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">26 ~ 31 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 저탄도 (-4.9m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">53.3 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">55 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-1.7 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L1,164 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 과도한 훅</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L6.6°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 좌측 출발</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,319 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">3,800 ~ 4,500 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 소폭 부족</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">11.8°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">14° ~ 17° (15.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 -2.2° 낮음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">닫힘</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">스퀘어 보완</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 5번 아이언 (5I) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-5i" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>5번 아이언 (5I)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">24°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-emerald-700 bg-slate-50/50 whitespace-nowrap">18.1°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.08 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">15° ~ 18°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 border border-teal-200">≈ +0.1° 적정상단</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-teal-100 text-teal-800 border-teal-200">≈ +0.1° 적정상단</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">롱아이언 탄도 양호(25.2m) → 핸드 퍼스트 유지로 백스핀(3,151rpm) 보강</td>
                 </tr>
-                <!-- 6I -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">6번 아이언 (6I)</td>
+                <tr id="club-detail-5i" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">5번 아이언 (5I) · 24°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.08 5번 아이언 Best</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786188082/20260808_195440_rjhzuo.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">162.3 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">170 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-7.7 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">150.3 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">160 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-9.7 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">26 ~ 31 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">≈ 근접 (-0.8m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">49.0 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">52 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-3.0 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L364 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±300 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">소폭 좌회전</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L0.4°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,151 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">4,500 ~ 5,300 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 저스핀</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">18.1°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">15° ~ 18° (16.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">≈ +0.1° 적정상단</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 아웃</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 6번 아이언 (6I) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-6i" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>6번 아이언 (6I)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">27°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-amber-700 bg-slate-50/50 whitespace-nowrap">21.3°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.08 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">16° ~ 19°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">🔺 +2.3° 높음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +2.3° 높음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">디센딩 블로우·핸드 퍼스트 강화로 발사각 하향 및 캐리 효율 개선</td>
                 </tr>
-                <!-- 7I -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">7번 아이언 (7I)</td>
+                <tr id="club-detail-6i" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">6번 아이언 (6I) · 27°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.08 6번 아이언 Best</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786188051/20260808_194737_wlrl6d.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">147.4 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">160 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-12.6 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">140.0 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">150 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-10.0 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">27.4 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">26 ~ 31 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">47.8 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">50 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-2.2 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L176 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±300 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R1.5°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">4,673 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">5,200 ~ 6,000 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 소폭 부족</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">21.3°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">16° ~ 19° (17.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +2.3° 높음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 아웃</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 7번 아이언 (7I) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-7i" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>7번 아이언 (7I)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">30°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-amber-700 bg-slate-50/50 whitespace-nowrap">22.7°</td>
-                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">
-                    26.12.13 최신 <span class="text-gray-400">(12.07: 22.5° / 08.10: 21.3°)</span>
-                  </td>
+                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.12.13 최신 <span class="text-gray-400">(12.07: 22.5° / 08.10: 21.3°)</span></td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">18° ~ 21°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">🔺 +1.7° 높음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +1.7° 높음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">방향성·스핀(6,126rpm) 우수 → 핸드 퍼스트로 다이내믹 로프트 1~2° 압축</td>
                 </tr>
-                <!-- 8I -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">8번 아이언 (8I)</td>
+                <tr id="club-detail-7i" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">7번 아이언 (7I) · 30°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.12.13 7번 아이언 최신 Best (참고: 26.12.22 144.9/131.4m · 20.4°)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1797185104/20261213_170053_ubhdiy.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">132.5 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">150 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-17.5 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">126.5 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">140 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-13.5 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">26 ~ 30 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">≈ 정상 경계</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">45.5 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">48 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-2.5 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R370 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±300 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">소폭 우회전</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R0.2°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 초직진</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">6,126 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">6,000 ~ 6,800 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">22.7°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">18° ~ 21° (19.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +1.7° 높음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 8번 아이언 (8I) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-8i" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>8번 아이언 (8I)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">34°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-amber-700 bg-slate-50/50 whitespace-nowrap">25.0°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.10 Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">20° ~ 23°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">🔺 +2.0° 높음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +2.0° 높음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">그린 안착 탄도 양호(25.6m) → 다운블로우 컴프레션으로 비거리(130m) 확보</td>
                 </tr>
-                <!-- 9I -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">9번 아이언 (9I)</td>
+                <tr id="club-detail-8i" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">8번 아이언 (8I) · 34°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.10 8번 아이언 Best</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786320291/20260810_064447_yz9lwf.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">124.7 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">130 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-5.3 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">118.8 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">120 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">-1.2 m (근접)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.6 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">25 ~ 29 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">43.5 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">42 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ +1.5 m/s 초과</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L292 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±300 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L1.7°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">5,856 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">6,800 ~ 7,600 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 스핀 보강</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.0°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">20° ~ 23° (21.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +2.0° 높음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">닫힘</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">스퀘어 보완</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- 9번 아이언 (9I) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-9i" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>9번 아이언 (9I)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">39°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-amber-700 bg-slate-50/50 whitespace-nowrap">29.1°</td>
-                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">
-                    26.10.02 105m <span class="text-gray-400">(08.10 110m: 26.4°)</span>
-                  </td>
+                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.10.02 105m <span class="text-gray-400">(08.10 110m: 26.4°)</span></td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">23° ~ 26°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">🔺 +3.1° 높음</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +3.1° 높음</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">08/10 풀스윙(26.4°·6,979rpm)이 이상 모델 → 임팩트 플립 억제</td>
                 </tr>
-                <!-- PW -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">PW (Pitching Wedge)</td>
+                <tr id="club-detail-9i" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">9번 아이언 (9I) · 39°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.10.02 9번 아이언 105m (참고: 26.08.10 110m 풀스윙 26.4° · 6,979rpm 이상 모델)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1790980711/20261002_065504_niuc7j.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">106.8 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">120 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-13.2 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">100.0 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">110 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-10.0 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">21.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">25 ~ 29 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 낮음 (-3.1m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">37.6 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">40 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-2.4 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R424 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±300 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">우회전 과다</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L1.4°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±1.5° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">4,317 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">7,500 ~ 8,300 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 저스핀</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">29.1°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">23° ~ 26° (24.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">🔺 +3.1° 높음</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">아웃 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 궤도 교정</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- PW (Pitching Wedge) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-pw" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>PW (Pitching Wedge)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">44°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-rose-700 bg-slate-50/50 whitespace-nowrap">37.5°</td>
-                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">
-                    26.10.02 90m <span class="text-gray-400">(12.23: 36.1° / 08.14: 29.4°)</span>
-                  </td>
+                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.10.02 90m <span class="text-gray-400">(12.23: 36.1° / 08.14: 29.4°)</span></td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">25° ~ 28°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">🔺 +9.5° 과도</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +9.5° 과도</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">얼리 릴리스·저스핀(3,349rpm / 12/23 2,829rpm) → 08/14 Best(29.4°·6,844rpm) 모델로 핸드 퍼스트 압축</td>
                 </tr>
-                <!-- AW -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">AW (Approach Wedge)</td>
+                <tr id="club-detail-pw" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">PW (Pitching Wedge) · 44°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.10.02 PW 90m (참고: 26.12.23 109.7/102.5m · 36.1° / 26.08.14 29.4° · 6,844rpm)</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1790980709/20261002_063807_zytdwi.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">87.5 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">100 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-12.5 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">82.6 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">90 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-7.4 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">23.5 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">24 ~ 28 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">≈ 근접 (-0.5m)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">33.2 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">35 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-1.8 m/s</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R61 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 초직진</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">0.0°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±1.5° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 완벽 중앙</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,349 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">7,800 ~ 8,800 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 저스핀 (복원 필요)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">37.5°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">25° ~ 28° (26.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +9.5° 과도</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- AW (Approach Wedge) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-aw" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>AW (Approach Wedge)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">50°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-rose-700 bg-slate-50/50 whitespace-nowrap">38.5°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.14 85m Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">27° ~ 30°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">🔺 +8.5° 과도</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +8.5° 과도</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">풀스윙 스쿠핑·저스핀(2,914rpm) → 왼 손목 평평함 유지로 다이내믹 로프트 압축 &amp; 백스핀 복원</td>
                 </tr>
-                <!-- SW -->
-                <tr class="hover:bg-gray-100/70 transition-colors">
-                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">SW (Sand Wedge)</td>
+                <tr id="club-detail-aw" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">AW (Approach Wedge) · 50°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.14 AW 85m Best</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786742778/20260814_202711_yln0fo.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">87.9 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">90 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">-2.1 m (근접)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">84.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">80 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ +4.2 m 초과</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">24.8 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">24 ~ 28 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">33.6 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">32 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ +1.6 m/s 초과</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R63 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 초직진</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L0.3°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±1.5° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 완벽 중앙</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">2,914 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">8,500 ~ 9,500 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 저스핀 (복원 필요)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">38.5°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">27° ~ 30° (28.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +8.5° 과도</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- SW (Sand Wedge) -->
+                <tr class="club-metric-trigger cursor-pointer hover:bg-emerald-50/50 transition-colors" tabindex="0" role="button" aria-expanded="false" data-club-detail="club-detail-sw" title="클릭하여 10대 스윙 지표(현재 vs 목표) 펼치기">
+                  <td class="px-3 py-2.5 font-bold text-gray-900 whitespace-nowrap bg-gray-50/50">
+                    <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>SW (Sand Wedge)
+                  </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">56°</td>
                   <td class="px-2.5 py-2.5 text-center font-bold text-rose-700 bg-slate-50/50 whitespace-nowrap">43.1°</td>
                   <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.08.14 75m Best</td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">29° ~ 32°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">🔺 +11.1° 과도</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +11.1° 과도</span>
                   </td>
                   <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">과도한 고탄도·저스핀(3,085rpm) 제어 → 핸드 퍼스트 다운블로우로 낮은 탄도·고스핀(8,500rpm+) 복원</td>
+                </tr>
+                <tr id="club-detail-sw" class="club-detail-row hidden bg-emerald-50/25">
+                  <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">SW (Sand Wedge) · 56°</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.08.14 SW 75m Best</span>
+                      </div>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1786742795/20260814_202842_ntdas4.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">75.7 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">80 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-4.3 m</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">74.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">75 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-teal-100 text-teal-800 border-teal-200">-0.8 m (근접)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">26.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">23 ~ 27 m</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">32.2 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">30 m/s</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ +2.2 m/s 초과</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L171 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+                        <table class="w-full text-[11px] border-collapse">
+                          <thead>
+                            <tr class="bg-slate-700 text-white text-[10px] divide-x divide-white/15">
+                              <th class="px-2.5 py-1.5 text-left font-semibold whitespace-nowrap">지표</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold whitespace-nowrap">현재 (실측)</th>
+                              <th class="px-2.5 py-1.5 text-center font-semibold bg-fairway whitespace-nowrap">목표 (기준)</th>
+                              <th class="px-2 py-1.5 text-center font-semibold bg-slate-800 whitespace-nowrap">판정 / 차이</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L0.7°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±1.5° 이내</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,085 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">9,000 ~ 10,000 rpm</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">⚠️ 저스핀 (복원 필요)</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">43.1°</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">29° ~ 32° (30.5°)</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-rose-100 text-rose-800 border-rose-200">🔺 +11.1° 과도</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                            <tr class="hover:bg-gray-50/70">
+                              <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -6267,7 +7500,7 @@
           <!-- Footnote -->
           <div class="px-4 py-3 bg-gray-50/90 border-t border-gray-200 text-[11px] text-gray-500 space-y-1 leading-relaxed">
             <p>• <strong class="text-gray-700">현재 발사각 기준:</strong> <a href="#swing-videos" class="text-fairway hover:underline font-medium">Best Swing Videos</a>의 정규 풀스윙 런치모니터 스윙 데이터 이미지 직접 판독값입니다. 복수 기록이 있는 클럽은 최신 Best 또는 My Stats 현재 비거리 기준 샷을 대표값으로 표기하고 참고값을 병기했습니다.</p>
-            <p>• <strong class="text-gray-700">정상(목표) 발사각 기준:</strong> TrackMan 아마추어 상급자 풀스윙(목표 볼스피드 30~65 m/s) 및 보유 클럽 스태틱 로프트(강로프트 아이언·웨지) 기반 최적화 탄도 구간이며, 판정 편차는 정상 구간 상·하한 경계 대비 차이입니다.</p>
+            <p>• <strong class="text-gray-700">정상(목표) 10대 지표 기준:</strong> 비거리·캐리·볼스피드는 My Stats 개인 목표치이며, 최고높이·백스핀·발사각·사이드스핀·방향각·클럽패스·페이스앵글은 TrackMan 아마추어 상급자 풀스윙(목표 볼스피드 30~65 m/s) 및 보유 클럽 로프트 기준 정상 구간입니다. 각 클럽 행을 클릭하면 아래에 10대 지표 현재 vs 목표 상세가 펼쳐집니다.</p>
           </div>
         </div>
       </div>
@@ -10585,6 +11818,49 @@
     }
     window.addEventListener('scroll', updateActiveNav, { passive: true });
     updateActiveNav();
+
+    // 7. My Stats Club 10-Metric Expandable Details
+    const clubTriggers = document.querySelectorAll('.club-metric-trigger');
+    const toggleAllClubsBtn = document.getElementById('toggle-all-club-metrics');
+
+    function setClubRowExpanded(trigger, expanded) {
+      const detailId = trigger.getAttribute('data-club-detail');
+      const detailRow = document.getElementById(detailId);
+      if (!detailRow) return;
+      detailRow.classList.toggle('hidden', !expanded);
+      trigger.setAttribute('aria-expanded', String(expanded));
+      const chev = trigger.querySelector('.club-chevron');
+      if (chev) chev.classList.toggle('rotate-180', expanded);
+    }
+
+    function syncToggleAllBtn() {
+      if (!toggleAllClubsBtn) return;
+      const allOpen = Array.from(clubTriggers).every(tr => tr.getAttribute('aria-expanded') === 'true');
+      toggleAllClubsBtn.textContent = allOpen ? '전체 클럽 상세 접기 ▴' : '전체 클럽 상세 펼치기 ▾';
+    }
+
+    clubTriggers.forEach(trigger => {
+      const toggle = () => {
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setClubRowExpanded(trigger, !isOpen);
+        syncToggleAllBtn();
+      };
+      trigger.addEventListener('click', toggle);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    if (toggleAllClubsBtn) {
+      toggleAllClubsBtn.addEventListener('click', () => {
+        const allOpen = Array.from(clubTriggers).every(tr => tr.getAttribute('aria-expanded') === 'true');
+        clubTriggers.forEach(tr => setClubRowExpanded(tr, !allOpen));
+        syncToggleAllBtn();
+      });
+    }
   </script>
 </body>
 </html>
