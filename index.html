@@ -11906,8 +11906,8 @@
         <div class="flex flex-wrap items-center gap-1.5 shrink-0">
           <div class="flex items-center gap-1 bg-gray-950/80 px-2 py-1 rounded-lg border border-gray-800">
             <span class="text-[11px] text-gray-400 mr-0.5 font-medium">화면크기</span>
-            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-fairway text-white text-xs font-bold transition-colors cursor-pointer" data-vsize="1" title="기본 뷰어 크기 (1x)">1x</button>
-            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer" data-vsize="1.5" title="뷰어 영상 표시 영역 1.5배 확대">1.5x</button>
+            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer" data-vsize="1" title="기본 뷰어 크기 (1x)">1x</button>
+            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-fairway text-white text-xs font-bold transition-colors cursor-pointer" data-vsize="1.5" title="뷰어 영상 표시 영역 1.5배 확대">1.5x</button>
             <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer" data-vsize="2" title="뷰어 영상 표시 영역 2배 확대">2x</button>
           </div>
           <button type="button" id="modal-video-fullscreen" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition-colors cursor-pointer" title="브라우저 전체화면">⛶ 전체화면</button>
@@ -11929,7 +11929,7 @@
           <button type="button" id="modal-video-play" class="px-3 py-1 rounded-lg bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer">▶ 재생</button>
           <button type="button" id="modal-video-back" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 뒤로 (←)">⏪ -0.1s</button>
           <button type="button" id="modal-video-fwd" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 앞으로 (→)">+0.1s ⏩</button>
-          <button type="button" id="modal-video-loop" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold transition-colors cursor-pointer" title="반복 재생">🔁 반복</button>
+          <button type="button" id="modal-video-loop" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition-colors cursor-pointer" title="반복 재생">🔁 반복</button>
         </div>
 
         <!-- Speed & Video Zoom -->
@@ -11937,8 +11937,8 @@
           <div class="flex items-center gap-1">
             <span class="text-[11px] text-gray-400 mr-0.5">배속</span>
             <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-rate="0.25">0.25x</button>
-            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-rate="0.5">0.5x</button>
-            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-rate="1">1.0x</button>
+            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-rate="0.5">0.5x</button>
+            <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-rate="1">1.0x</button>
           </div>
           <div class="flex items-center gap-1">
             <span class="text-[11px] text-gray-400 mr-0.5">부분줌</span>
@@ -12234,18 +12234,26 @@
       const modalSizeBtns = document.querySelectorAll('.modal-vsize-btn');
 
       let activeSource = null;
-      let modalRate = 1;
+      let modalRate = 0.5;
       let modalZoom = 1;
-      let modalStageScale = 1;
+      let modalStageScale = 1.5;
       let baseVideoW = 0;
       let baseVideoH = 0;
       let vPanX = 0, vPanY = 0, vDragging = false, vStartX = 0, vStartY = 0;
       let sDragging = false, sStartX = 0, sStartY = 0, sScrollLeft = 0, sScrollTop = 0;
 
+      function computeBaseFromDimensions(vw, vh) {
+        if (vw > 0 && vh > 0) {
+          const maxW = Math.min(window.innerWidth - 48, 1024);
+          const maxH = Math.max(280, window.innerHeight * 0.72);
+          const ratio = Math.min(1, maxW / vw, maxH / vh);
+          baseVideoW = Math.round(vw * ratio);
+          baseVideoH = Math.round(vh * ratio);
+        }
+      }
+
       function measureBaseVideoSize() {
         if (!modalVideo) return;
-        const vw = modalVideo.videoWidth || 0;
-        const vh = modalVideo.videoHeight || 0;
         if (modalStageScale === 1 && modalZoom === 1) {
           const rect = modalVideo.getBoundingClientRect();
           if (rect.width > 40 && rect.height > 40) {
@@ -12254,13 +12262,7 @@
             return;
           }
         }
-        if (vw > 0 && vh > 0) {
-          const maxW = Math.min(window.innerWidth - 48, 1024);
-          const maxH = Math.max(280, window.innerHeight * 0.72);
-          const ratio = Math.min(1, maxW / vw, maxH / vh);
-          baseVideoW = Math.round(vw * ratio);
-          baseVideoH = Math.round(vh * ratio);
-        }
+        computeBaseFromDimensions(modalVideo.videoWidth || 0, modalVideo.videoHeight || 0);
       }
 
       function applyModalStageSize() {
@@ -12374,18 +12376,21 @@
         video.pause();
 
         activeSource = sourceObj;
-        modalRate = getRate();
+        modalRate = 0.5;
         modalZoom = 1;
-        modalStageScale = 1;
+        modalStageScale = 1.5;
         baseVideoW = 0;
         baseVideoH = 0;
         vPanX = 0;
         vPanY = 0;
+        if (video.videoWidth > 0 && video.videoHeight > 0) {
+          computeBaseFromDimensions(video.videoWidth, video.videoHeight);
+        }
         if (modalVideoTitle) modalVideoTitle.textContent = title || '스윙 영상 확대 뷰어';
 
         modalVideo.pause();
         modalVideo.src = srcUrl;
-        modalVideo.loop = video.loop;
+        modalVideo.loop = true;
         modalVideo.defaultPlaybackRate = modalRate;
         modalVideo.playbackRate = modalRate;
 
