@@ -11895,27 +11895,35 @@
   </footer>
 
   <!-- Swing Video Expand / Zoom Modal -->
-  <div id="swing-video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="스윙 영상 확대 뷰어">
-    <div class="w-full max-w-5xl bg-gray-950 rounded-2xl border border-gray-800 shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+  <div id="swing-video-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/90 backdrop-blur-xs p-3 sm:p-6 transition-all duration-150" role="dialog" aria-modal="true" aria-label="스윙 영상 확대 뷰어">
+    <div id="modal-video-dialog" class="w-full max-w-5xl bg-gray-950 rounded-2xl border border-gray-800 shadow-2xl overflow-hidden flex flex-col max-h-[95vh] transition-all duration-150">
       <!-- Modal Header -->
-      <div class="flex items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-b border-gray-800 shrink-0">
         <div class="flex items-center gap-2 min-w-0">
           <span class="px-2 py-0.5 rounded bg-fairway text-white text-[11px] font-bold shrink-0">📹 확대 뷰어</span>
           <p id="modal-video-title" class="text-xs sm:text-sm font-bold text-gray-100 truncate">스윙 영상</p>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 bg-gray-950/80 px-2 py-1 rounded-lg border border-gray-800">
+            <span class="text-[11px] text-gray-400 mr-0.5 font-medium">화면크기</span>
+            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-fairway text-white text-xs font-bold transition-colors cursor-pointer" data-vsize="1" title="기본 뷰어 크기 (1x)">1x</button>
+            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer" data-vsize="1.5" title="뷰어 영상 표시 영역 1.5배 확대">1.5x</button>
+            <button type="button" class="modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer" data-vsize="2" title="뷰어 영상 표시 영역 2배 확대">2x</button>
+          </div>
           <button type="button" id="modal-video-fullscreen" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold transition-colors cursor-pointer" title="브라우저 전체화면">⛶ 전체화면</button>
           <button type="button" id="modal-video-close" class="px-2.5 py-1 rounded-lg bg-gray-800 hover:bg-rose-600 text-gray-200 hover:text-white text-xs font-bold transition-colors cursor-pointer" title="닫기 (ESC)">✕ 닫기</button>
         </div>
       </div>
 
-      <!-- Modal Video Stage (Zoomable & Pannable) -->
-      <div id="modal-video-stage" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden min-h-[45vh] max-h-[72vh] select-none">
-        <video id="modal-swing-video" class="max-w-full max-h-[72vh] object-contain bg-black transition-transform duration-150" controls playsinline preload="auto"></video>
+      <!-- Modal Video Stage (Resizable Display Area + Zoomable & Pannable) -->
+      <div id="modal-video-stage" class="relative flex-1 bg-black flex overflow-auto min-h-[45vh] max-h-[72vh] select-none">
+        <div id="modal-video-canvas" class="m-auto shrink-0 flex items-center justify-center">
+          <video id="modal-swing-video" class="max-w-full max-h-[72vh] object-contain bg-black transition-transform duration-150" controls playsinline preload="auto"></video>
+        </div>
       </div>
 
       <!-- Modal Controls Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-t border-gray-800 text-xs text-gray-200 select-none">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-gray-900 border-t border-gray-800 text-xs text-gray-200 select-none shrink-0">
         <!-- Playback & Frame Step -->
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="modal-video-play" class="px-3 py-1 rounded-lg bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer">▶ 재생</button>
@@ -11933,7 +11941,7 @@
             <button type="button" class="modal-speed-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-rate="1">1.0x</button>
           </div>
           <div class="flex items-center gap-1">
-            <span class="text-[11px] text-gray-400 mr-0.5">확대</span>
+            <span class="text-[11px] text-gray-400 mr-0.5">부분줌</span>
             <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-fairway text-white font-bold transition-colors cursor-pointer" data-zoom="1">1x</button>
             <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-zoom="1.5">1.5x</button>
             <button type="button" class="modal-vzoom-btn px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold transition-colors cursor-pointer" data-zoom="2">2x</button>
@@ -12207,10 +12215,11 @@
       });
     }
 
-    // 8. Swing Video Playback Controls & Expand/Zoom Modal (Play/Pause, 0.25x/0.5x/1.0x, +/-0.1s Step, Loop, Expand+Zoom)
+    // 8. Swing Video Playback Controls & Expand/Zoom Modal (Play/Pause, 0.25x/0.5x/1.0x, +/-0.1s Step, Loop, Display Size 1x/1.5x/2x + Inner Zoom)
     (function initSwingVideoControls() {
       const speeds = [0.25, 0.5, 1];
       const videoModal = document.getElementById('swing-video-modal');
+      const modalVideoDialog = document.getElementById('modal-video-dialog');
       const modalVideo = document.getElementById('modal-swing-video');
       const modalVideoStage = document.getElementById('modal-video-stage');
       const modalVideoTitle = document.getElementById('modal-video-title');
@@ -12222,17 +12231,103 @@
       const modalCloseBtn = document.getElementById('modal-video-close');
       const modalSpeedBtns = document.querySelectorAll('.modal-speed-btn');
       const modalZoomBtns = document.querySelectorAll('.modal-vzoom-btn');
+      const modalSizeBtns = document.querySelectorAll('.modal-vsize-btn');
 
       let activeSource = null;
       let modalRate = 1;
       let modalZoom = 1;
+      let modalStageScale = 1;
+      let baseVideoW = 0;
+      let baseVideoH = 0;
       let vPanX = 0, vPanY = 0, vDragging = false, vStartX = 0, vStartY = 0;
+      let sDragging = false, sStartX = 0, sStartY = 0, sScrollLeft = 0, sScrollTop = 0;
+
+      function measureBaseVideoSize() {
+        if (!modalVideo) return;
+        const vw = modalVideo.videoWidth || 0;
+        const vh = modalVideo.videoHeight || 0;
+        if (modalStageScale === 1 && modalZoom === 1) {
+          const rect = modalVideo.getBoundingClientRect();
+          if (rect.width > 40 && rect.height > 40) {
+            baseVideoW = rect.width;
+            baseVideoH = rect.height;
+            return;
+          }
+        }
+        if (vw > 0 && vh > 0) {
+          const maxW = Math.min(window.innerWidth - 48, 1024);
+          const maxH = Math.max(280, window.innerHeight * 0.72);
+          const ratio = Math.min(1, maxW / vw, maxH / vh);
+          baseVideoW = Math.round(vw * ratio);
+          baseVideoH = Math.round(vh * ratio);
+        }
+      }
+
+      function applyModalStageSize() {
+        if (!videoModal || !modalVideoDialog || !modalVideoStage || !modalVideo) return;
+
+        modalSizeBtns.forEach(btn => {
+          const active = Number(btn.dataset.vsize) === modalStageScale;
+          btn.className = active
+            ? 'modal-vsize-btn px-2 py-0.5 rounded bg-fairway text-white text-xs font-bold transition-colors cursor-pointer'
+            : 'modal-vsize-btn px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-bold transition-colors cursor-pointer';
+        });
+
+        // Reset modal container / stage classes based on display scale (1x, 1.5x, 2x)
+        videoModal.classList.remove('p-3', 'sm:p-6', 'p-1.5', 'sm:p-2.5', 'p-0');
+        modalVideoDialog.classList.remove('max-w-5xl', 'max-h-[95vh]', 'rounded-2xl', 'max-w-[96vw]', 'h-[96vh]', 'rounded-xl', 'max-w-[100vw]', 'h-[100vh]', 'rounded-none', 'border', 'border-0');
+        modalVideoStage.classList.remove('min-h-[45vh]', 'max-h-[72vh]', 'min-h-0');
+
+        if (modalStageScale === 1) {
+          videoModal.classList.add('p-3', 'sm:p-6');
+          modalVideoDialog.classList.add('max-w-5xl', 'max-h-[95vh]', 'rounded-2xl', 'border');
+          modalVideoStage.classList.add('min-h-[45vh]', 'max-h-[72vh]');
+          modalVideo.style.width = '';
+          modalVideo.style.height = '';
+          modalVideo.style.maxWidth = '';
+          modalVideo.style.maxHeight = '';
+          modalVideoStage.scrollLeft = 0;
+          modalVideoStage.scrollTop = 0;
+        } else {
+          if (modalStageScale === 1.5) {
+            videoModal.classList.add('p-1.5', 'sm:p-2.5');
+            modalVideoDialog.classList.add('max-w-[96vw]', 'h-[96vh]', 'rounded-xl', 'border');
+          } else {
+            videoModal.classList.add('p-0');
+            modalVideoDialog.classList.add('max-w-[100vw]', 'h-[100vh]', 'rounded-none', 'border-0');
+          }
+          modalVideoStage.classList.add('min-h-0');
+
+          if (baseVideoW <= 0 || baseVideoH <= 0) measureBaseVideoSize();
+          if (baseVideoW > 0 && baseVideoH > 0) {
+            const targetW = Math.round(baseVideoW * modalStageScale);
+            const targetH = Math.round(baseVideoH * modalStageScale);
+            modalVideo.style.width = targetW + 'px';
+            modalVideo.style.height = targetH + 'px';
+            modalVideo.style.maxWidth = 'none';
+            modalVideo.style.maxHeight = 'none';
+          }
+          requestAnimationFrame(() => {
+            modalVideoStage.scrollLeft = Math.max(0, (modalVideoStage.scrollWidth - modalVideoStage.clientWidth) / 2);
+            modalVideoStage.scrollTop = Math.max(0, (modalVideoStage.scrollHeight - modalVideoStage.clientHeight) / 2);
+          });
+        }
+
+        applyModalVideoTransform();
+      }
 
       function applyModalVideoTransform() {
         if (!modalVideo) return;
         modalVideo.style.transform = `translate(${vPanX}px, ${vPanY}px) scale(${modalZoom})`;
         if (modalVideoStage) {
-          modalVideoStage.style.cursor = modalZoom > 1 ? (vDragging ? 'grabbing' : 'grab') : 'default';
+          const canScrollPan = modalStageScale > 1 && (modalVideoStage.scrollWidth > modalVideoStage.clientWidth || modalVideoStage.scrollHeight > modalVideoStage.clientHeight);
+          if (modalZoom > 1) {
+            modalVideoStage.style.cursor = vDragging ? 'grabbing' : 'grab';
+          } else if (canScrollPan) {
+            modalVideoStage.style.cursor = sDragging ? 'grabbing' : 'grab';
+          } else {
+            modalVideoStage.style.cursor = 'default';
+          }
         }
         modalZoomBtns.forEach(btn => {
           const active = Number(btn.dataset.zoom) === modalZoom;
@@ -12281,6 +12376,9 @@
         activeSource = sourceObj;
         modalRate = getRate();
         modalZoom = 1;
+        modalStageScale = 1;
+        baseVideoW = 0;
+        baseVideoH = 0;
         vPanX = 0;
         vPanY = 0;
         if (modalVideoTitle) modalVideoTitle.textContent = title || '스윙 영상 확대 뷰어';
@@ -12297,6 +12395,10 @@
           }
           modalVideo.defaultPlaybackRate = modalRate;
           modalVideo.playbackRate = modalRate;
+          requestAnimationFrame(() => {
+            measureBaseVideoSize();
+            if (modalStageScale !== 1) applyModalStageSize();
+          });
           if (wasPlaying) {
             const p = modalVideo.play();
             if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -12308,7 +12410,7 @@
 
         syncModalSpeedBtns();
         syncModalLoopBtn();
-        applyModalVideoTransform();
+        applyModalStageSize();
 
         videoModal.classList.remove('hidden');
         videoModal.classList.add('flex');
@@ -12318,6 +12420,11 @@
       function closeVideoModal() {
         if (!videoModal || videoModal.classList.contains('hidden')) return;
         const endTime = modalVideo ? (modalVideo.currentTime || 0) : 0;
+        modalStageScale = 1;
+        modalZoom = 1;
+        vPanX = 0;
+        vPanY = 0;
+        applyModalStageSize();
         if (modalVideo) {
           modalVideo.pause();
           modalVideo.removeAttribute('src');
@@ -12373,6 +12480,13 @@
             syncModalSpeedBtns();
           });
         });
+        modalSizeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (modalStageScale === 1 && modalZoom === 1) measureBaseVideoSize();
+            modalStageScale = Number(btn.dataset.vsize);
+            applyModalStageSize();
+          });
+        });
         modalZoomBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             modalZoom = Number(btn.dataset.zoom);
@@ -12395,25 +12509,41 @@
         modalVideo.addEventListener('pause', syncModalPlayBtn);
         modalVideo.addEventListener('ended', syncModalPlayBtn);
 
-        // Drag to pan video when zoomed > 1x
+        // Drag to pan: inner zoom pan when modalZoom > 1, or scroll-pan when display size (1.5x/2x) overflows
         if (modalVideoStage) {
           modalVideoStage.addEventListener('mousedown', (e) => {
-            if (modalZoom <= 1) return;
-            vDragging = true;
-            vStartX = e.clientX - vPanX;
-            vStartY = e.clientY - vPanY;
-            applyModalVideoTransform();
+            const vRect = modalVideo.getBoundingClientRect();
+            const nearNativeControls = e.clientY >= vRect.bottom - 48 && e.clientY <= vRect.bottom + 4;
+            if (modalZoom > 1) {
+              vDragging = true;
+              vStartX = e.clientX - vPanX;
+              vStartY = e.clientY - vPanY;
+              applyModalVideoTransform();
+            } else if (modalStageScale > 1 && !nearNativeControls && (modalVideoStage.scrollWidth > modalVideoStage.clientWidth || modalVideoStage.scrollHeight > modalVideoStage.clientHeight)) {
+              sDragging = true;
+              sStartX = e.clientX;
+              sStartY = e.clientY;
+              sScrollLeft = modalVideoStage.scrollLeft;
+              sScrollTop = modalVideoStage.scrollTop;
+              applyModalVideoTransform();
+            }
           });
           window.addEventListener('mousemove', (e) => {
-            if (!vDragging) return;
-            vPanX = e.clientX - vStartX;
-            vPanY = e.clientY - vStartY;
-            applyModalVideoTransform();
+            if (vDragging) {
+              vPanX = e.clientX - vStartX;
+              vPanY = e.clientY - vStartY;
+              applyModalVideoTransform();
+            } else if (sDragging) {
+              modalVideoStage.scrollLeft = sScrollLeft - (e.clientX - sStartX);
+              modalVideoStage.scrollTop = sScrollTop - (e.clientY - sStartY);
+            }
           });
           window.addEventListener('mouseup', () => {
-            if (!vDragging) return;
-            vDragging = false;
-            applyModalVideoTransform();
+            if (vDragging || sDragging) {
+              vDragging = false;
+              sDragging = false;
+              applyModalVideoTransform();
+            }
           });
         }
 
