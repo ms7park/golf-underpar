@@ -3786,7 +3786,7 @@
           </button>
           <button type="button" role="tab" aria-selected="false" data-club="4u"
             class="video-tab px-3.5 py-1.5 text-xs font-bold rounded-lg border border-gray-200 bg-white text-gray-700 hover:border-fairway hover:text-fairway transition-all shadow-xs">
-            4번 유틸리티 <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-fairway-light text-fairway font-bold">3</span>
+            4번 유틸리티 <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-fairway-light text-fairway font-bold">4</span>
           </button>
           <button type="button" role="tab" aria-selected="false" data-club="5i"
             class="video-tab px-3.5 py-1.5 text-xs font-bold rounded-lg border border-gray-200 bg-white text-gray-700 hover:border-fairway hover:text-fairway transition-all shadow-xs">
@@ -4217,7 +4217,7 @@
             </div>
           </div>
 
-          <!-- Best 4: Util 4 (Multi-Session: 2026.12.30 Distance & Carry Record + 2026.12.28 Trajectory & Straightness Best + 2026.08.16 Speed Best) -->
+          <!-- Best 4: Util 4 (Multi-Session: 2026.12.31 Precision & Balance Best + 2026.12.30 Distance & Carry Record + 2026.12.28 Trajectory & Straightness Best + 2026.08.16 Speed Best) -->
           <div class="video-card-item hidden space-y-6" data-club="4u">
             <!-- Sub-Filter Bar for Util 4 -->
             <div class="bg-white rounded-xl border border-gray-200 p-3 shadow-2xs flex flex-wrap items-center justify-between gap-3">
@@ -4228,7 +4228,10 @@
                 </span>
                 <div class="flex flex-wrap gap-1.5 sub-distance-filter" data-parent-club="4u">
                   <button type="button" class="sub-dist-btn active px-3 py-1.5 text-xs font-bold rounded-lg bg-fairway text-white shadow-xs transition-all" data-target-dist="all">
-                    전체 보기 (3)
+                    전체 보기 (4)
+                  </button>
+                  <button type="button" class="sub-dist-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-fairway transition-all" data-target-dist="4u-20261231">
+                    2026.12.31 정밀도·밸런스 Best (171.5m · 인-인/스퀘어 · R0.4° · 15.7°)
                   </button>
                   <button type="button" class="sub-dist-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 hover:text-fairway transition-all" data-target-dist="4u-20261230">
                     2026.12.30 비거리·캐리 신기록 (177.4m · 캐리 162.8m · 14.9°)
@@ -4242,16 +4245,71 @@
                 </div>
               </div>
               <div class="text-[11px] font-medium text-gray-500 bg-gray-50 px-2.5 py-1 rounded-md border border-gray-200">
-                12/30 비거리·캐리 신기록(177.4/162.8m) · 12/28 최고 탄도·직진(25.6m·R7rpm) · 08/16 최고 스피드(53.3m/s)
+                12/31 정밀도·밸런스 Best(인-인/스퀘어·R0.4°·171.5m) · 12/30 비거리 신기록(177.4m) · 12/28 최고 탄도(25.6m·R7rpm)
+              </div>
+            </div>
+
+            <!-- 2026.12.31 — 4번 유틸리티 역대 최고 정밀도·밸런스 완성 Best 스윙 -->
+            <div class="dist-card-item bg-gray-50 rounded-2xl border-2 border-emerald-300 p-6 shadow-sm" data-dist="4u-20261231">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 bg-fairway text-white text-xs font-bold rounded-full">Utility 4</span>
+                  <span class="px-2 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-md">최신 · 정밀도/밸런스 Best 🏆</span>
+                  <h3 class="font-bold text-base text-gray-900">2026.12.31 — 4번 유틸리티 역대 최고 정밀도·밸런스 완성 (171.5m · 인-인/스퀘어 · R0.4° · 15.7° · Apex 25.2m)</h3>
+                </div>
+                <div class="text-xs font-bold text-fairway-dark bg-white px-3 py-1 rounded-lg border border-emerald-200 shadow-2xs">
+                  캐리: 158.9m / 비거리: 171.5m (볼스피드 51.5 m/s · 인-인 / 스퀘어 · R0.4°)
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-5 items-stretch">
+                <div class="md:col-span-5">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">📹 정면 스윙 영상 (Face-On · Body-Driven Release &amp; 스퀘어 정타)</p>
+                  <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                    <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                      <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675962/2026_12_31_06_40_11_thcemy.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+                <div class="md:col-span-5">
+                  <p class="text-xs font-semibold text-gray-600 mb-1">📹 측면 스윙 영상 (DTL · Pause at Top → Arm Drop 인-인 슬롯)</p>
+                  <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                    <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                      <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675963/2026_12_31_06_40_13_biwps8.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                </div>
+                <div class="md:col-span-2 flex flex-col">
+                  <p class="text-xs font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                  <div class="flex-1 min-h-[140px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group">
+                    <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798675964/20261231_064021_ol6dyo.jpg" alt="2026.12.31 4번 유틸리티 정밀도 밸런스 Best 스윙 데이터" class="w-full h-full object-contain bg-black cursor-pointer group-hover:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                    <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded backdrop-blur pointer-events-none">🔍 확대</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-4 text-xs">
+                <div class="bg-white rounded-xl p-4 border border-green-200 shadow-2xs">
+                  <p class="font-bold text-green-700 mb-1 flex items-center gap-1">👍 주요 장점</p>
+                  <p class="text-gray-700 leading-relaxed">
+                    4U 사상 첫 <strong>인-인 + 스퀘어 + 방향각 R0.4°(4U 역대 1위 정밀도!)</strong> 완성! 12/30의 오른손 덮임·저스핀(2,619rpm)을 단 하루 만에 <strong>발사각 15.7°(정중앙) · 백스핀 3,506 rpm(+887rpm) · 최고 높이 25.2m(역대 2위) · 사이드스핀 L155 rpm · 캐리 158.9m / 비거리 171.5m</strong>로 완벽 교정하며 4연속 정상 발사각 &amp; 7연속 OTT 0회 달성.
+                  </p>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-orange-200 shadow-2xs">
+                  <p class="font-bold text-orange-700 mb-1 flex items-center gap-1">🛠️ 교정 포인트</p>
+                  <p class="text-gray-700 leading-relaxed">
+                    궤도·페이스·방향·탄도·스핀 전 지표가 완성 단계이므로 현재 폼은 절대 고정! 전환 시 왼발 지면 반력(Ground Force)으로 볼스피드만 <strong>51.5 → 53.5~55.0 m/s</strong>로 증속하면 <strong>캐리 168~170m / 비거리 180m+</strong> 완성.
+                  </p>
+                </div>
               </div>
             </div>
 
             <!-- 2026.12.30 — 4번 유틸리티 역대 최고 비거리·캐리 신기록 Best 스윙 -->
-            <div class="dist-card-item bg-gray-50 rounded-2xl border-2 border-emerald-300 p-6 shadow-sm" data-dist="4u-20261230">
+            <div class="dist-card-item bg-gray-50 rounded-2xl border border-gray-200 p-6 shadow-sm" data-dist="4u-20261230">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-200">
                 <div class="flex items-center gap-2">
                   <span class="px-3 py-1 bg-fairway text-white text-xs font-bold rounded-full">Utility 4</span>
-                  <span class="px-2 py-0.5 bg-emerald-600 text-white text-xs font-bold rounded-md">최신 · 비거리/캐리 신기록 🏆</span>
+                  <span class="px-2 py-0.5 bg-fairway-dark text-white text-xs font-bold rounded-md">비거리/캐리 신기록 🏆</span>
                   <h3 class="font-bold text-base text-gray-900">2026.12.30 — 4번 유틸리티 역대 최고 비거리·캐리 신기록 (177.4m · 캐리 162.8m · 발사각 14.9°)</h3>
                 </div>
                 <div class="text-xs font-bold text-fairway-dark bg-white px-3 py-1 rounded-lg border border-emerald-200 shadow-2xs">
@@ -6296,11 +6354,11 @@
             </div>
             <div class="bg-white rounded-xl p-3 border border-sky-200/80 shadow-sm">
               <div class="flex items-center justify-between mb-1">
-                <span class="font-bold text-sky-800">🚀 우드 · 유틸 — 4U·3W 더블 신기록</span>
-                <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">4U 정상 · 3W 10.8°</span>
+                <span class="font-bold text-sky-800">🚀 우드 · 유틸 — 4U 완성 &amp; 3W 신기록</span>
+                <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">4U 15.7° · 3W 10.8°</span>
               </div>
               <p class="text-[11px] text-gray-600 leading-relaxed">
-                <strong>4U(16.5°·12/28 / 177.4m 신기록·12/30)</strong> 정상 진입 완료! <strong>3W(10.8°·197.0m 신기록·12/30)</strong>도 +2.5° 급상승해 정상(12°+)까지 -1.2° 초근접.
+                <strong>4U(15.7°·인-인/스퀘어·R0.4°·12/31 / 177.4m 신기록·12/30)</strong> 4연속 정상 진입 완료! <strong>3W(10.8°·197.0m 신기록·12/30)</strong>도 +2.5° 급상승해 정상(12°+)까지 -1.2° 초근접.
               </p>
             </div>
             <div class="bg-white rounded-xl p-3 border border-amber-200/80 shadow-sm">
@@ -6687,22 +6745,22 @@
                     <span class="club-chevron inline-flex items-center justify-center w-4 h-4 rounded bg-fairway-light text-fairway text-[10px] font-bold mr-1.5 transition-transform duration-200">▾</span>4번 유틸 (4U)
                   </td>
                   <td class="px-2 py-2.5 text-center text-fairway font-bold bg-fairway-light/20 border-r-2 border-gray-200">22°</td>
-                  <td class="px-2.5 py-2.5 text-center font-bold text-emerald-700 bg-slate-50/50 whitespace-nowrap">16.5°</td>
-                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.12.28 Best <span class="text-gray-400">(12.30: 14.9° · 177.4m)</span></td>
+                  <td class="px-2.5 py-2.5 text-center font-bold text-emerald-700 bg-slate-50/50 whitespace-nowrap">15.7°</td>
+                  <td class="px-2.5 py-2.5 text-[11px] text-gray-600 bg-slate-50/50 border-r-2 border-gray-200 whitespace-nowrap">26.12.31 Best <span class="text-gray-400">(12.30: 14.9° · 177.4m)</span></td>
                   <td class="px-2.5 py-2.5 text-center font-semibold text-fairway bg-emerald-50/30 border-r-2 border-gray-200 whitespace-nowrap">14° ~ 17°</td>
                   <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span>
                   </td>
-                  <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">12/28 최고 탄도·직진(25.6m·R7rpm) + 12/30 비거리·캐리 신기록(177.4/162.8m) → 몸통 릴리스 결합 시 180m+ 완성</td>
+                  <td class="px-3 py-2.5 text-[11px] text-gray-700 leading-snug">12/31 역대 최고 정밀도·밸런스(인-인/스퀘어·R0.4°·Apex 25.2m·171.5m) · 4연속 정상 안착 → 스피드 증속 시 180m+ 완성</td>
                 </tr>
                 <tr id="club-detail-4u" class="club-detail-row hidden bg-emerald-50/25">
                   <td colspan="7" class="p-3 sm:p-4 border-t border-fairway/15">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div class="flex flex-wrap items-center gap-2">
                         <span class="px-2 py-0.5 rounded bg-fairway text-white text-[10px] font-bold">4번 유틸 (4U) · 22°</span>
-                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.12.28 4U 탄도·직진성 Best (참고: 26.12.30 비거리·캐리 신기록 177.4/162.8m · 51.9m/s · 14.9° · 인-인 / 26.08.16 175.9m · 53.3m/s)</span>
+                        <span class="text-[11px] font-semibold text-gray-700">10대 스윙 지표 현재 vs 목표 — 2026.12.31 4U 역대 최고 정밀도·밸런스 Best (참고: 26.12.30 비거리 신기록 177.4/162.8m · 51.9m/s · 14.9° / 26.12.28 최고탄도·무회전 25.6m · R7rpm)</span>
                       </div>
-                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798417824/20261228_060836_rpgmks.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
+                      <a href="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798675964/20261231_064021_ol6dyo.jpg" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-fairway hover:underline shrink-0" onclick="event.stopPropagation()">📊 런치모니터 원본 ↗</a>
                     </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
                       <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
@@ -6718,33 +6776,33 @@
                           <tbody class="divide-y divide-gray-100">
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">비거리</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">169.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">171.5 m</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">180 m</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-10.8 m</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-8.5 m (최고 177.4m)</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">캐리</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">157.2 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">158.9 m</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">170 m</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-12.8 m</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-11.1 m (최고 162.8m)</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">최고 높이</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.6 m</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">25.2 m</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">26 ~ 31 m</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">🏆 4U 최고 (-0.4m)</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 역대 2위 (-0.8m)</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">볼스피드</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">51.1 m/s</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">51.5 m/s</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">55 m/s</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-3.9 m/s</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">-3.5 m/s</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">사이드스핀</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R7 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">L155 rpm</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±250 rpm 이내</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 최적 (무회전)</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상 (초직진)</span></td>
                             </tr>
                           </tbody>
                         </table>
@@ -6762,33 +6820,33 @@
                           <tbody class="divide-y divide-gray-100">
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">방향각</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R1.8°</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">R0.4°</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">±2.0° 이내</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">🏆 4U 역대 1위</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">백스핀</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,586 rpm</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">3,506 rpm</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">3,800 ~ 4,500 rpm</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 소폭 부족 (-214)</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200">🔽 소폭 부족 (-294)</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">발사각</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">16.5°</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">15.7°</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">14° ~ 17° (15.5°)</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 최적 (정중앙)</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">클럽 패스</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 아웃</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">인 - 인</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">인-인 / 인-아웃</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 정상</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">✅ 최적</span></td>
                             </tr>
                             <tr class="hover:bg-gray-50/70">
                               <td class="px-2.5 py-1.5 font-semibold text-gray-700 whitespace-nowrap bg-gray-50/60">페이스 앵글</td>
-                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">열림</td>
+                              <td class="px-2.5 py-1.5 text-center font-bold text-gray-900 whitespace-nowrap">스퀘어</td>
                               <td class="px-2.5 py-1.5 text-center font-semibold text-fairway bg-emerald-50/25 whitespace-nowrap">스퀘어</td>
-                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-amber-100 text-amber-800 border-amber-200">스퀘어 1° 보완</span></td>
+                              <td class="px-2 py-1.5 text-center whitespace-nowrap"><span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200">🏆 완벽 스퀘어</span></td>
                             </tr>
                           </tbody>
                         </table>
@@ -9134,11 +9192,301 @@
         <!-- Container for Paginated Practice Cards -->
         <div id="practice-logs-container" class="space-y-6">
 
-          <!-- Log: 2026.12.30 Util 4 & Wood 3 (Double All-Time Records: 4U 177.4/162.8m · 3W 197.0/177.3m · Apex 20.2m · L0.4° · In-Out/Square) (Latest) -->
+          <!-- Log: 2026.12.31 Util 4 & Driver (4U All-Time Precision & Balance Best 171.5m · In-In/Square · R0.4° · 15.7° · 3,506rpm · Apex 25.2m / Driver OTT Steep Transition Warning 194.7m · L4.5° · 1,341rpm) (Latest) -->
           <article class="practice-item bg-white rounded-2xl border-2 border-emerald-300 shadow-sm overflow-hidden p-6" data-page="1">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
+              <time class="text-base font-bold text-fairway-dark">2026. 12. 31 — 4번 유틸리티 &amp; 드라이버 (4U 역대 최고 정밀도·밸런스 171.5m · 인-인/스퀘어 · R0.4° / 드라이버 OTT 재발 L4.5° · 1,341rpm 정밀 진단)</time>
+              <span class="px-3 py-1 bg-fairway text-white text-xs font-bold rounded-full">최신 연습 · 4U 정밀도 Best &amp; 드라이버 OTT 진단 🏆</span>
+            </div>
+            <div class="space-y-4 text-xs sm:text-sm text-gray-700">
+              <p class="text-gray-600">
+                2026년 마지막 날 4번 유틸리티 2샷(06:38 · 06:40 매트 맨땅)과 드라이버 1샷(07:04 티 50mm) 총 3샷(영상 6개 + 런치모니터 데이터 3장)을 24fps 프레임으로 정밀 대조 분석함. <strong>4번 유틸리티는 12/30 과제였던 오른손 덮임·저스핀(2,619rpm)을 단 하루 만에 완벽 해결</strong>하며 1번 샷(168.0m · 15.8° · 3,412rpm · R105rpm · R1.5° · 인-인)에 이어 2번 샷에서 <strong>4U 사상 첫 인-인 + 스퀘어 + 방향각 R0.4°(역대 1위 정밀도!) · 발사각 15.7°(정중앙) · 백스핀 3,506rpm · 최고 높이 25.2m(역대 2위) · 158.9/171.5m</strong>라는 역대 최고 완성도 샷을 기록(4연속 정상 발사각 &amp; 7연속 OTT 0회). 반면 <strong>드라이버는 12/29에서 예고됐던 전환 첫 0.1초 오른어깨 선행(Steep OTT)이 심화 재발</strong>하며 강한 <strong>아웃-인/닫힘(L4.5° 풀)</strong>과 페이스 상단·토우 타점에 의한 <strong>초저스핀 1,341rpm 너클볼(Apex 19.5m · 175.1/194.7m)</strong>이 발생해, 2027 새해 첫 교정 과제(4U의 인-인/스퀘어 Arm Drop 슬롯을 드라이버에 이식)를 명확히 규명함.
+              </p>
+
+              <!-- 3-Card Metric Highlights -->
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-300">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-emerald-950 text-sm">4U 정밀도·밸런스 Best</p>
+                    <span class="px-2 py-0.5 bg-emerald-600 text-white text-[11px] font-bold rounded">158.9 / 171.5m 🏆</span>
+                  </div>
+                  <ul class="text-xs text-gray-700 space-y-1">
+                    <li>• <strong>방향 / 궤도:</strong> <strong class="text-fairway-dark">R0.4° 🏆</strong> (역대 1위) · <strong class="text-fairway">인-인 / 스퀘어 ✅</strong></li>
+                    <li>• <strong>발사각 / 스핀:</strong> <strong class="text-fairway">15.7° ✅</strong> (정중앙) / <strong>3,506 rpm</strong> (+887)</li>
+                    <li>• <strong>높이 / 직진:</strong> <strong>25.2 m</strong> (역대 2위) / <strong>L155 rpm</strong> (초직진)</li>
+                  </ul>
+                </div>
+                <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-300">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-sky-950 text-sm">4U 2연속 정상 · 4연속 안착</p>
+                    <span class="px-2 py-0.5 bg-sky-600 text-white text-[11px] font-bold rounded">15.8° · 15.7° ✅</span>
+                  </div>
+                  <ul class="text-xs text-gray-700 space-y-1">
+                    <li>• <strong>1번 샷(06:38):</strong> <strong>155.1 / 168.0m</strong> · <strong>3,412 rpm</strong> · <strong>R105 rpm</strong></li>
+                    <li>• <strong>즉각 교정:</strong> 12/30 덮임(L664·2,619) → <strong>하루 만에 복원!</strong></li>
+                    <li>• <strong>일관성 기록:</strong> <strong>4연속 정상 발사각</strong> &amp; <strong>7연속 OTT 0회</strong></li>
+                  </ul>
+                </div>
+                <div class="bg-amber-50/70 p-3.5 rounded-xl border border-amber-300">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <p class="font-bold text-amber-950 text-sm">드라이버 OTT 재발 진단</p>
+                    <span class="px-2 py-0.5 bg-amber-600 text-white text-[11px] font-bold rounded">175.1 / 194.7m ⚠️</span>
+                  </div>
+                  <ul class="text-xs text-gray-700 space-y-1">
+                    <li>• <strong>원인 #1:</strong> 전환 오른어깨 선행 → <strong>아웃-인/닫힘 (L4.5° 풀)</strong></li>
+                    <li>• <strong>원인 #2:</strong> 상단·토우 타점 → <strong>1,341 rpm 너클볼 (19.5m)</strong></li>
+                    <li>• <strong>핵심 처방:</strong> <strong>4U Arm Drop 슬롯</strong>을 드라이버에 그대로 이식</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Comparison Table A: Util 4 (7-Shot Progression) -->
+              <div class="space-y-3">
+                <p class="text-xs font-bold text-fairway-dark">📊 [비교 A] 4번 유틸리티 진화 비교 (08/16 → 12/28 → 12/30 → 12/31 1번·2번 오늘)</p>
+                <div class="overflow-x-auto rounded-xl border border-gray-200">
+                  <table class="w-full text-xs text-left border-collapse">
+                    <thead class="bg-fairway-dark text-white">
+                      <tr>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">항목 (Metrics)</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/28 탄도 1위</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/30 비거리 1위</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/31 1번 (06:38)</th>
+                        <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-emerald-800">12/31 2번 (06:40 · 완성도 1위)</th>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">핵심 변화 및 진단</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 bg-white">
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">비거리 / 캐리</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">169.2 / 157.2m</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">177.4 / 162.8m 🏆</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">168.0 / 155.1m</td>
+                        <td class="py-2 px-3 text-right font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">171.5 / 158.9m (+2.3m)</td>
+                        <td class="py-2 px-3 text-gray-700">12/28 대비 비거리 +2.3m · 캐리 +1.7m · 런 12.6m 최적 제어</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">볼 스피드 / 높이</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">51.1m/s · 25.6m 🏆</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">51.9m/s · 22.8m</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">50.6m/s · 24.2m</td>
+                        <td class="py-2 px-3 text-right font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">51.5m/s · 25.2m (2위)</td>
+                        <td class="py-2 px-3 text-gray-700">1번 대비 +0.9m/s 반등 · 2샷 연속 24~25m 고탄도 안정화</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">발사각 / 백스핀</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">16.5° · 3,586</td>
+                        <td class="py-2 px-2.5 text-right text-amber-700 whitespace-nowrap">14.9° · 2,619 (저)</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">15.8° · 3,412 ✅</td>
+                        <td class="py-2 px-3 text-right font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">15.7° 🏆 · 3,506 ✅</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>4연속 정상 발사각(14°~17°)</strong> · 12/30 저스핀 +887rpm 완벽 복원!</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">사이드 / 방향각</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">R7 🏆 · R1.8°</td>
+                        <td class="py-2 px-2.5 text-right text-amber-700 whitespace-nowrap">L664 · L3.9°</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">R105 · R1.5° ✅</td>
+                        <td class="py-2 px-3 text-right font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">L155 · R0.4° 🏆</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>4U 역대 최고 정밀도 R0.4°!</strong> 2샷 연속 ±200rpm 이내 초직진</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">패스 / 페이스</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">인-아웃 / 열림</td>
+                        <td class="py-2 px-2.5 text-right text-amber-700 whitespace-nowrap">인-인 / 닫힘</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 whitespace-nowrap">인-인 / 열림</td>
+                        <td class="py-2 px-3 text-right font-bold text-emerald-700 bg-emerald-50/60 whitespace-nowrap">인-인 🏆 / 스퀘어 🏆</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>7연속 아웃-인 0회</strong> · 4U 사상 첫 <strong>인-인/스퀘어</strong> 완벽 매칭!</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Comparison Table B: Driver (7-Session Progression) -->
+                <p class="text-xs font-bold text-amber-900 pt-1">📊 [비교 B] 드라이버 최근 7연속 세션 비교 (12/20 → 12/24 → 12/27 레슨 → 12/29 → 12/31 오늘 OTT 경고)</p>
+                <div class="overflow-x-auto rounded-xl border border-gray-200">
+                  <table class="w-full text-xs text-left border-collapse">
+                    <thead class="bg-slate-800 text-white">
+                      <tr>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">항목 (Metrics)</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/20 (1위)</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/27 레슨</th>
+                        <th class="py-2.5 px-2.5 font-semibold text-right whitespace-nowrap">12/29 (3위)</th>
+                        <th class="py-2.5 px-3 font-semibold text-right whitespace-nowrap bg-amber-800">12/31 (오늘 · OTT ⚠️)</th>
+                        <th class="py-2.5 px-3 font-semibold whitespace-nowrap">변화량(vs 12/29) 및 원인 진단</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 bg-white">
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">비거리 / 캐리</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">218.5 / 204.8m</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">214.2 / 204.0m</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">215.8 / 201.0m</td>
+                        <td class="py-2 px-3 text-right font-bold text-amber-800 bg-amber-50/70 whitespace-nowrap">194.7 / 175.1m ⚠️</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>-21.1m / -25.9m</strong> (6연속 212m+ 일시 중단 · 런 19.6m 과다)</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">볼 스피드 / 높이</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">61.0m/s · 30.9m</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">60.8m/s · 38.1m</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">60.1m/s · 29.2m ✅</td>
+                        <td class="py-2 px-3 text-right font-bold text-amber-800 bg-amber-50/70 whitespace-nowrap">58.2m/s · 19.5m ⚠️</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>-1.9m/s · -9.7m</strong> (가파른 진입 + 상단·토우 빗맞음 효율 손실)</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">발사각 / 백스핀</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">14.3° · 2,302</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">14.3° · 3,374</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">13.8° · 2,344 ✅</td>
+                        <td class="py-2 px-3 text-right font-bold text-red-700 bg-amber-50/70 whitespace-nowrap">11.3° · 1,341 ⚠️</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>-2.5° · -1,003rpm</strong> (극단적 <strong>초저스핀 너클볼</strong>로 양력 상실)</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">사이드 / 방향각</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">R250 · R4.2°</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">0 🏆 · R0.4°</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">L39 · L2.0° ✅</td>
+                        <td class="py-2 px-3 text-right font-bold text-amber-800 bg-amber-50/70 whitespace-nowrap">R143 · L4.5° ⚠️</td>
+                        <td class="py-2 px-3 text-gray-700"><strong>좌측 2.5° 악화</strong> (강한 아웃-인/닫힘 결합으로 좌측 풀 발생)</td>
+                      </tr>
+                      <tr class="hover:bg-gray-50">
+                        <td class="py-2 px-3 font-bold text-gray-900 whitespace-nowrap">패스 / 페이스</td>
+                        <td class="py-2 px-2.5 text-right text-gray-700 whitespace-nowrap">인-아웃 / 열림</td>
+                        <td class="py-2 px-2.5 text-right text-emerald-700 font-semibold whitespace-nowrap">인-인 / 스퀘어 🏆</td>
+                        <td class="py-2 px-2.5 text-right text-amber-700 whitespace-nowrap">아웃-인 / 닫힘</td>
+                        <td class="py-2 px-3 text-right font-bold text-red-700 bg-amber-50/70 whitespace-nowrap">아웃-인 / 닫힘 ⚠️</td>
+                        <td class="py-2 px-3 text-gray-700">12/29 경고 패턴 심화 → <strong>4U Arm Drop 슬롯 이식</strong>으로 즉시 복구</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Key Biomechanics Insight & Action Plan Box -->
+              <div class="bg-fairway-light/40 p-3.5 rounded-xl border border-fairway/20 text-xs space-y-1.5">
+                <p class="font-bold text-fairway-dark">🔬 24fps 대조 진단 (4U 성공 vs 드라이버 OTT) &amp; 2027 새해 첫 연습 3대 통합 처방</p>
+                <p class="text-gray-700">• <strong>[24fps 대조 검수]</strong> 4U 2번 샷(<code class="bg-white px-1 rounded">06:40</code>)은 <code class="bg-white px-1 rounded">01.583s~01.708s</code> 절제된 탑 정지 후 측면 <code class="bg-white px-1 rounded">01.833s→01.958s</code>에서 오른 팔꿈치가 몸 옆구리 안쪽 슬롯으로 부드럽게 낙하(<strong>Arm Drop</strong>)하며 <strong>인-인/스퀘어 · R0.4° · 15.7° · 3,506rpm</strong>을 완성함. 반면 24분 뒤 드라이버(<code class="bg-white px-1 rounded">07:04</code>)는 긴 샤프트 관성으로 <code class="bg-white px-1 rounded">01.708s</code> 탑이 살짝 높아진 직후 측면 <code class="bg-white px-1 rounded">01.875s→01.958s</code>에서 <strong>오른쪽 어깨가 먼저 타깃선 앞으로 튀어나오며(Right Shoulder Early Move) 샤프트가 수직에 가깝게 가파르게(Steep) 낙하</strong>해 강한 <strong>아웃-인/닫힘(L4.5° 풀)</strong>과 상단·토우 타점(<strong>1,341rpm 초저스핀 · Apex 19.5m</strong>)으로 직결됨. 단, 왼발 축 피니시(<code class="bg-white px-1 rounded">02.250s~02.875s</code>)는 유지되어 펀더멘털은 건재함.</p>
+                <p class="text-gray-700">• <strong>[드라이버 1순위 · 탑 10% 절제 + 등 뒤 Arm Drop]</strong> 백스윙 탑을 오늘 4U처럼 가슴~어깨 높이로 10% 컴팩트하게 절제하고, <code class="bg-white px-1 rounded">Pause at Top</code> 직후 <strong>등이 타깃을 0.1초 더 바라본 상태에서 오른 팔꿈치를 오른쪽 주머니 쪽으로 수직 낙하</strong> → 즉시 <strong>인-인/스퀘어 · 2,200~2,500rpm · 215~225m+</strong> 복귀.</p>
+                <p class="text-gray-700">• <strong>[공통 실전 루틴 · 4U 2구 → 드라이버 1구 교차 &amp; 4U 지면 반력 증속]</strong> 4U(<code class="bg-white px-1 rounded">06:40</code>)의 완벽한 인-인/스퀘어 리듬 2구 직후 동일한 템포로 드라이버 1구를 교차 연습해 궤도 단절을 차단하고, 4U는 현재 완성 폼 그대로 왼발 지면 반력만 5% 보강해 <strong>53.5~55.0 m/s · 180m+</strong> 완성.</p>
+              </div>
+
+              <!-- Expandable Swing Videos & Launch Monitor Images (3 Shots · 9 Files) -->
+              <details class="group rounded-xl border border-gray-200 bg-gray-50/70 overflow-hidden" open>
+                <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-fairway-dark hover:bg-fairway-light/30 transition-colors">
+                  <span class="flex items-center gap-2">
+                    <span>🎬</span>
+                    <span>2026.12.31 4번 유틸리티(2샷) &amp; 드라이버(1샷) 스윙 영상(정면·측면) &amp; 런치모니터 원본 이미지 보기 (3샷 · 9개 파일)</span>
+                  </span>
+                  <span class="text-xs font-semibold text-fairway group-open:hidden">펼치기 ▾</span>
+                  <span class="text-xs font-semibold text-fairway hidden group-open:inline">접기 ▴</span>
+                </summary>
+                <div class="p-4 pt-2 border-t border-gray-200 bg-white space-y-4">
+                  <!-- Shot 1: Util 4 (06:38) -->
+                  <div class="bg-sky-50/40 rounded-xl border border-sky-200 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-200/70">
+                      <span class="font-bold text-xs sm:text-sm text-sky-900">1) Util 4 #1 (06:38) — 12/30 덮임·저스핀 즉시 교정 · 발사각 15.8° · 백스핀 3,412rpm · R105rpm · R1.5° · 인-인/열림</span>
+                      <span class="text-[11px] font-bold text-sky-900 bg-white px-2.5 py-1 rounded-lg border border-sky-200">캐리 155.1m / 비거리 168.0m / 볼스피드 50.6m/s</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상 (Face-On)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675948/2026_12_31_06_38_33_ljb2ue.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상 (Down-the-Line)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675948/2026_12_31_06_38_35_zjmpus.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-2 flex flex-col">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                        <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group/img">
+                          <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798675950/20261231_063849_dgudgx.jpg" alt="2026.12.31 4번 유틸리티 1번 샷 런치모니터 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover/img:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                          <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Shot 2: Util 4 (06:40 - Best) -->
+                  <div class="bg-emerald-50/40 rounded-xl border border-emerald-200 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-emerald-200/70">
+                      <span class="font-bold text-xs sm:text-sm text-emerald-900">2) Util 4 #2 (06:40) — ★ 4U 역대 최고 정밀도·밸런스 완성 🏆 · 인-인/스퀘어 · R0.4° · 15.7° · 3,506rpm · Apex 25.2m</span>
+                      <span class="text-[11px] font-bold text-fairway-dark bg-white px-2.5 py-1 rounded-lg border border-emerald-200">캐리 158.9m / 비거리 171.5m / 볼스피드 51.5m/s</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상 (Face-On)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675962/2026_12_31_06_40_11_thcemy.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상 (Down-the-Line)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675963/2026_12_31_06_40_13_biwps8.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-2 flex flex-col">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                        <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group/img">
+                          <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798675964/20261231_064021_ol6dyo.jpg" alt="2026.12.31 4번 유틸리티 2번 샷 정밀도 Best 런치모니터 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover/img:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                          <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Shot 3: Driver (07:04 - OTT Warning) -->
+                  <div class="bg-amber-50/40 rounded-xl border border-amber-200 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-200/70">
+                      <span class="font-bold text-xs sm:text-sm text-amber-900">3) Driver (07:04) — 전환 오른어깨 선행 OTT 재발 진단 ⚠️ · L4.5° 풀 · 11.3° · 1,341rpm 초저스핀 · Apex 19.5m · 아웃-인/닫힘</span>
+                      <span class="text-[11px] font-bold text-amber-900 bg-white px-2.5 py-1 rounded-lg border border-amber-200">캐리 175.1m / 비거리 194.7m / 볼스피드 58.2m/s</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 정면 스윙 영상 (Face-On)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675977/2026_12_31_07_04_37_guojcx.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-5">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1">📹 측면 스윙 영상 (Down-the-Line)</p>
+                        <div class="video-frame bg-gray-900 rounded-xl overflow-hidden shadow">
+                          <video class="w-full h-full object-contain bg-black" controls preload="metadata">
+                            <source src="https://res.cloudinary.com/dn8qzpehj/video/upload/v1798675978/2026_12_31_07_04_39_mzxv9s.mp4" type="video/mp4">
+                          </video>
+                        </div>
+                      </div>
+                      <div class="md:col-span-2 flex flex-col">
+                        <p class="text-[11px] font-semibold text-gray-600 mb-1 truncate">📊 스윙 데이터</p>
+                        <div class="flex-1 min-h-[130px] bg-gray-900 rounded-xl overflow-hidden shadow flex items-center justify-center relative group/img">
+                          <img src="https://res.cloudinary.com/dn8qzpehj/image/upload/v1798675979/20261231_070449_norumy.jpg" alt="2026.12.31 드라이버 OTT 진단 런치모니터 스윙 데이터" loading="lazy" class="w-full h-full object-contain bg-black cursor-pointer group-hover/img:scale-[1.02] transition-transform" onclick="window.open(this.src, '_blank')" title="클릭시 원본 크게보기">
+                          <span class="absolute bottom-1.5 right-1.5 bg-black/75 text-white text-[9px] px-1.5 py-0.5 rounded pointer-events-none">🔍 확대</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <!-- Log: 2026.12.30 Util 4 & Wood 3 (Double All-Time Records: 4U 177.4/162.8m · 3W 197.0/177.3m · Apex 20.2m · L0.4° · In-Out/Square) -->
+          <article class="practice-item bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden p-6" data-page="1">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-100">
               <time class="text-base font-bold text-fairway-dark">2026. 12. 30 — 4번 유틸리티 &amp; 3번 우드 (4U 역대 최고 177.4/162.8m · 3W 전 지표 신기록 197.0/177.3m · Apex 20.2m · L0.4°)</time>
-              <span class="px-3 py-1 bg-fairway text-white text-xs font-bold rounded-full">최신 연습 · 4U &amp; 3W 더블 신기록 🏆</span>
+              <span class="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-full">4U &amp; 3W 더블 신기록 🏆</span>
             </div>
             <div class="space-y-4 text-xs sm:text-sm text-gray-700">
               <p class="text-gray-600">
@@ -9319,7 +9667,7 @@
               </div>
 
               <!-- Expandable Swing Videos & Launch Monitor Images (2 Shots · 6 Files) -->
-              <details class="group rounded-xl border border-gray-200 bg-gray-50/70 overflow-hidden" open>
+              <details class="group rounded-xl border border-gray-200 bg-gray-50/70 overflow-hidden">
                 <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between text-xs sm:text-sm font-bold text-fairway-dark hover:bg-fairway-light/30 transition-colors">
                   <span class="flex items-center gap-2">
                     <span>🎬</span>
@@ -12516,8 +12864,10 @@
         <!-- Playback & Frame Step -->
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" id="modal-video-play" class="px-3 py-1 rounded-lg bg-fairway hover:bg-fairway-accent text-white font-bold transition-colors cursor-pointer">▶ 재생</button>
-          <button type="button" id="modal-video-back" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 뒤로 (←)">⏪ -0.1s</button>
-          <button type="button" id="modal-video-fwd" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.1초 앞으로 (→)">+0.1s ⏩</button>
+          <button type="button" id="modal-video-back-05" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.05초 뒤로 (Shift+←)">⏪ -0.05s</button>
+          <button type="button" id="modal-video-back" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.02초 뒤로 (←)">◀ -0.02s</button>
+          <button type="button" id="modal-video-fwd" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.02초 앞으로 (→)">+0.02s ▶</button>
+          <button type="button" id="modal-video-fwd-05" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 font-semibold transition-colors cursor-pointer" title="0.05초 앞으로 (Shift+→)">+0.05s ⏩</button>
           <button type="button" id="modal-video-loop" class="px-2 py-1 rounded-lg bg-emerald-600 text-white font-semibold transition-colors cursor-pointer" title="반복 재생">🔁 반복</button>
         </div>
 
@@ -12813,8 +13163,10 @@
       const modalVideoStage = document.getElementById('modal-video-stage');
       const modalVideoTitle = document.getElementById('modal-video-title');
       const modalPlayBtn = document.getElementById('modal-video-play');
+      const modalBack05Btn = document.getElementById('modal-video-back-05');
       const modalBackBtn = document.getElementById('modal-video-back');
       const modalFwdBtn = document.getElementById('modal-video-fwd');
+      const modalFwd05Btn = document.getElementById('modal-video-fwd-05');
       const modalLoopBtn = document.getElementById('modal-video-loop');
       const modalFullscreenBtn = document.getElementById('modal-video-fullscreen');
       const modalCloseBtn = document.getElementById('modal-video-close');
@@ -13051,17 +13403,17 @@
             modalVideo.pause();
           }
         });
-        modalBackBtn.addEventListener('click', () => {
+        const stepModalVideo = (delta) => {
           modalVideo.pause();
-          modalVideo.currentTime = Math.max(0, (modalVideo.currentTime || 0) - 0.1);
+          const cur = modalVideo.currentTime || 0;
+          const maxT = Number.isFinite(modalVideo.duration) ? modalVideo.duration : cur + Math.max(0, delta);
+          modalVideo.currentTime = Math.min(maxT, Math.max(0, cur + delta));
           syncModalPlayBtn();
-        });
-        modalFwdBtn.addEventListener('click', () => {
-          modalVideo.pause();
-          const maxT = Number.isFinite(modalVideo.duration) ? modalVideo.duration : (modalVideo.currentTime || 0) + 0.1;
-          modalVideo.currentTime = Math.min(maxT, (modalVideo.currentTime || 0) + 0.1);
-          syncModalPlayBtn();
-        });
+        };
+        if (modalBack05Btn) modalBack05Btn.addEventListener('click', () => stepModalVideo(-0.05));
+        modalBackBtn.addEventListener('click', () => stepModalVideo(-0.02));
+        modalFwdBtn.addEventListener('click', () => stepModalVideo(0.02));
+        if (modalFwd05Btn) modalFwd05Btn.addEventListener('click', () => stepModalVideo(0.05));
         modalLoopBtn.addEventListener('click', () => {
           modalVideo.loop = !modalVideo.loop;
           syncModalLoopBtn();
@@ -13145,8 +13497,8 @@
           if (videoModal.classList.contains('hidden')) return;
           if (e.key === 'Escape') { closeVideoModal(); }
           else if (e.key === ' ') { e.preventDefault(); modalPlayBtn.click(); }
-          else if (e.key === 'ArrowLeft') { e.preventDefault(); modalBackBtn.click(); }
-          else if (e.key === 'ArrowRight') { e.preventDefault(); modalFwdBtn.click(); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); (e.shiftKey && modalBack05Btn ? modalBack05Btn : modalBackBtn).click(); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); (e.shiftKey && modalFwd05Btn ? modalFwd05Btn : modalFwdBtn).click(); }
         });
       }
 
